@@ -96,9 +96,12 @@ h1{margin:0;font:700 calc(var(--u)*7)/1.08 "Playfair Display",Georgia,serif;lett
     var cs=getComputedStyle(faixa), col=cs.flexDirection==='column';
     var livre=faixa.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-(col?0:cad.offsetWidth+parseFloat(cs.columnGap||0));
     var w=h1.scrollWidth;
-    if(w>livre){ h1.style.fontSize=(parseFloat(getComputedStyle(h1).fontSize)*livre/w*0.98)+'px'; }
+    if(w>livre){ h1.style.fontSize=(parseFloat(getComputedStyle(h1).fontSize)*livre/w*0.96)+'px'; }
   }
-  cabe(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(cabe);
+  // Refaz a conta quando a fonte termina de carregar (dentro do Google Sites ela pode chegar depois).
+  cabe();
+  if(document.fonts){ if(document.fonts.ready) document.fonts.ready.then(cabe); if(document.fonts.addEventListener) document.fonts.addEventListener('loadingdone',cabe); }
+  window.addEventListener('load',cabe); [300,1200,3000].forEach(function(t){ setTimeout(cabe,t); });
   window.addEventListener('resize',cabe);
 })();
 </script>
