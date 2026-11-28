@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Pág. 5 · Trilha de auditoria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Pág. 5 · Trilha de auditoria.
+   Proporção recomendada no Google Sites: retrato 3:4 (ex.: 360 × 480). Animado: um scanner percorre a trilha e para na alteração suspeita.
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 0.75vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*133.33);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+
+.intro{margin:calc(var(--u)*2.2) 0 calc(var(--u)*1.4);font:italic 400 calc(var(--u)*3.2)/1.35 "Playfair Display",serif}
+.log{position:relative;overflow:hidden;background:var(--ink);color:var(--paper);padding:calc(var(--u)*1.4) calc(var(--u)*1.6);font:400 calc(var(--u)*2.6)/1.6 "Courier Prime","Courier New",monospace}
+.log .cab{color:var(--red-l);font-weight:700;border-bottom:max(1px,calc(var(--u)*.15)) dashed rgba(239,233,220,.4);padding-bottom:calc(var(--u)*.5);margin-bottom:calc(var(--u)*.5)}
+.log .ln{display:grid;grid-template-columns:calc(var(--u)*8.5) calc(var(--u)*28) 1fr;gap:calc(var(--u)*.8);transition:background .2s,color .2s}
+.log .ln.lida{background:rgba(226,100,90,.16)}
+.log .ln.alerta{font-weight:700;color:#fff;margin:0 calc(var(--u)*-.8);padding:0 calc(var(--u)*.8)}
+.log .ln.alerta.pego{background:var(--red);box-shadow:0 0 0 calc(var(--u)*.35) #fff,0 0 calc(var(--u)*3) var(--red-l);animation:alarme .4s ease-in-out 3}
+@keyframes alarme{50%{background:#C0392B;box-shadow:0 0 0 calc(var(--u)*.35) #fff,0 0 calc(var(--u)*5) var(--red-l)}}
+.scan{position:absolute;left:0;right:0;height:calc(var(--u)*.55);background:var(--red-l);box-shadow:0 0 calc(var(--u)*2) calc(var(--u)*.4) rgba(226,100,90,.75);
+  pointer-events:none;top:0;opacity:0}
+.porque{margin-top:calc(var(--u)*1.8);border-left:calc(var(--u)*.8) solid var(--red);padding-left:calc(var(--u)*2);font:400 calc(var(--u)*3.1)/1.4 "Playfair Display",serif}
+.porque b{display:block;font:700 calc(var(--u)*2.4)/1 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-bottom:calc(var(--u)*.8)}
+@media (prefers-reduced-motion: reduce){.scan{display:none}.log .ln.alerta{background:var(--red)}}
+
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="Exemplo de trilha de auditoria de um ERP">
+  <div class="moldura">
+    <div class="faixa"><span>Quem fez o quê, e quando</span><small>Exemplo<br>de log</small></div>
+    <p class="intro">Todo ERP registra as ações dos usuários: é a trilha de auditoria. Um dia de testes da redação:</p>
+    <div class="log" id="log" role="table" aria-label="Registros de exemplo">
+      <div class="cab ln"><span>27/11</span><span>USUÁRIO</span><span>AÇÃO</span></div>
+      <div class="ln"><span>08:41</span><span>jaque.lima</span><span>abriu o caixa do dia</span></div><div class="ln"><span>09:02</span><span>carlos.eduardo</span><span>incluiu pedido #77410</span></div><div class="ln"><span>09:03</span><span>sistema</span><span>emitiu NF-e 18233</span></div><div class="ln"><span>09:03</span><span>sistema</span><span>lançou venda #77410</span></div><div class="ln"><span>10:15</span><span>elimar.braz</span><span>aprovou crédito do cliente</span></div><div class="ln"><span>11:30</span><span>fernanda.layne</span><span>conferiu o estoque</span></div><div class="ln"><span>14:20</span><span>myllena.evelyn</span><span>baixou título #77410</span></div><div class="ln"><span>15:05</span><span>jose.rian</span><span>conciliou o banco</span></div><div class="ln"><span>16:40</span><span>ryan.william</span><span>calculou comissões</span></div><div class="ln"><span>17:55</span><span>vinicius.carvalho</span><span>fechou o movimento</span></div><div class="ln alerta"><span>23:47</span><span>temp99</span><span>ALTEROU pedido #77410</span></div>
+      <div class="scan" id="scan" aria-hidden="true"></div>
+    </div>
+    <div class="porque"><b>Por que a última linha chama atenção?</b>Alteração manual, fora do expediente, feita por um usuário temporário num pedido que já foi faturado, lançado e recebido.</div>
+    <div class="pe"><span class="g">ConTi News</span><span>Mais na Pág. 7</span></div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},100);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+(function(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var log=document.getElementById('log'), scan=document.getElementById('scan'), lns=[].slice.call(log.querySelectorAll('.ln:not(.cab)')),
+      alerta=log.querySelector('.ln.alerta'), y=0, dir=1, pausa=0, ultimo=null, parou=false;
+  function lim(){ var a=lns[0].offsetTop, b=lns[lns.length-1].offsetTop+lns[lns.length-1].offsetHeight; return [a,b]; }
+  function quadro(t){
+    var dt=ultimo===null?0:Math.min(50,t-ultimo); ultimo=t; var L=lim(), vel=(L[1]-L[0])/2600;
+    if(pausa>0){ pausa-=dt; } else {
+      y+=dir*vel*dt;
+      if(y>=L[1]){ y=L[1]; dir=-1; parou=false; } if(y<=L[0]){ y=L[0]; dir=1; parou=false; }
+    }
+    scan.style.opacity=1; scan.style.top=(y-scan.offsetHeight/2)+'px';
+    lns.forEach(function(l){ var dentro=y>=l.offsetTop&&y<=l.offsetTop+l.offsetHeight; l.classList.toggle('lida',dentro&&l!==alerta);
+      if(l===alerta&&dentro&&!parou&&pausa<=0){ parou=true; pausa=1400; l.classList.remove('pego'); void l.offsetWidth; l.classList.add('pego'); } });
+    requestAnimationFrame(quadro);
+  }
+  y=lim()[0]; requestAnimationFrame(quadro);
+})();
+
+</script>
+</body>
+</html>

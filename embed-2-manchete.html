@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Manchete de capa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Embed 2 da Capa: manchete principal (pôster quadrado).
+   Proporção recomendada no Google Sites: quadrado (1:1), na coluna esquerda de um layout de 2 colunas.
+   No celular a coluna empilha e o pôster ocupa a largura toda, continuando quadrado e legível. */
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B;
+  --u: min(1vw, 1vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+
+.poster{width:calc(var(--u)*100);height:calc(var(--u)*100);padding:calc(var(--u)*2.2);transform-origin:left center}
+.moldura{position:relative;height:100%;background:var(--paper-2);
+  border:calc(var(--u)*.55) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*.9) var(--paper-2), inset 0 0 0 calc(var(--u)*1.15) var(--ink);
+  padding:calc(var(--u)*3.4) calc(var(--u)*4.2) calc(var(--u)*3);
+  display:flex;flex-direction:column}
+
+.cartola{display:flex;justify-content:space-between;align-items:baseline;
+  font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;letter-spacing:.06em;text-transform:uppercase;
+  padding-bottom:calc(var(--u)*1.2);border-bottom:calc(var(--u)*.3) solid var(--ink)}
+.cartola .r{color:var(--red)}
+.cartola .g{color:var(--gray);font-weight:400}
+
+.arte{position:relative;flex:1 1 auto;min-height:0;margin:calc(var(--u)*1.6) 0 calc(var(--u)*1.4)}
+.arte svg{position:absolute;inset:0;width:100%;height:100%}
+
+.selo{position:absolute;right:calc(var(--u)*-1.5);top:calc(var(--u)*-.5);width:calc(var(--u)*21);height:calc(var(--u)*21);
+  transform:rotate(12deg)}
+.selo svg{width:100%;height:100%}
+
+.chapeu{font:700 calc(var(--u)*2.6)/1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);
+  margin-bottom:calc(var(--u)*.9)}
+h1{margin:0;font:700 calc(var(--u)*7.6)/1.04 "Playfair Display",Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--red)}
+.fina{margin:calc(var(--u)*1.2) 0 0;font:italic 400 calc(var(--u)*3.6)/1.28 "Playfair Display",serif;color:var(--gray)}
+.rodape{display:flex;justify-content:space-between;align-items:center;margin-top:calc(var(--u)*1.6);
+  padding-top:calc(var(--u)*1.1);border-top:max(1px,calc(var(--u)*.14)) solid var(--ink);
+  font:700 calc(var(--u)*2.6)/1 "Courier Prime","Courier New",monospace;letter-spacing:.06em;text-transform:uppercase}
+.rodape .seta{color:var(--red);font-weight:700;display:inline-block;animation:desce 1.8s ease-in-out infinite}
+@keyframes desce{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(var(--u)*.6))}}
+
+/* engrenagens girando devagar */
+.gira{transform-box:fill-box;transform-origin:center;animation:gira 18s linear infinite}
+.gira.inv{animation-direction:reverse;animation-duration:12s}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* Entrada de folha */
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{
+  0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}
+  60%{opacity:1}
+  100%{transform:none;opacity:1;filter:none}
+}
+@media (prefers-reduced-motion: reduce){ .anima,.gira,.rodape .seta{animation:none} }
+</style>
+</head>
+<body>
+<article class="poster" id="poster" aria-label="Manchete principal da edição">
+  <div class="moldura">
+    <div class="cartola"><span class="r">Edição especial</span><span class="g">Nº 01 · 2026.2</span></div>
+
+    <div class="arte" aria-hidden="true">
+      <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <pattern id="pt" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <circle cx="4.5" cy="4.5" r="2.1" fill="#1A1A1A"/>
+          </pattern>
+          <pattern id="pt2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <circle cx="3.5" cy="3.5" r="2.3" fill="#1A1A1A"/>
+          </pattern>
+          <radialGradient id="esm" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#999"/><stop offset="1" stop-color="#000"/>
+          </radialGradient>
+          <mask id="mk"><rect width="600" height="300" fill="url(#esm)"/></mask>
+        </defs>
+        <!-- fundo em retícula -->
+        <rect x="20" y="0" width="560" height="300" fill="url(#pt)" mask="url(#mk)" opacity=".5"/>
+        <!-- engrenagens (path gerado pelo script) -->
+        <g id="engr"></g>
+        <!-- seta de fluxo -->
+        <path d="M268 150 H330" stroke="#1A1A1A" stroke-width="7" fill="none"/>
+        <path d="M326 136 L346 150 L326 164 Z" fill="#1A1A1A"/>
+        <!-- documento com gráfico -->
+        <g transform="translate(360 52)">
+          <rect x="10" y="10" width="170" height="210" fill="#1A1A1A"/>
+          <rect x="0" y="0" width="170" height="210" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="6"/>
+          <rect x="20" y="22" width="88" height="10" fill="#1A1A1A"/>
+          <rect x="20" y="42" width="130" height="5" fill="#4A4A4A"/>
+          <rect x="20" y="54" width="112" height="5" fill="#4A4A4A"/>
+          <rect x="20" y="74" width="130" height="88" fill="url(#pt2)" opacity=".28"/>
+          <rect x="20" y="74" width="130" height="88" fill="none" stroke="#1A1A1A" stroke-width="3"/>
+          <rect x="34" y="128" width="16" height="34" fill="#1A1A1A"/>
+          <rect x="60" y="112" width="16" height="50" fill="#1A1A1A"/>
+          <rect x="86" y="120" width="16" height="42" fill="#1A1A1A"/>
+          <rect x="112" y="92" width="16" height="70" fill="#991B1B"/>
+          <polyline points="30,118 68,100 94,108 132,80" fill="none" stroke="#991B1B" stroke-width="4"/>
+          <circle cx="132" cy="80" r="6" fill="#991B1B"/>
+          <rect x="20" y="176" width="130" height="5" fill="#4A4A4A"/>
+          <rect x="20" y="188" width="96" height="5" fill="#4A4A4A"/>
+        </g>
+      </svg>
+      <div class="selo">
+        <svg viewBox="0 0 200 200"><polygon id="estrela" fill="#991B1B" stroke="#1A1A1A" stroke-width="3"/>
+          <circle cx="100" cy="100" r="62" fill="none" stroke="#EFE9DC" stroke-width="2.5" stroke-dasharray="3 5"/>
+          <text x="100" y="96" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="44" fill="#EFE9DC" letter-spacing="1">EXTRA!</text>
+          <text x="100" y="124" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="500" font-size="15" fill="#EFE9DC" letter-spacing="3">9 PÁGINAS</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="chapeu">Tecnologia &amp; Contabilidade</div>
+    <h1>A informação que <em>move</em> a contabilidade</h1>
+    <p class="fina">Do conceito de sistema ao Big Data: nove páginas para entender como a tecnologia sustenta a informação contábil.</p>
+    <div class="rodape"><span>Leia as páginas abaixo</span><span class="seta">▼</span></div>
+  </div>
+</article>
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function gear(cx,cy,r,n,d){
+    var p=[],step=Math.PI*2/n;
+    for(var i=0;i<n;i++){
+      var a=i*step;
+      [[a-step*.25,r-d],[a-step*.15,r],[a+step*.15,r],[a+step*.25,r-d]].forEach(function(q,j){
+        p.push((i===0&&j===0?'M':'L')+(cx+q[1]*Math.cos(q[0])).toFixed(1)+' '+(cy+q[1]*Math.sin(q[0])).toFixed(1));
+      });
+    }
+    return p.join(' ')+'Z';
+  }
+  function g(cx,cy,r,n,d,fill,cls,hole){
+    var grp=document.createElementNS(NS,'g'); grp.setAttribute('class',cls||'');
+    var path=document.createElementNS(NS,'path');
+    path.setAttribute('d',gear(cx,cy,r,n,d)+' M'+(cx+hole)+' '+cy+' a'+hole+' '+hole+' 0 1 0 '+(-2*hole)+' 0 a'+hole+' '+hole+' 0 1 0 '+(2*hole)+' 0');
+    path.setAttribute('fill-rule','evenodd'); path.setAttribute('fill',fill);
+    path.setAttribute('stroke','#1A1A1A'); path.setAttribute('stroke-width','6'); path.setAttribute('stroke-linejoin','round');
+    grp.appendChild(path);
+    var c=document.createElementNS(NS,'circle'); c.setAttribute('cx',cx); c.setAttribute('cy',cy); c.setAttribute('r',r*.42);
+    c.setAttribute('fill','none'); c.setAttribute('stroke','#1A1A1A'); c.setAttribute('stroke-width','5');
+    grp.appendChild(c);
+    return grp;
+  }
+  var e=document.getElementById('engr');
+  e.appendChild(g(160,160,92,12,18,'#F5F0E6','gira',20));
+  e.appendChild(g(256,74,52,9,13,'#1A1A1A','gira inv',12));
+  e.appendChild(g(250,236,40,8,11,'#991B1B','gira inv',9));
+
+  // estrela do selo EXTRA!
+  var pts=[],n=18;
+  for(var i=0;i<n*2;i++){var rr=i%2?78:96,a=Math.PI*i/n-Math.PI/2;pts.push((100+rr*Math.cos(a)).toFixed(1)+','+(100+rr*Math.sin(a)).toFixed(1));}
+  document.getElementById('estrela').setAttribute('points',pts.join(' '));
+
+  // A manchete aparece na hora (sem efeito de entrada), porque fica no topo da Capa.
+})();
+</script>
+</body>
+</html>

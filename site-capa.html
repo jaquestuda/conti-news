@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ConTI News · Capa</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;1,400&family=Lora:ital@0;1&family=Courier+Prime:wght@400;700&display=block" rel="stylesheet">
+<style>
+:root{--paper:#EFE9DC;--paper-2:#F5F0E6;--ink:#1A1A1A;--gray:#4A4A4A;--red:#991B1B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 Lora,Georgia,serif}
+nav{background:var(--ink);color:var(--paper);display:flex;justify-content:flex-end;gap:26px;padding:16px 32px;
+  font:500 14px Oswald;letter-spacing:.12em;text-transform:uppercase}
+nav .on{color:#fff;border-bottom:2px solid #E2645A}
+nav .ham{display:none}
+section{padding:28px 0}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+.s2{background:var(--paper-2)}
+iframe{border:0;width:100%;display:block}
+.cab{aspect-ratio:3/1}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.man{aspect-ratio:1/1}
+.chap{font:700 14px "Courier Prime",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin:0}
+h2{font:700 34px/1.15 "Playfair Display";margin:6px 0 14px}
+p{margin:0 0 14px}
+.duas p:not(.chap):not(.ass){text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+nav [data-ir],.grade [data-ir],[data-ir]{cursor:pointer}
+.ass{font-style:italic;color:var(--gray)}
+h3.tit{font:700 30px "Playfair Display";text-align:center;margin:0 0 6px}
+.lt{text-align:center;color:var(--gray);margin-bottom:26px;font-style:italic}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.grade img,.larga img{width:100%;display:block}
+.larga{margin-top:34px}
+.larga p{font-size:15.5px;margin:12px 0 4px}
+.larga a{font:700 13px "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--red);text-decoration:none}
+.grade p{font-size:15.5px;margin:12px 0 4px}
+.grade a{font:700 13px "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--red);text-decoration:none}
+.nav2{display:flex;justify-content:flex-end;align-items:flex-end;gap:24px}
+.btn{background:var(--red);color:#fff;font:500 15px Oswald;letter-spacing:.08em;padding:12px 22px;border-radius:4px}
+.nav2 img{width:140px}
+@media (max-width:760px){
+  nav{justify-content:space-between}
+  nav span:not(.ham){display:none} nav .ham{display:block}
+  .duas,.grade{grid-template-columns:1fr}
+  .w{padding:0 16px}
+  .duas p:not(.chap):not(.ass){text-align:left}
+}
+</style><style>html,body{width:100%;margin:0;overflow-x:hidden}</style>
+</head>
+<body>
+<nav><span class="ham">☰ ConTI News</span><span data-ir="site-capa.html" class="on">Capa</span><span data-ir="site-expediente.html">Expediente</span><span data-ir="site-caderno-1.html">Sistemas de Informação</span><span data-ir="site-caderno-2.html">Informação Contábil (SIC)</span><span data-ir="site-caderno-3.html">ERP</span><span data-ir="site-caderno-4.html">Proteção de Dados (LGPD)</span><span data-ir="site-caderno-5.html">Ética, Fraude &amp; Controle Interno</span><span data-ir="site-caderno-6.html">Big Data Analytics</span><span data-ir="site-editorial.html">Editorial de Fechamento</span></nav>
+
+<section><div class="w"><iframe class="cab" src="embed-1-cabecalho.html"></iframe></div></section>
+
+<section><div class="w duas">
+  <iframe class="man" src="embed-2-manchete.html"></iframe>
+  <div>
+    <p class="chap">Carta ao leitor</p>
+    <h2>Bem-vindo à primeira edição</h2>
+    <p>Toda empresa produz dados a cada minuto: uma venda registrada, um estoque que baixa, uma nota fiscal emitida. Mas dado solto não decide nada. É quando entra num sistema, que coleta, processa e entrega, que ele vira informação capaz de orientar gestores, investidores e o fisco.</p>
+    <p>O ConTI News nasce para contar essa história em linguagem de jornal. Nesta edição especial, produzida pelo Grupo 01 da disciplina de Tecnologia da Informação, sob orientação da Profa. Dra. Josicleide de Amorim Pereira Moreira, você percorre nove páginas: depois do Expediente, vêm cinco páginas temáticas, dos fundamentos dos Sistemas de Informação ao Sistema de Informação Contábil, do ERP que integra a empresa à LGPD que protege os dados, até a ética e os controles que mantêm tudo isso confiável. Depois vem uma reportagem especial sobre Big Data Analytics, assinada por colegas convidados, e o editorial de fechamento.</p>
+    <p>Cada página temática traz a matéria principal, um passatempo para testar o que você aprendeu, as dicas do Caderno Cultura e as referências consultadas. Use o menu no topo ou vire a página no canto inferior.</p>
+    <p class="ass">Boa leitura! · A Redação, Grupo 01</p>
+  </div>
+</div></section>
+
+<section class="s2"><div class="w">
+  <h3 class="tit">Nesta edição</h3>
+  <div class="lt">Escolha uma página: toque na manchete para abrir</div>
+  <div class="grade">
+    <div><img src="imagens/expediente.png" alt="" data-ir="site-expediente.html"><p>Missão, visão, valores e a equipe de redação do Grupo 01.</p><a data-ir="site-expediente.html">Ler a Pág. 2 · Expediente →</a></div>
+    <div><img src="imagens/caderno-1-sistemas.png" alt="" data-ir="site-caderno-1.html"><p>Entrada, processamento, saída e retroação: como a empresa funciona como um sistema aberto.</p><a data-ir="site-caderno-1.html">Ler a Pág. 3 · Sistemas de Informação →</a></div>
+    <div><img src="imagens/caderno-2-sic.png" alt="" data-ir="site-caderno-2.html"><p>Quem usa a informação contábil, para que ela serve e os nove componentes do SIC.</p><a data-ir="site-caderno-2.html">Ler a Pág. 4 · Informação Contábil →</a></div>
+    <div><img src="imagens/caderno-3-erp.png" alt="" data-ir="site-caderno-3.html"><p>Um só banco de dados para compras, estoque, vendas, folha e contabilidade.</p><a data-ir="site-caderno-3.html">Ler a Pág. 5 · ERP →</a></div>
+    <div><img src="imagens/caderno-4-lgpd.png" alt="" data-ir="site-caderno-4.html"><p>Princípios, direitos dos titulares e o cuidado com dados pessoais na rotina contábil.</p><a data-ir="site-caderno-4.html">Ler a Pág. 6 · Proteção de Dados →</a></div>
+    <div><img src="imagens/caderno-5-etica.png" alt="" data-ir="site-caderno-5.html"><p>Fraudes digitais, Código de Ética e os cinco componentes do controle interno (COSO).</p><a data-ir="site-caderno-5.html">Ler a Pág. 7 · Ética, Fraude &amp; Controle →</a></div>
+  </div>
+  <div class="larga"><img src="imagens/caderno-6-bigdata.png" alt="" data-ir="site-caderno-6.html"><p>Coleta, os 7 V's, as ferramentas e as profissões dos dados, numa reportagem especial do grupo Big Data Analytics.</p><a data-ir="site-caderno-6.html">Ler a Pág. 8 · Big Data Analytics →</a><p style="margin-top:22px">Fecha a edição: <a data-ir="site-editorial.html">Pág. 9 · Editorial de Fechamento →</a></p></div>
+</div></section>
+
+<section><div class="w nav2"><span class="btn" data-ir="site-expediente.html">Pág. 2: Expediente →</span><img src="imagens/vire.gif" alt="Vire a página" data-ir="site-expediente.html"></div></section>
+<script src="virar.js"></script>
+</body></html>

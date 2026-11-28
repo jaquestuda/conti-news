@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Pág. 5 · Sem ERP e com ERP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Pág. 5 · Sem ERP e com ERP.
+   Proporção recomendada no Google Sites: retrato 4:5 (ex.: 400 × 500). Interativo: alterna entre os dois cenários; setas animadas.
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 0.8vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*125);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+
+.bt{appearance:none;cursor:pointer;border:max(1px,calc(var(--u)*.32)) solid var(--ink);background:var(--paper);color:var(--ink);
+  font:700 calc(var(--u)*3)/1.1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase;
+  transition:background .2s,color .2s,transform .15s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bt:hover{transform:translateY(calc(var(--u)*-.3))}
+.bt:focus-visible{outline:calc(var(--u)*.5) solid var(--red);outline-offset:calc(var(--u)*.4)}
+.bt[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.dica{margin:calc(var(--u)*2) 0 calc(var(--u)*1.6);font:500 calc(var(--u)*2.5)/1.2 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red);text-align:center}
+.painel{flex:1 1 auto;border-top:calc(var(--u)*.3) solid var(--ink);margin-top:calc(var(--u)*2.2);padding-top:calc(var(--u)*1.8)}
+.painel h3{margin:0;font:700 calc(var(--u)*4.6)/1.05 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.painel h3 span{display:block;margin-top:calc(var(--u)*.6);font:italic 400 calc(var(--u)*3)/1.2 "Playfair Display",serif;text-transform:none;letter-spacing:0;color:var(--red)}
+.painel p{margin:calc(var(--u)*1.2) 0 0;font:400 calc(var(--u)*3.45)/1.42 "Playfair Display",serif}
+.painel dl{margin:calc(var(--u)*1.2) 0 0;display:grid;grid-template-columns:auto 1fr;gap:calc(var(--u)*.9) calc(var(--u)*1.6)}
+.painel dt{font:700 calc(var(--u)*2.4)/1.5 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.painel dd{margin:0;font:400 calc(var(--u)*3.3)/1.35 "Playfair Display",serif}
+.painel .ex{margin-top:calc(var(--u)*1.4);background:var(--paper);border-left:calc(var(--u)*.8) solid var(--red);padding:calc(var(--u)*1.3) calc(var(--u)*1.8);
+  font:italic 400 calc(var(--u)*3.4)/1.35 "Playfair Display",serif}
+.troca{animation:troca .35s ease}
+@keyframes troca{from{opacity:.2;transform:translateY(calc(var(--u)*1))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.troca{animation:none}.bt{transition:none}}
+
+.troca2{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.2);margin-top:calc(var(--u)*2.4)}
+.troca2 .bt{padding:calc(var(--u)*1.8) 0;font-size:calc(var(--u)*3.4)}
+.troca2 .bt[data-k="sem"][aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.arte{margin-top:calc(var(--u)*2);height:calc(var(--u)*55)}
+.arte svg{width:100%;height:100%}
+.arte svg[hidden]{display:none}
+.flecha{stroke-dasharray:7 6;animation:corre .7s linear infinite}
+@keyframes corre{to{stroke-dashoffset:-13}}
+.painel{margin-top:calc(var(--u)*1.6);padding-top:calc(var(--u)*1.4)}
+.painel ul{margin:calc(var(--u)*1.1) 0 0;padding-left:calc(var(--u)*4);font:400 calc(var(--u)*3.3)/1.4 "Playfair Display",serif}
+.painel li::marker{color:var(--red)}
+@media (prefers-reduced-motion: reduce){.flecha{animation:none}}
+
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="A empresa sem ERP e com ERP">
+  <div class="moldura">
+    <div class="faixa"><span>Antes e depois</span><small>Toque para<br>comparar</small></div>
+    <div class="troca2"><button class="bt" data-k="sem" aria-pressed="true">Sem ERP</button><button class="bt" data-k="com" aria-pressed="false">Com ERP</button></div>
+    <div class="arte" aria-hidden="true"><svg viewBox="0 0 400 270" class="d" id="d-sem"><defs><pattern id="pt2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3" cy="3" r="1.6" fill="#1A1A1A"/></pattern></defs><rect x="16" y="22" width="108" height="32" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3.5"/><text x="70" y="44" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="14" fill="#1A1A1A" letter-spacing="1">VENDAS</text><line class="flecha" x1="70" y1="56" x2="70" y2="82" stroke="#991B1B" stroke-width="4"/><polygon points="64,80 76,80 70,90" fill="#991B1B"/><path d="M24 118 Q30 100 50 102 Q70 92 92 102 Q114 102 116 118 Z" fill="url(#pt2)" stroke="#1A1A1A" stroke-width="2.5"/><path d="M12 122 q8 -5 16 0 t16 0 M96 122 q8 -5 16 0 t16 0" fill="none" stroke="#4A4A4A" stroke-width="2"/><path d="M59.0 93.0 V107.0 A11.0 5 0 0 0 81.0 107.0 V93.0" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3"/><ellipse cx="70" cy="93.0" rx="11.0" ry="5" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3"/><circle cx="135" cy="108" r="9" fill="#1A1A1A"/><path d="M131 104 L139 112 M139 104 L131 112" stroke="#fff" stroke-width="2.5"/><rect x="146" y="22" width="108" height="32" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3.5"/><text x="200" y="44" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="14" fill="#1A1A1A" letter-spacing="1">ESTOQUE</text><line class="flecha" x1="200" y1="56" x2="200" y2="82" stroke="#991B1B" stroke-width="4"/><polygon points="194,80 206,80 200,90" fill="#991B1B"/><path d="M154 118 Q160 100 180 102 Q200 92 222 102 Q244 102 246 118 Z" fill="url(#pt2)" stroke="#1A1A1A" stroke-width="2.5"/><path d="M142 122 q8 -5 16 0 t16 0 M226 122 q8 -5 16 0 t16 0" fill="none" stroke="#4A4A4A" stroke-width="2"/><path d="M189.0 93.0 V107.0 A11.0 5 0 0 0 211.0 107.0 V93.0" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3"/><ellipse cx="200" cy="93.0" rx="11.0" ry="5" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3"/><circle cx="265" cy="108" r="9" fill="#1A1A1A"/><path d="M261 104 L269 112 M269 104 L261 112" stroke="#fff" stroke-width="2.5"/><rect x="276" y="22" width="108" height="32" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3.5"/><text x="330" y="44" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="14" fill="#1A1A1A" letter-spacing="1">FINANCEIRO</text><line class="flecha" x1="330" y1="56" x2="330" y2="82" stroke="#991B1B" stroke-width="4"/><polygon points="324,80 336,80 330,90" fill="#991B1B"/><path d="M284 118 Q290 100 310 102 Q330 92 352 102 Q374 102 376 118 Z" fill="url(#pt2)" stroke="#1A1A1A" stroke-width="2.5"/><path d="M272 122 q8 -5 16 0 t16 0 M356 122 q8 -5 16 0 t16 0" fill="none" stroke="#4A4A4A" stroke-width="2"/><path d="M319.0 93.0 V107.0 A11.0 5 0 0 0 341.0 107.0 V93.0" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3"/><ellipse cx="330" cy="93.0" rx="11.0" ry="5" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3"/><rect x="16" y="140" width="108" height="32" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3.5"/><text x="70" y="162" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="14" fill="#1A1A1A" letter-spacing="1">COMPRAS</text><line class="flecha" x1="70" y1="174" x2="70" y2="200" stroke="#991B1B" stroke-width="4"/><polygon points="64,198 76,198 70,208" fill="#991B1B"/><path d="M24 236 Q30 218 50 220 Q70 210 92 220 Q114 220 116 236 Z" fill="url(#pt2)" stroke="#1A1A1A" stroke-width="2.5"/><path d="M12 240 q8 -5 16 0 t16 0 M96 240 q8 -5 16 0 t16 0" fill="none" stroke="#4A4A4A" stroke-width="2"/><path d="M59.0 211.0 V225.0 A11.0 5 0 0 0 81.0 225.0 V211.0" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3"/><ellipse cx="70" cy="211.0" rx="11.0" ry="5" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3"/><circle cx="135" cy="226" r="9" fill="#1A1A1A"/><path d="M131 222 L139 230 M139 222 L131 230" stroke="#fff" stroke-width="2.5"/><rect x="146" y="140" width="108" height="32" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3.5"/><text x="200" y="162" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="14" fill="#1A1A1A" letter-spacing="1">RH</text><line class="flecha" x1="200" y1="174" x2="200" y2="200" stroke="#991B1B" stroke-width="4"/><polygon points="194,198 206,198 200,208" fill="#991B1B"/><path d="M154 236 Q160 218 180 220 Q200 210 222 220 Q244 220 246 236 Z" fill="url(#pt2)" stroke="#1A1A1A" stroke-width="2.5"/><path d="M142 240 q8 -5 16 0 t16 0 M226 240 q8 -5 16 0 t16 0" fill="none" stroke="#4A4A4A" stroke-width="2"/><path d="M189.0 211.0 V225.0 A11.0 5 0 0 0 211.0 225.0 V211.0" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3"/><ellipse cx="200" cy="211.0" rx="11.0" ry="5" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3"/><circle cx="265" cy="226" r="9" fill="#1A1A1A"/><path d="M261 222 L269 230 M269 222 L261 230" stroke="#fff" stroke-width="2.5"/><rect x="276" y="140" width="108" height="32" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3.5"/><text x="330" y="162" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="14" fill="#1A1A1A" letter-spacing="1">CONTÁBIL</text><line class="flecha" x1="330" y1="174" x2="330" y2="200" stroke="#991B1B" stroke-width="4"/><polygon points="324,198 336,198 330,208" fill="#991B1B"/><path d="M284 236 Q290 218 310 220 Q330 210 352 220 Q374 220 376 236 Z" fill="url(#pt2)" stroke="#1A1A1A" stroke-width="2.5"/><path d="M272 240 q8 -5 16 0 t16 0 M356 240 q8 -5 16 0 t16 0" fill="none" stroke="#4A4A4A" stroke-width="2"/><path d="M319.0 211.0 V225.0 A11.0 5 0 0 0 341.0 225.0 V211.0" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3"/><ellipse cx="330" cy="211.0" rx="11.0" ry="5" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3"/><text x="200" y="264" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="13" fill="#991B1B">CADA SETOR, SUA ILHA DE DADOS</text></svg><svg viewBox="0 0 400 270" class="d" id="d-com" hidden><line class="flecha" x1="200" y1="30" x2="200" y2="128" stroke="#1A1A1A" stroke-width="4"/><line class="flecha" x1="326" y1="79" x2="200" y2="128" stroke="#1A1A1A" stroke-width="4"/><line class="flecha" x1="326" y1="177" x2="200" y2="128" stroke="#1A1A1A" stroke-width="4"/><line class="flecha" x1="200" y1="226" x2="200" y2="128" stroke="#1A1A1A" stroke-width="4"/><line class="flecha" x1="74" y1="177" x2="200" y2="128" stroke="#1A1A1A" stroke-width="4"/><line class="flecha" x1="74" y1="79" x2="200" y2="128" stroke="#1A1A1A" stroke-width="4"/><rect x="146" y="14" width="108" height="32" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3.5"/><text x="200" y="36" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="14" fill="#1A1A1A" letter-spacing="1">VENDAS</text><rect x="272" y="63" width="108" height="32" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3.5"/><text x="326" y="85" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="14" fill="#1A1A1A" letter-spacing="1">ESTOQUE</text><rect x="272" y="161" width="108" height="32" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3.5"/><text x="326" y="183" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="14" fill="#1A1A1A" letter-spacing="1">FINANCEIRO</text><rect x="146" y="210" width="108" height="32" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3.5"/><text x="200" y="232" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="14" fill="#1A1A1A" letter-spacing="1">COMPRAS</text><rect x="20" y="161" width="108" height="32" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3.5"/><text x="74" y="183" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="14" fill="#1A1A1A" letter-spacing="1">RH</text><rect x="20" y="63" width="108" height="32" fill="#991B1B" stroke="#1A1A1A" stroke-width="3.5"/><text x="74" y="85" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="14" fill="#F5F0E6" letter-spacing="1">CONTÁBIL</text><path d="M163.0 102.0 V154.0 A37.0 5 0 0 0 237.0 154.0 V102.0" fill="#1A1A1A" stroke="#F5F0E6" stroke-width="3"/><ellipse cx="200" cy="102.0" rx="37.0" ry="5" fill="#1A1A1A" stroke="#F5F0E6" stroke-width="3"/><text x="200" y="128" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="12" fill="#F5F0E6" letter-spacing="1">BANCO</text><text x="200" y="143" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="12" fill="#F5F0E6" letter-spacing="1">ÚNICO</text><text x="200" y="264" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="13" fill="#1A1A1A">TODOS OS SETORES, UM SÓ BANCO</text></svg></div>
+    <div class="painel" id="painel" aria-live="polite"></div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},0);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+(function(){
+  var D={"sem": {"t": "Ilhas de informação", "s": "Cada setor guarda seus dados separados", "l": ["O mesmo dado é digitado várias vezes.", "Os números de uma área não batem com os da outra.", "O fechamento contábil espera papéis e planilhas."]}, "com": {"t": "Um só banco de dados", "s": "Módulos integrados, dado lançado uma vez", "l": ["O dado é registrado na origem, por quem faz a operação.", "Todas as áreas veem a mesma informação, em tempo real.", "Cada registro guarda quem fez, o quê e quando."]}}, bts=[].slice.call(document.querySelectorAll('[data-k]')), p=document.getElementById('painel');
+  function mostra(k){
+    var d=D[k];
+    bts.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-k')===k))});
+    p.innerHTML=(function(d){var s=d.t==='Ilhas de informação';document.getElementById('d-sem').toggleAttribute('hidden',!s);document.getElementById('d-com').toggleAttribute('hidden',s);return '<h3>'+d.t+'<span>'+d.s+'</span></h3><ul>'+d.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'})(d);
+    p.classList.remove('troca'); void p.offsetWidth; p.classList.add('troca');
+  }
+  bts.forEach(function(b){b.addEventListener('click',function(){mostra(b.getAttribute('data-k'))})});
+  mostra("sem");
+})();
+
+</script>
+</body>
+</html>

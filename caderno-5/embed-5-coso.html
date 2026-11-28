@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Pág. 7 · COSO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Pág. 7 · COSO.
+   Proporção recomendada no Google Sites: retrato 3:4 (ex.: 360 × 480). Interativo: o templo se monta; toque na base e nos pilares.
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 0.75vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*133.33);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+
+.dica{margin:calc(var(--u)*1.8) 0 0;font:700 calc(var(--u)*2.3)/1.2 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--red);text-align:center}
+.templo{margin-top:calc(var(--u)*1.4);display:flex;flex-direction:column;align-items:stretch}
+.teto{position:relative;height:calc(var(--u)*13);background:var(--ink);color:var(--paper);clip-path:polygon(50% 0,100% 100%,0 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:calc(var(--u)*1.3);text-align:center}
+.teto b{font:700 calc(var(--u)*2.3)/1 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--red-l)}
+.teto span{margin-top:calc(var(--u)*.6);font:700 calc(var(--u)*2.5)/1.1 "Playfair Display",serif}
+.friso{height:calc(var(--u)*1.6);background:var(--ink);margin:calc(var(--u)*.6) 0 calc(var(--u)*.6)}
+.pilares{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*1.6);padding:0 calc(var(--u)*2.2)}
+.blo{appearance:none;cursor:pointer;font:inherit;color:var(--ink);border:max(1px,calc(var(--u)*.3)) solid var(--ink);background:var(--paper);
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .25s,color .25s,transform .25s}
+.blo:focus-visible{outline:calc(var(--u)*.5) solid var(--red);outline-offset:calc(var(--u)*.3)}
+.pilares .blo{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:calc(var(--u)*1);height:calc(var(--u)*30);
+  padding:calc(var(--u)*1.6) calc(var(--u)*.6);background:repeating-linear-gradient(90deg,var(--paper) 0 calc(var(--u)*2.4),#E6DCC8 calc(var(--u)*2.4) calc(var(--u)*3))}
+.blo svg{width:calc(var(--u)*7);height:calc(var(--u)*7);flex:0 0 auto}
+.blo i{font:700 calc(var(--u)*2.1)/1 "Courier Prime",monospace;font-style:normal;color:var(--red)}
+.blo b{font:700 calc(var(--u)*2.55)/1.12 "Playfair Display",serif;text-align:center}
+.base{margin-top:calc(var(--u)*.6);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:calc(var(--u)*1.6);padding:calc(var(--u)*1.4) calc(var(--u)*2.2);
+  background:var(--ink);color:var(--paper)}
+.base svg{width:calc(var(--u)*6.4);height:calc(var(--u)*6.4)}
+.base b{font-size:calc(var(--u)*3.4);text-align:left}
+.base i{color:var(--red-l)}
+.degrau{height:calc(var(--u)*1.4);background:var(--ink);margin:calc(var(--u)*.5) calc(var(--u)*-1.2) 0}
+.blo:hover{transform:translateY(calc(var(--u)*-.4))}
+.blo.on{background:var(--red);color:#fff;border-color:var(--red)}
+.blo.on i{color:#fff}
+.base.on{background:var(--red)}
+/* montagem: base, pilares e telhado sobem em sequência */
+.monta .base,.monta .degrau{animation:sobe .5s ease both}
+.monta .pilares .blo{animation:ergue .55s cubic-bezier(.3,1.3,.5,1) both;transform-origin:bottom}
+.monta .pilares .blo:nth-child(1){animation-delay:.35s} .monta .pilares .blo:nth-child(2){animation-delay:.5s}
+.monta .pilares .blo:nth-child(3){animation-delay:.65s} .monta .pilares .blo:nth-child(4){animation-delay:.8s}
+.monta .friso,.monta .teto{animation:desce .5s ease 1.05s both}
+@keyframes sobe{from{opacity:0;transform:translateY(calc(var(--u)*3))}to{opacity:1;transform:none}}
+@keyframes ergue{from{opacity:0;transform:scaleY(.2)}to{opacity:1;transform:none}}
+@keyframes desce{from{opacity:0;transform:translateY(calc(var(--u)*-4))}to{opacity:1;transform:none}}
+.ficha{flex:1 1 auto;margin-top:calc(var(--u)*2);border-top:calc(var(--u)*.3) solid var(--ink);padding-top:calc(var(--u)*1.4)}
+.ficha .k{font:700 calc(var(--u)*2.3)/1 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.ficha h3{margin:calc(var(--u)*.6) 0 0;font:700 calc(var(--u)*4.4)/1.05 "Playfair Display",serif}
+.ficha p{margin:calc(var(--u)*.8) 0 0;font:400 calc(var(--u)*3.2)/1.36 "Playfair Display",serif}
+.ficha ul{margin:calc(var(--u)*1) 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:calc(var(--u)*.7)}
+.ficha li{font:700 calc(var(--u)*2.2)/1.2 "Courier Prime",monospace;border:max(1px,calc(var(--u)*.18)) solid var(--ink);padding:calc(var(--u)*.6) calc(var(--u)*.9)}
+.troca{animation:troca .35s ease}
+@keyframes troca{from{opacity:.2;transform:translateY(calc(var(--u)*1))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.monta *{animation:none !important}.troca{animation:none}.blo{transition:none}}
+
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="Os cinco componentes do controle interno segundo o COSO, como um templo">
+  <div class="moldura">
+    <div class="faixa"><span>Controle interno</span><small>COSO<br>2013</small></div>
+    <div class="dica">Toque na base e em cada pilar</div>
+    <div class="templo" id="templo">
+      <div class="teto"><b>Objetivos</b><span>Operacionais · Divulgação · Conformidade</span></div>
+      <div class="friso"></div>
+      <div class="pilares"><button class="blo" data-k="ris" aria-pressed="false"><svg viewBox="0 0 40 40"><path d="M20 4 L37 34 H3 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M20 14 V24" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="20" cy="29" r="2.2" fill="currentColor"/></svg><i>2</i><b>Avaliação de riscos</b></button><button class="blo" data-k="atv" aria-pressed="false"><svg viewBox="0 0 40 40"><rect x="8" y="18" width="24" height="18" rx="2" fill="currentColor"/><path d="M13 18 V12 a7 7 0 0 1 14 0 V18" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="20" cy="26" r="2.5" fill="#F5F0E6"/></svg><i>3</i><b>Atividades de controle</b></button><button class="blo" data-k="inf" aria-pressed="false"><svg viewBox="0 0 40 40"><path d="M6 15 H14 L28 7 V33 L14 25 H6 Z" fill="currentColor"/><path d="M32 14 q4 6 0 12" stroke="currentColor" stroke-width="3" fill="none"/></svg><i>4</i><b>Informação e comunicação</b></button><button class="blo" data-k="mon" aria-pressed="false"><svg viewBox="0 0 40 40"><path d="M3 20 Q20 4 37 20 Q20 36 3 20 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="6" fill="currentColor"/></svg><i>5</i><b>Atividades de monitoramento</b></button></div>
+      <button class="blo base" data-k="amb" aria-pressed="false"><svg viewBox="0 0 40 40"><path d="M20 4 V34 M8 34 H32" stroke="currentColor" stroke-width="3" fill="none"/><path d="M6 12 H34" stroke="currentColor" stroke-width="3"/><path d="M6 12 L2 22 H10 Z M34 12 L30 22 H38 Z" fill="currentColor"/><circle cx="20" cy="6" r="3" fill="currentColor"/></svg><b>Ambiente de controle</b><i>1 · a base</i></button>
+      <div class="degrau"></div>
+    </div>
+    <div class="ficha" id="ficha" aria-live="polite"></div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},0);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+(function(){
+  var D={"amb": {"n": 1, "t": "Ambiente de controle", "q": 5, "p": "A base de tudo: a cultura ética, os valores, a estrutura e o estilo de liderança. É o “tom que vem do topo”.", "l": ["Integridade e valores éticos da alta administração", "Comprometimento com a competência", "Filosofia e estilo da administração", "Estrutura e responsabilidades definidas", "Políticas de RH: contratação, avaliação e promoção"]}, "ris": {"n": 2, "t": "Avaliação de riscos", "q": 4, "p": "Identificar e analisar riscos internos e externos que podem impedir os objetivos, inclusive o risco de fraude.", "l": ["Identificar riscos: operacionais, financeiros e de compliance", "Avaliar a probabilidade e o impacto", "Desenvolver respostas para reduzir os riscos"]}, "atv": {"n": 3, "t": "Atividades de controle", "q": 3, "p": "Políticas e procedimentos que garantem as ações para reduzir os riscos, incluindo os controles de tecnologia.", "l": ["Segregação de funções: quem autoriza não executa nem registra", "Aprovação e autorização formal", "Conciliações e revisões periódicas", "Acesso restrito a sistemas e documentos"]}, "inf": {"n": 4, "t": "Informação e comunicação", "q": 3, "p": "Informação relevante, confiável e acessível circulando dentro e fora da empresa.", "l": ["Relatórios contábeis e operacionais confiáveis", "Canais de denúncia eficazes", "Comunicação clara entre departamentos", "Fluxo de informação para a decisão"]}, "mon": {"n": 5, "t": "Atividades de monitoramento", "q": 2, "p": "Avaliar continuamente se os controles funcionam e corrigir o que falhar.", "l": ["Avaliações internas regulares", "Auditorias internas e externas", "Revisões por supervisores", "Indicadores e alertas do sistema"]}}, b=[].slice.call(document.querySelectorAll('.blo')), f=document.getElementById('ficha'), t=document.getElementById('templo');
+  function mostra(k){
+    b.forEach(function(x){ var on=x.getAttribute('data-k')===k; x.classList.toggle('on',on); x.setAttribute('aria-pressed',String(on)); });
+    var d=D[k]; f.innerHTML='<div class="k">Componente '+d.n+' de 5 · '+d.q+' princípios</div><h3>'+d.t+'</h3><p>'+d.p+'</p><ul>'+d.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
+    f.classList.remove('troca'); void f.offsetWidth; f.classList.add('troca'); document.body.setAttribute('data-test',k);
+  }
+  b.forEach(function(x){ x.addEventListener('click',function(){mostra(x.getAttribute('data-k'))}); });
+  mostra('amb');
+  if('IntersectionObserver' in window){ t.style.visibility='hidden';
+    var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); t.style.visibility=''; t.classList.add('monta'); } },{threshold:.3}); io.observe(t);
+  }
+})();
+
+</script>
+</body>
+</html>

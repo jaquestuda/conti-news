@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Pág. 3 · Parâmetros do sistema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Pág. 3 · Parâmetros do sistema.
+   Proporção recomendada no Google Sites: retrato 4:5 (ex.: 400 × 500). Interativo: toque/clique nos blocos.
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 0.8vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*125);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+
+.dica{margin:calc(var(--u)*2.4) 0 calc(var(--u)*5.6);font:700 calc(var(--u)*2.5)/1.2 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--red);text-align:center}
+.amb{position:relative;border:max(1px,calc(var(--u)*.35)) dashed var(--ink);padding:calc(var(--u)*5.4) calc(var(--u)*2.2) calc(var(--u)*2.4)}
+.amb > .bt.ambiente{position:absolute;top:calc(var(--u)*-2.6);left:50%;transform:translateX(-50%);width:auto;padding:calc(var(--u)*.9) calc(var(--u)*2.4);background:var(--paper-2)}
+.fluxo{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:calc(var(--u)*.8)}
+.seta{font:700 calc(var(--u)*4.6)/1 Oswald,sans-serif}
+.bt{appearance:none;cursor:pointer;width:100%;border:max(1px,calc(var(--u)*.35)) solid var(--ink);background:var(--paper);color:var(--ink);
+  font:700 calc(var(--u)*3.1)/1.1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:calc(var(--u)*3.6) calc(var(--u)*.6);
+  transition:background .2s,color .2s,transform .15s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bt small{display:block;font:italic 400 calc(var(--u)*2.3)/1.2 "Playfair Display",serif;letter-spacing:0;text-transform:none;color:var(--gray);margin-top:calc(var(--u)*.6)}
+.bt:hover{transform:translateY(calc(var(--u)*-.3))}
+.bt:focus-visible{outline:calc(var(--u)*.5) solid var(--red);outline-offset:calc(var(--u)*.4)}
+.bt[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.bt[aria-pressed="true"] small{color:var(--red-l)}
+.retro{margin-top:calc(var(--u)*1.6);display:flex;align-items:center;gap:calc(var(--u)*1)}
+.retro .linha{flex:1;height:calc(var(--u)*5.5);border:max(1px,calc(var(--u)*.35)) dashed var(--red);border-top:0}
+.retro .bt{width:auto;padding:calc(var(--u)*1.4) calc(var(--u)*2);border-color:var(--red);color:var(--red)}
+.retro .bt[aria-pressed="true"]{background:var(--red);color:#fff;border-color:var(--red)}
+.painel{margin-top:calc(var(--u)*1.8);flex:1 1 auto;border-top:calc(var(--u)*.3) solid var(--ink);padding-top:calc(var(--u)*2)}
+.painel h3{margin:0;font:700 calc(var(--u)*5)/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.painel h3 span{font:500 calc(var(--u)*2.6)/1 Oswald,sans-serif;letter-spacing:.14em;color:var(--gray);margin-left:calc(var(--u)*1.2)}
+.painel .def{margin:calc(var(--u)*1.4) 0 0;font:400 calc(var(--u)*3.8)/1.42 "Playfair Display",serif}
+.painel .ex{margin-top:calc(var(--u)*1.6);background:var(--paper);border-left:calc(var(--u)*.8) solid var(--red);padding:calc(var(--u)*1.5) calc(var(--u)*2);
+  font:italic 400 calc(var(--u)*3.7)/1.42 "Playfair Display",serif}
+.painel .ex b{font:700 calc(var(--u)*2.4)/1 Oswald,sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:calc(var(--u)*.7)}
+.troca{animation:troca .35s ease}
+@keyframes troca{from{opacity:.2;transform:translateY(calc(var(--u)*1))}to{opacity:1;transform:none}}
+/* Ciclo sem fim: a bolinha percorre entrada → processo → saída → retroação → entrada */
+.amb .bt,.amb .seta,.retro .linha{position:relative;z-index:1}
+.amb .seta{z-index:0}
+.retro .linha{z-index:0}
+#ciclo{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+#ciclo .rastro{fill:var(--red);opacity:.35}
+.bt.passa{box-shadow:0 0 0 calc(var(--u)*.5) var(--red-l);transform:translateY(calc(var(--u)*-.3))}
+.ciclo-leg{display:flex;justify-content:center;align-items:center;gap:calc(var(--u)*1);margin-top:calc(var(--u)*1.4);
+  font:700 calc(var(--u)*2.3)/1 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.ciclo-leg i{display:inline-block;width:calc(var(--u)*1.8);height:calc(var(--u)*1.8);border-radius:50%;background:var(--red);box-shadow:0 0 0 calc(var(--u)*.35) #fff,0 0 0 calc(var(--u)*.55) var(--red)}
+@media (prefers-reduced-motion: reduce){.troca{animation:none}.bt{transition:none}#ciclo{display:none}}
+
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="Parâmetros do sistema: exemplo da padaria">
+  <div class="moldura">
+    <div class="faixa"><span>Parâmetros do sistema</span><small>Exemplo:<br>uma padaria</small></div>
+    <div class="dica">Toque nos blocos do diagrama</div>
+    <div class="amb">
+      <button class="bt ambiente" data-k="ambiente" aria-pressed="false">Ambiente</button>
+      <div class="fluxo">
+        <button class="bt" data-k="entrada" aria-pressed="true">Entrada<small>input</small></button><span class="seta" aria-hidden="true">→</span>
+        <button class="bt" data-k="processo" aria-pressed="false">Processo<small>throughput</small></button><span class="seta" aria-hidden="true">→</span>
+        <button class="bt" data-k="saida" aria-pressed="false">Saída<small>output</small></button>
+      </div>
+      <div class="retro"><span class="linha" aria-hidden="true"></span><button class="bt" data-k="retroacao" aria-pressed="false">↺ Retroação</button><span class="linha" aria-hidden="true"></span></div>
+      <svg id="ciclo" aria-hidden="true"><path id="trilha" fill="none" stroke="none"/><circle class="rastro" id="r2" r="4"/><circle class="rastro" id="r1" r="5"/><circle id="bola" r="7" fill="#991B1B" stroke="#fff" stroke-width="2.5"/></svg>
+    </div>
+    <div class="ciclo-leg"><i aria-hidden="true"></i>Um ciclo sem fim: a saída volta como retroação</div>
+    <div class="painel" id="painel" aria-live="polite"></div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},0);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+(function(){
+  var D={
+    entrada:['Entrada','input','O que o sistema recebe do ambiente para poder funcionar.','Farinha, energia, equipamentos e trabalho.'],
+    processo:['Processo','throughput','A transformação das entradas em saídas.','Preparo da massa e forno dos pães.'],
+    saida:['Saída','output','O resultado que o sistema devolve ao ambiente.','Pães e bolos vendidos.'],
+    retroacao:['Retroação','feedback','Compara o resultado com um padrão e ajusta o funcionamento do sistema.','A opinião dos clientes e as sobras do dia ajustam a produção de amanhã.'],
+    ambiente:['Ambiente','meio','Tudo o que envolve o sistema; há interação constante entre os dois.','Clientes, fornecedores, concorrentes e prefeitura.']
+  };
+  var bts=[].slice.call(document.querySelectorAll('.bt')), p=document.getElementById('painel');
+  function mostra(k){
+    var d=D[k];
+    bts.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-k')===k))});
+    p.innerHTML='<h3>'+d[0]+'<span>'+d[1]+'</span></h3><p class="def">'+d[2]+'</p><div class="ex"><b>Na padaria</b>'+d[3]+'</div>';
+    p.classList.remove('troca'); void p.offsetWidth; p.classList.add('troca');
+  }
+  bts.forEach(function(b){b.addEventListener('click',function(){mostra(b.getAttribute('data-k'))})});
+  mostra('entrada');
+
+  // Bolinha do ciclo: percorre o caminho entrada → processo → saída → retroação → entrada, sem parar.
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var amb=document.querySelector('.amb'), trilha=document.getElementById('trilha'), bola=document.getElementById('bola'),
+      r1=document.getElementById('r1'), r2=document.getElementById('r2'), linhas=document.querySelectorAll('.retro .linha'),
+      blocos=[].slice.call(document.querySelectorAll('.fluxo .bt, .retro .bt')), total=0, raio=7;
+  function caixa(el){ var a=amb.getBoundingClientRect(), r=el.getBoundingClientRect();
+    return {l:r.left-a.left-amb.clientLeft, r:r.right-a.left-amb.clientLeft, t:r.top-a.top-amb.clientTop, b:r.bottom-a.top-amb.clientTop}; }
+  function monta(){
+    var e=caixa(blocos[0]), le=caixa(linhas[0]), ld=caixa(linhas[1]);
+    var y=(e.t+e.b)/2, bw=parseFloat(getComputedStyle(linhas[0]).borderBottomWidth)||2;
+    var xe=(e.l+e.r)/2, xL=le.l+bw/2, xR=ld.r-bw/2, yB=le.b-bw/2;
+    trilha.setAttribute('d','M'+xe+' '+y+' H'+xR+' V'+yB+' H'+xL+' V'+y+' Z');
+    total=trilha.getTotalLength();
+    raio=Math.max(5,amb.clientWidth*0.018); bola.setAttribute('r',raio); r1.setAttribute('r',raio*.75); r2.setAttribute('r',raio*.55);
+  }
+  function ponto(d){ return trilha.getPointAtLength(((d%total)+total)%total); }
+  var t0=null, volta=5200;
+  function quadro(t){
+    if(t0===null) t0=t;
+    if(total>0){
+      var d=((t-t0)%volta)/volta*total, p=ponto(d), q1=ponto(d-raio*2.2), q2=ponto(d-raio*4.2);
+      bola.setAttribute('cx',p.x); bola.setAttribute('cy',p.y);
+      r1.setAttribute('cx',q1.x); r1.setAttribute('cy',q1.y); r2.setAttribute('cx',q2.x); r2.setAttribute('cy',q2.y);
+      blocos.forEach(function(b){ var c=caixa(b), dentro=p.x>c.l&&p.x<c.r&&p.y>c.t&&p.y<c.b; b.classList.toggle('passa',dentro); });
+    }
+    requestAnimationFrame(quadro);
+  }
+  monta(); requestAnimationFrame(quadro);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(monta);
+  window.addEventListener('resize',monta);
+})();
+
+</script>
+</body>
+</html>

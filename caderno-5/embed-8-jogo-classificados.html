@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Quiz em Classificados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Quiz em Classificados.
+   Proporção recomendada no Google Sites: retrato 3:4 (ex.: 360 × 480). Jogo: quiz de múltipla escolha; cada partida sorteia 10 perguntas de um banco de 14.
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 0.75vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*133.33);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+
+.cartao{padding:calc(var(--u)*1.4)}
+.moldura{border:max(1px,calc(var(--u)*.45)) dashed var(--ink);box-shadow:none;padding:calc(var(--u)*3.2) calc(var(--u)*3.4) calc(var(--u)*2.6);position:relative}
+.tesoura{position:absolute;top:calc(var(--u)*-2.2);left:calc(var(--u)*5);background:var(--paper);padding:0 calc(var(--u)*1);font:400 calc(var(--u)*4)/1 serif}
+.faixa{padding:calc(var(--u)*1.5) calc(var(--u)*2.4);font-size:calc(var(--u)*4.6)}
+.faixa small b{color:#fff;font-size:calc(var(--u)*3.6);letter-spacing:.04em;display:block}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);margin:calc(var(--u)*1.6) 0 0}
+.cont{font:700 calc(var(--u)*2.6)/1 Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.cont span{color:var(--gray);font-weight:500}
+.novo{appearance:none;cursor:pointer;flex:0 0 auto;border:max(1px,calc(var(--u)*.3)) solid var(--red);background:transparent;color:var(--red);
+  font:700 calc(var(--u)*2.4)/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:calc(var(--u)*1.2) calc(var(--u)*1.6);touch-action:manipulation}
+.novo:hover,.novo:focus-visible{background:var(--red);color:#fff;outline:none}
+.novo.pulsa{animation:pulsa 1.2s ease-in-out infinite}
+@keyframes pulsa{50%{background:var(--red);color:#fff}}
+.tira{height:calc(var(--u)*.9);background:#E6D9C3;margin-top:calc(var(--u)*1.4);display:flex;gap:calc(var(--u)*.5)}
+.tira span{flex:1;background:#D8CBB3}
+.tira span.c{background:var(--ink)} .tira span.e{background:var(--red)} .tira span.a{background:var(--gray);opacity:.5}
+.procura{margin-top:calc(var(--u)*2);border:calc(var(--u)*.6) double var(--ink);background:var(--paper);padding:calc(var(--u)*1.6) calc(var(--u)*2.2) calc(var(--u)*1.8);
+  min-height:calc(var(--u)*28);display:flex;flex-direction:column;justify-content:center}
+.procura .t{display:flex;align-items:baseline;justify-content:space-between;gap:calc(var(--u)*2);
+  font:700 calc(var(--u)*5)/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.procura .t small{font:500 calc(var(--u)*2.2)/1 Oswald,sans-serif;letter-spacing:.14em;color:var(--red)}
+.procura p{margin:calc(var(--u)*1.2) 0 0;font:400 calc(var(--u)*4.7)/1.3 "Playfair Display",Georgia,serif;text-wrap:pretty}
+.rotulo{margin-top:calc(var(--u)*2.2);font:500 calc(var(--u)*2.6)/1 Oswald,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);
+  display:flex;align-items:center;gap:calc(var(--u)*1.2)}
+.rotulo::after{content:"";flex:1;border-top:max(1px,calc(var(--u)*.2)) solid var(--gray)}
+.ofertas{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.3);margin-top:calc(var(--u)*1.2)}
+.ofertas button{position:relative;overflow:hidden;appearance:none;cursor:pointer;text-align:left;border:max(1px,calc(var(--u)*.3)) solid var(--ink);
+  background:var(--paper-2);color:var(--ink);padding:calc(var(--u)*1.3) calc(var(--u)*1.6) calc(var(--u)*1.5);min-height:calc(var(--u)*17.5);
+  display:flex;flex-direction:column;gap:calc(var(--u)*.8);touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .15s,background .15s}
+.ofertas button i{font:700 calc(var(--u)*2.3)/1.25 Oswald,sans-serif;font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.ofertas button span{font:700 calc(var(--u)*3.9)/1.15 Oswald,"Arial Narrow",sans-serif;letter-spacing:.02em}
+.ofertas button:hover:not(:disabled){transform:translateY(calc(var(--u)*-.3));background:var(--paper)}
+.ofertas button:focus-visible{outline:calc(var(--u)*.5) solid var(--red);outline-offset:calc(var(--u)*.4)}
+.ofertas button:disabled{cursor:default}
+.ofertas button.apaga{opacity:.38}
+.ofertas button.certa{background:var(--ink);color:var(--paper);opacity:1} .ofertas button.certa i{color:var(--red-l)}
+.ofertas button.errada{background:var(--paper);opacity:1}
+.ofertas button.errada span{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:calc(var(--u)*.4)}
+.selo{position:absolute;right:calc(var(--u)*.8);top:calc(var(--u)*.7);transform:rotate(-10deg) scale(1.6);opacity:0;pointer-events:none;
+  border:calc(var(--u)*.5) double currentColor;padding:calc(var(--u)*.5) calc(var(--u)*1.2);font:700 calc(var(--u)*2.9)/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;
+  transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .2s;text-decoration:none}
+.certa .selo{color:var(--red-l)} .errada .selo{color:var(--red)}
+.selo.on{opacity:1;transform:rotate(-10deg) scale(1)}
+.fb{margin-top:calc(var(--u)*1.7);flex:1 1 auto;min-height:0;font:400 calc(var(--u)*3.7)/1.36 "Playfair Display",serif}
+.fb b{font:700 calc(var(--u)*3.9)/1 Oswald,sans-serif;letter-spacing:.06em;margin-right:calc(var(--u)*.8)}
+.fb .ok{color:var(--red)} .fb .no{color:var(--gray)}
+.fb cite{display:block;margin-top:calc(var(--u)*.7);font:500 calc(var(--u)*2.7)/1.2 Oswald,sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.prox{appearance:none;cursor:pointer;width:100%;border:0;background:var(--ink);color:var(--paper);font:700 calc(var(--u)*3.2)/1 Oswald,sans-serif;
+  letter-spacing:.12em;text-transform:uppercase;padding:calc(var(--u)*2.4) 0;touch-action:manipulation;visibility:hidden}
+.prox.on{visibility:visible}
+.prox:focus-visible{outline:calc(var(--u)*.5) solid var(--red);outline-offset:calc(var(--u)*.4)}
+.final{display:none;flex:1 1 auto;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.final big{font:700 calc(var(--u)*17)/1 Oswald,sans-serif;color:var(--red)}
+.final big small{font-size:.4em;color:var(--ink)}
+.final h3{margin:calc(var(--u)*1.4) 0 0;font:700 calc(var(--u)*4.6)/1.1 "Playfair Display",serif}
+.final p{margin:calc(var(--u)*1.2) 0 0;font:italic 400 calc(var(--u)*3.2)/1.4 "Playfair Display",serif;color:var(--gray);max-width:calc(var(--u)*70)}
+.moldura.fim .jogo{display:none} .moldura.fim .final{display:flex}
+.jogo{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+@media (prefers-reduced-motion: reduce){.novo.pulsa{animation:none}.selo{transition:none}}
+
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="Passatempo: quiz em classificados">
+  <div class="moldura" id="mold">
+    <span class="tesoura" aria-hidden="true">✂</span>
+    <div class="faixa"><span>Classificados</span><small>Passatempo · Pág. 7<b id="placar">0 / 10</b></small></div>
+    <div class="barra"><span class="cont" id="cont">Anúncio 1 <span>de 10</span></span><button class="novo" id="novo">Jogar novamente</button></div>
+    <div class="tira" id="tira" aria-hidden="true"></div>
+    <div class="jogo">
+      <div class="procura"><div class="t">Procura-se <small id="ref"></small></div><p id="perg" aria-live="polite"></p></div>
+      <div class="rotulo">Respostas recebidas · escolha uma</div>
+      <div class="ofertas" id="ofertas"></div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+      <button class="prox" id="prox">Próximo anúncio ›</button>
+    </div>
+    <div class="final" id="final" aria-live="polite"></div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},0);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+(function(){
+  var B=[{"p": "Controle que impeça a mesma pessoa de cadastrar o fornecedor, aprovar a compra e fazer o pagamento.", "o": ["Segregação de funções", "Backup diário em nuvem", "Lei de Benford", "Censura pública"], "e": "Dividir as etapas entre pessoas diferentes reduz a oportunidade de fraude: um desvio passaria a exigir conluio.", "a": "COSO 2013 · atividades de controle"}, {"p": "Recurso do sistema que mostre quem alterou um lançamento, quando e a partir de qual usuário.", "o": ["Trilha de auditoria (log)", "Antivírus atualizado", "Plano de contas", "Balancete mensal"], "e": "O registro de eventos do sistema deixa rastro de cada inclusão, alteração e exclusão, e é a primeira coisa que o auditor pede.", "a": "Auditoria eletrônica"}, {"p": "Componente do COSO ligado à integridade, aos valores éticos e ao “tom que vem do topo”.", "o": ["Ambiente de controle", "Atividades de monitoramento", "Informação e comunicação", "Avaliação de riscos"], "e": "O ambiente de controle é a base dos outros quatro componentes e reúne os cinco primeiros princípios do COSO.", "a": "COSO 2013 · componente 1"}, {"p": "Técnica que compara a frequência do primeiro dígito dos valores com a distribuição esperada.", "o": ["Lei de Benford", "Amostragem por conveniência", "Método das partidas dobradas", "Depreciação linear"], "e": "Em muitos dados reais o dígito 1 lidera; um excesso de 4 ou de 9, por exemplo, indica onde investigar.", "a": "Nigrini (2012)"}, {"p": "Vértice do triângulo da fraude que a empresa mais consegue reduzir com controles internos.", "o": ["Oportunidade", "Pressão", "Racionalização", "Ambição"], "e": "Pressão e racionalização estão na cabeça da pessoa; a oportunidade depende das brechas que a empresa deixa abertas.", "a": "Cressey (1953)"}, {"p": "Dever do contador sobre as informações que conhece por causa do trabalho.", "o": ["Sigilo profissional", "Publicidade dos dados", "Portabilidade automática", "Rotatividade de clientes"], "e": "Guardar sigilo é dever previsto no Código de Ética, reforçado hoje pela LGPD.", "a": "NBC PG 01"}, {"p": "Nome do golpe em que um e-mail falso, em nome do diretor, pede uma transferência urgente e sigilosa.", "o": ["Engenharia social (phishing)", "Funcionário fantasma", "Rolagem de recebimentos", "Depreciação acelerada"], "e": "O golpe explora a confiança e a pressa. A defesa é confirmar por outro canal e exigir dupla aprovação.", "a": "Fraudes com TI"}, {"p": "Órgão ao qual o profissional da contabilidade comunica operações suspeitas de lavagem de dinheiro.", "o": ["Coaf", "ANPD", "Junta Comercial", "Procon"], "e": "A Lei nº 9.613/1998 inclui quem presta serviços contábeis entre os obrigados a comunicar; o CFC regulamenta o procedimento.", "a": "Lei nº 9.613/1998 · Res. CFC nº 1.530/2017"}, {"p": "Componente do COSO que acompanha, ao longo do tempo, se os controles continuam funcionando.", "o": ["Atividades de monitoramento", "Ambiente de controle", "Atividades de controle", "Avaliação de riscos"], "e": "Avaliações contínuas ou independentes, como a auditoria interna, encontram falhas e cobram correção.", "a": "COSO 2013 · componente 5"}, {"p": "Sinal de alerta de “funcionário fantasma” na folha de pagamento.", "o": ["Dois empregados com a mesma conta", "Ponto registrado todos os dias", "Férias tiradas no prazo", "Contracheque assinado"], "e": "Contas repetidas, empregados sem férias, faltas ou descontos e cadastros sem documentos merecem conferência.", "a": "Fraudes com TI"}, {"p": "Vantagem de analisar 100% dos lançamentos com software de auditoria, em vez de uma amostra.", "o": ["Achar exceções que a amostra perderia", "Dispensar o julgamento do auditor", "Eliminar os controles internos", "Garantir que não há fraude"], "e": "O computador aponta as exceções; o auditor continua decidindo o que elas significam. Nenhum teste dá garantia absoluta.", "a": "Auditoria eletrônica"}, {"p": "Rotina que compara o extrato bancário com o razão da conta Bancos e explica cada diferença.", "o": ["Conciliação bancária", "Inventário físico", "Balanço patrimonial", "Backup incremental"], "e": "Diferenças sem explicação na conciliação podem revelar pagamentos indevidos ou recebimentos desviados.", "a": "Atividades de controle"}, {"p": "Controle que garanta que cada usuário só acesse as telas e funções de que precisa.", "o": ["Perfil de acesso por função", "Senha compartilhada no setor", "Usuário genérico “admin”", "Acesso livre para agilizar"], "e": "É o princípio do menor privilégio: cada pessoa recebe só o acesso necessário ao seu trabalho.", "a": "Segurança da informação"}, {"p": "O que o controle interno oferece, segundo o COSO, sobre o alcance dos objetivos da empresa.", "o": ["Segurança razoável", "Garantia total contra fraude", "Dispensa de auditoria", "Lucro assegurado"], "e": "Controles reduzem riscos, mas têm limites: erro humano, conluio e a ação de quem está no topo podem burlá-los.", "a": "COSO 2013"}], N=10;
+  var mold=document.getElementById('mold'), perg=document.getElementById('perg'), ref=document.getElementById('ref'), of=document.getElementById('ofertas'),
+      fb=document.getElementById('fb'), prox=document.getElementById('prox'), placar=document.getElementById('placar'), cont=document.getElementById('cont'),
+      tira=document.getElementById('tira'), fin=document.getElementById('final'), novo=document.getElementById('novo');
+  var lista, i, pontos, respondida, bts;
+  function embaralha(a){a=a.slice(); for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)); var x=a[k];a[k]=a[j];a[j]=x;} return a;}
+  function mostra(){
+    var d=lista[i]; respondida=false;
+    perg.textContent=d.p; ref.textContent='Ref. '+('0'+(i+1)).slice(-2); fb.innerHTML=''; prox.classList.remove('on');
+    of.innerHTML='';
+    embaralha(d.o.map(function(t,k){return {t:t,c:k===0}})).forEach(function(o){
+      var b=document.createElement('button'); b.dataset.c=o.c?'1':'0';
+      b.innerHTML='<i>Oferece-se</i><span></span><em class="selo" aria-hidden="true"></em>'; b.querySelector('span').textContent=o.t;
+      b.addEventListener('click',function(){responde(b)}); of.appendChild(b);
+    });
+    bts=[].slice.call(of.children);
+    cont.innerHTML='Anúncio '+(i+1)+' <span>de '+N+'</span>';
+    [].forEach.call(tira.children,function(s,k){ if(k===i) s.className='a'; });
+  }
+  function selo(b,txt){var s=b.querySelector('.selo'); s.textContent=txt; void s.offsetWidth; s.classList.add('on');}
+  function responde(b){
+    if(respondida) return; respondida=true;
+    var d=lista[i], certo=b.dataset.c==='1';
+    if(certo) pontos++;
+    placar.textContent=pontos+' / '+N;
+    bts.forEach(function(x){x.disabled=true;
+      if(x.dataset.c==='1'){x.classList.add('certa'); selo(x,'Contratado');}
+      else if(x===b){x.classList.add('errada'); selo(x,'Dispensado');}
+      else x.classList.add('apaga');});
+    tira.children[i].className=certo?'c':'e';
+    fb.innerHTML=(certo?'<b class="ok">✓ Vaga preenchida.</b>':'<b class="no">✗ Não era esse.</b>')+d.e+'<cite>'+d.a+'</cite>';
+    prox.textContent=i===N-1?'Ver resultado ›':'Próximo anúncio ›'; prox.classList.add('on');
+    document.body.setAttribute('data-test',pontos+'/'+(i+1));
+  }
+  function fim(){
+    var t=pontos===N?['Todas as vagas preenchidas!','Você conhece ética, fraude e controle como um auditor experiente.']:
+          pontos>=N*.7?['Bom faro de auditor','Reveja as fontes indicadas nos anúncios que errou e jogue de novo.']:
+          pontos>=N*.4?['Anúncios a revisar','Releia o triângulo da fraude, o COSO e o Código de Ética e tente outra vez.']:
+                       ['Classificados em aberto','A página tem as respostas. Releia e volte para uma nova partida.'];
+    fin.innerHTML='<big>'+pontos+'<small> / '+N+'</small></big><h3>'+t[0]+'</h3><p>'+t[1]+'</p>';
+    mold.classList.add('fim'); novo.classList.add('pulsa'); cont.innerHTML='Fim <span>da edição</span>';
+    document.body.setAttribute('data-test','fim '+pontos+'/'+N);
+  }
+  prox.addEventListener('click',function(){ if(!respondida) return; if(i===N-1) fim(); else {i++; mostra();} });
+  function jogo(){
+    lista=embaralha(B).slice(0,N); i=0; pontos=0; placar.textContent='0 / '+N;
+    tira.innerHTML=new Array(N+1).join('<span></span>'); mold.classList.remove('fim'); novo.classList.remove('pulsa');
+    document.body.setAttribute('data-test','0/0'); mostra();
+  }
+  novo.addEventListener('click',jogo);
+  window.__classificados={lista:function(){return lista}, i:function(){return i}};
+  jogo();
+})();
+
+</script>
+</body>
+</html>

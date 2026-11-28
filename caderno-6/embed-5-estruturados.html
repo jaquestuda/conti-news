@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Pág. 8 · Estruturados e não estruturados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Pág. 8 · Estruturados e não estruturados.
+   Proporção recomendada no Google Sites: retrato 4:5 (ex.: 400 × 500). Animado: a tabela é percorrida linha a linha; os dados soltos flutuam.
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 0.8vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*125);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2.6);margin-top:calc(var(--u)*2.6)}
+.cols h3{margin:0;padding:calc(var(--u)*1.2) calc(var(--u)*1.4);font:700 calc(var(--u)*3.3)/1.1 "Playfair Display",serif;background:var(--ink);color:var(--paper);text-align:center}
+.cols .ne h3{background:var(--red);color:#fff}
+.tab{margin-top:calc(var(--u)*1.4);border:max(1px,calc(var(--u)*.3)) solid var(--ink);font:700 calc(var(--u)*2.1)/1 "Courier Prime",monospace}
+.tab div{display:grid;grid-template-columns:1.2fr 1fr .9fr;border-top:max(1px,calc(var(--u)*.15)) solid var(--gray)}
+.tab div:first-child{border-top:0;background:var(--ink);color:var(--paper)}
+.tab span{padding:calc(var(--u)*1) calc(var(--u)*.7);border-left:max(1px,calc(var(--u)*.15)) solid var(--gray);white-space:nowrap;overflow:hidden}
+.tab span:first-child{border-left:0}
+.tab div.lit{animation:linha 4.8s steps(1) infinite}
+@keyframes linha{0%,16%{background:#F2D4CC}17%,100%{background:transparent}}
+.nuvem{position:relative;margin-top:calc(var(--u)*1.4);height:calc(var(--u)*34);border:max(1px,calc(var(--u)*.3)) dashed var(--red)}
+.solto{position:absolute;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.3);animation:flutua 3.2s ease-in-out infinite alternate}
+.solto svg{width:calc(var(--u)*8.6);height:calc(var(--u)*8.6)}
+.solto b{font:700 calc(var(--u)*1.9)/1 "Courier Prime",monospace;letter-spacing:.02em}
+@keyframes flutua{from{transform:translate(0,0) rotate(-6deg)}to{transform:translate(calc(var(--u)*1.2),calc(var(--u)*-1.6)) rotate(6deg)}}
+.defs{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2.6);margin-top:calc(var(--u)*1.4);font:400 calc(var(--u)*3.05)/1.36 "Playfair Display",serif}
+.ex2{margin-top:calc(var(--u)*.8);font:700 calc(var(--u)*2.2)/1.3 "Courier Prime",monospace;color:var(--gray)}
+.fontes{margin-top:calc(var(--u)*2);border-top:calc(var(--u)*.3) solid var(--ink);padding-top:calc(var(--u)*1.3);font:400 calc(var(--u)*3.05)/1.38 "Playfair Display",serif}
+.fontes b{display:block;font:700 calc(var(--u)*2.2)/1 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-bottom:calc(var(--u)*.6)}
+@media (prefers-reduced-motion: reduce){.solto,.tab div.lit{animation:none}}
+
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="Dados estruturados e não estruturados">
+  <div class="moldura">
+    <div class="faixa"><span>Estruturados vs. não estruturados</span><small>Tipos<br>de dado</small></div>
+    <div class="cols">
+      <div><h3>Estruturados</h3><div class="tab" aria-hidden="true"><div class="" style="animation-delay:-0.8s"><span>Cliente</span><span>Cidade</span><span>Valor</span></div><div class="lit" style="animation-delay:0.0s"><span>Ana S.</span><span>Recife</span><span>820,00</span></div><div class="lit" style="animation-delay:0.8s"><span>Bruno L.</span><span>J. Pessoa</span><span>1.240,00</span></div><div class="lit" style="animation-delay:1.6s"><span>Carla M.</span><span>Natal</span><span>395,50</span></div><div class="lit" style="animation-delay:2.4s"><span>Davi R.</span><span>Campina</span><span>2.010,00</span></div><div class="lit" style="animation-delay:3.2s"><span>Elisa T.</span><span>Patos</span><span>760,00</span></div><div class="lit" style="animation-delay:4.0s"><span>Fábio N.</span><span>Caruaru</span><span>1.115,90</span></div></div></div>
+      <div class="ne"><h3>Não estruturados</h3><div class="nuvem" aria-hidden="true"><span class="solto" style="left:4%;top:3%;animation-delay:0.0s"><svg viewBox="0 0 40 40"><rect x="3" y="7" width="34" height="26" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3"/><circle cx="13" cy="15" r="4" fill="#991B1B"/><path d="M5 31 L16 21 L23 27 L29 20 L36 28" fill="none" stroke="#1A1A1A" stroke-width="3"/></svg><b>Imagens</b></span><span class="solto" style="left:56%;top:2%;animation-delay:-0.6s"><svg viewBox="0 0 40 40"><rect x="3" y="8" width="34" height="24" rx="3" fill="#1A1A1A"/><polygon points="16,13 16,27 28,20" fill="#F5F0E6"/></svg><b>Vídeos</b></span><span class="solto" style="left:30%;top:31%;animation-delay:-1.2s"><svg viewBox="0 0 40 40"><path d="M4 20 H8 M10 12 V28 M15 6 V34 M20 14 V26 M25 9 V31 M30 15 V25 M35 20 H37" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round"/></svg><b>Áudios</b></span><span class="solto" style="left:64%;top:34%;animation-delay:-1.8s"><svg viewBox="0 0 40 40"><rect x="3" y="9" width="34" height="23" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3"/><path d="M3 9 L20 22 L37 9" fill="none" stroke="#991B1B" stroke-width="3"/></svg><b>E-mails</b></span><span class="solto" style="left:4%;top:60%;animation-delay:-2.4s"><svg viewBox="0 0 40 40"><path d="M9 3 H25 L32 10 V37 H9 Z" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3"/><path d="M14 16 H27 M14 22 H27 M14 28 H23" stroke="#1A1A1A" stroke-width="2.5"/></svg><b>Documentos</b></span><span class="solto" style="left:44%;top:63%;animation-delay:-3.0s"><svg viewBox="0 0 40 40"><path d="M4 6 H36 V27 H18 L10 34 V27 H4 Z" fill="#991B1B"/><path d="M14 14 Q20 9 26 14 Q20 24 20 22 Q20 24 14 14" fill="#F5F0E6"/></svg><b>Redes sociais</b></span></div></div>
+    </div>
+    <div class="defs">
+      <div>Têm organização definida e seguem um formato específico.<div class="ex2">Planilhas · tabelas · bancos de dados</div></div>
+      <div>Não seguem um formato fixo.<div class="ex2">Imagens · vídeos · áudios · e-mails · documentos · redes sociais</div></div>
+    </div>
+    <div class="fontes"><b>De onde vêm</b>Redes sociais, dispositivos conectados à internet, sistemas empresariais e plataformas de acesso público.</div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},100);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+</script>
+</body>
+</html>

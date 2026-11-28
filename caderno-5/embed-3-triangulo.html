@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Pág. 7 · Triângulo da fraude</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Pág. 7 · Triângulo da fraude.
+   Proporção recomendada no Google Sites: retrato 4:5 (ex.: 400 × 500). Interativo: três vértices.
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 0.8vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*125);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+
+.bt{appearance:none;cursor:pointer;border:max(1px,calc(var(--u)*.32)) solid var(--ink);background:var(--paper);color:var(--ink);
+  font:700 calc(var(--u)*3)/1.1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase;
+  transition:background .2s,color .2s,transform .15s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bt:hover{transform:translateY(calc(var(--u)*-.3))}
+.bt:focus-visible{outline:calc(var(--u)*.5) solid var(--red);outline-offset:calc(var(--u)*.4)}
+.bt[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.dica{margin:calc(var(--u)*2) 0 calc(var(--u)*1.6);font:500 calc(var(--u)*2.5)/1.2 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red);text-align:center}
+.painel{flex:1 1 auto;border-top:calc(var(--u)*.3) solid var(--ink);margin-top:calc(var(--u)*2.2);padding-top:calc(var(--u)*1.8)}
+.painel h3{margin:0;font:700 calc(var(--u)*4.6)/1.05 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.painel h3 span{display:block;margin-top:calc(var(--u)*.6);font:italic 400 calc(var(--u)*3)/1.2 "Playfair Display",serif;text-transform:none;letter-spacing:0;color:var(--red)}
+.painel p{margin:calc(var(--u)*1.2) 0 0;font:400 calc(var(--u)*3.45)/1.42 "Playfair Display",serif}
+.painel dl{margin:calc(var(--u)*1.2) 0 0;display:grid;grid-template-columns:auto 1fr;gap:calc(var(--u)*.9) calc(var(--u)*1.6)}
+.painel dt{font:700 calc(var(--u)*2.4)/1.5 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.painel dd{margin:0;font:400 calc(var(--u)*3.3)/1.35 "Playfair Display",serif}
+.painel .ex{margin-top:calc(var(--u)*1.4);background:var(--paper);border-left:calc(var(--u)*.8) solid var(--red);padding:calc(var(--u)*1.3) calc(var(--u)*1.8);
+  font:italic 400 calc(var(--u)*3.4)/1.35 "Playfair Display",serif}
+.troca{animation:troca .35s ease}
+@keyframes troca{from{opacity:.2;transform:translateY(calc(var(--u)*1))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.troca{animation:none}.bt{transition:none}}
+.painel .art{font:500 calc(var(--u)*2.4)/1 Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gray);margin-bottom:calc(var(--u)*1)}
+.tri{position:relative;height:calc(var(--u)*40);margin-top:calc(var(--u)*2.2)}
+.tri svg{position:absolute;inset:0;width:100%;height:100%}
+.tri .bt{position:absolute;padding:calc(var(--u)*1.3) calc(var(--u)*1.8);font-size:calc(var(--u)*3);white-space:nowrap}
+.tri .bt i{display:block;font:italic 400 calc(var(--u)*2.1)/1.2 "Playfair Display",serif;letter-spacing:0;text-transform:none;color:var(--red)}
+.tri .bt[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.tri .bt[aria-pressed="true"] i{color:#fff}
+.v1{left:50%;top:0;transform:translateX(-50%)} .v1:hover{transform:translateX(-50%) translateY(calc(var(--u)*-.3))}
+.v2{left:0;bottom:0} .v3{right:0;bottom:0}
+.painel dl{grid-template-columns:calc(var(--u)*17) 1fr}
+
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="Triângulo da fraude">
+  <div class="moldura">
+    <div class="faixa"><span>Triângulo da fraude</span><small>Cressey,<br>1953</small></div>
+    <div class="tri"><svg viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
+<polygon points="200,30 60,150 340,150" fill="#E6D9C3" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="200,58 96,140 304,140" fill="url(#pt2)" opacity=".18"/>
+<text x="200" y="122" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="24" fill="#991B1B" letter-spacing="3">FRAUDE</text>
+<defs><pattern id="pt2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3.5" cy="3.5" r="2.4" fill="#1A1A1A"/></pattern></defs>
+</svg>
+      <button class="bt v1" data-k="pre" aria-pressed="true">Pressão<i>o motivo</i></button>
+      <button class="bt v2" data-k="opo" aria-pressed="false">Oportunidade<i>a brecha</i></button>
+      <button class="bt v3" data-k="rac" aria-pressed="false">Racionalização<i>a desculpa</i></button>
+    </div>
+    <div class="painel" id="painel" aria-live="polite"></div>
+    <div class="pe"><span class="g">ConTi News</span><span>Toque nos vértices</span></div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},0);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+(function(){
+  var D={"pre": {"n": 1, "t": "Pressão", "s": "A necessidade ou o incentivo", "p": "O que empurra a pessoa: dívidas, metas agressivas, bônus atrelado ao lucro, medo de perder o emprego.", "e": "O gerente com bônus pelo lucro antecipa receitas no sistema antes do fechamento.", "c": "Metas realistas, acompanhamento da equipe e canal de denúncia."}, "opo": {"n": 2, "t": "Oportunidade", "s": "A brecha no controle", "p": "A condição que permite cometer e esconder a fraude: acesso amplo, falta de revisão, confiança cega. É o vértice que a empresa mais consegue reduzir.", "e": "A mesma analista cadastra fornecedores, lança as notas e libera os pagamentos.", "c": "Segregação de funções, perfis de acesso, dupla aprovação e trilha de auditoria."}, "rac": {"n": 3, "t": "Racionalização", "s": "A justificativa interna", "p": "A desculpa que a pessoa dá a si mesma para não se ver como desonesta.", "e": "“É só um empréstimo, devolvo no mês que vem.” “A empresa me deve isso.”", "c": "Código de conduta, exemplo da liderança e treinamento ético."}}, bts=[].slice.call(document.querySelectorAll('[data-k]')), p=document.getElementById('painel');
+  function mostra(k){
+    var d=D[k];
+    bts.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-k')===k))});
+    p.innerHTML=(function(d){return '<div class="art">Vértice '+d.n+' de 3</div><h3>'+d.t+'<span>'+d.s+'</span></h3><p>'+d.p+'</p><dl><dt>No escritório</dt><dd>'+d.e+'</dd><dt>O que reduz</dt><dd>'+d.c+'</dd></dl>'})(d);
+    p.classList.remove('troca'); void p.offsetWidth; p.classList.add('troca');
+  }
+  bts.forEach(function(b){b.addEventListener('click',function(){mostra(b.getAttribute('data-k'))})});
+  mostra("pre");
+})();
+
+</script>
+</body>
+</html>

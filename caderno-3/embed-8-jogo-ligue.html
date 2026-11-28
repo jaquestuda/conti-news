@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Ligue os conceitos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Ligue os conceitos.
+   Proporção recomendada no Google Sites: retrato 3:4 (ex.: 360 × 480). Jogo: toque (ou clique) num item de cada coluna; "Jogar novamente" embaralha.
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 0.75vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*133.33);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+
+.cartao{padding:calc(var(--u)*1.4)}
+.moldura{border:max(1px,calc(var(--u)*.45)) dashed var(--ink);box-shadow:none;padding:calc(var(--u)*3.2) calc(var(--u)*3.2) calc(var(--u)*2.4);position:relative}
+.tesoura{position:absolute;top:calc(var(--u)*-2.2);left:calc(var(--u)*5);background:var(--paper);padding:0 calc(var(--u)*1);font:400 calc(var(--u)*4)/1 serif}
+.faixa{padding:calc(var(--u)*1.5) calc(var(--u)*2.4);font-size:calc(var(--u)*4.4)}
+.faixa small b{color:#fff;font-size:calc(var(--u)*3.6);letter-spacing:.04em;display:block}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);margin:calc(var(--u)*1.6) 0 calc(var(--u)*1.2)}
+.instr{font:italic 400 calc(var(--u)*2.9)/1.25 "Playfair Display",serif;color:var(--gray)}
+.novo{appearance:none;cursor:pointer;flex:0 0 auto;border:max(1px,calc(var(--u)*.3)) solid var(--red);background:transparent;color:var(--red);
+  font:700 calc(var(--u)*2.4)/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:calc(var(--u)*1.2) calc(var(--u)*1.6);touch-action:manipulation}
+.novo:hover,.novo:focus-visible{background:var(--red);color:#fff;outline:none}
+.novo.pulsa{animation:pulsa 1.2s ease-in-out infinite}
+@keyframes pulsa{50%{background:var(--red);color:#fff}}
+.mesa{position:relative;display:grid;grid-template-columns:1fr calc(var(--u)*11) 1.25fr;flex:1 1 auto;min-height:0}
+.mesa svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.col{display:flex;flex-direction:column;gap:calc(var(--u)*1.1);z-index:1}
+.col .t{font:500 calc(var(--u)*2.3)/1 Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:calc(var(--u)*.3)}
+.it{appearance:none;cursor:pointer;flex:1;min-height:calc(var(--u)*8.6);border:max(1px,calc(var(--u)*.3)) solid var(--ink);background:var(--paper);color:var(--ink);
+  padding:calc(var(--u)*.8) calc(var(--u)*1.4);text-align:left;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
+.a .it{font:700 calc(var(--u)*2.9)/1.1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.b .it{font:400 calc(var(--u)*2.85)/1.22 "Playfair Display",serif}
+.it:focus-visible{outline:calc(var(--u)*.45) solid var(--red);outline-offset:calc(var(--u)*.3)}
+.it.sel{background:var(--ink);color:var(--paper)}
+.it.ok{background:#E6D9C3;border-color:var(--red);color:var(--ink);cursor:default}
+.it.erro{animation:erro .45s}
+@keyframes erro{25%{transform:translateX(-6%)}75%{transform:translateX(6%)}}
+.fb{min-height:calc(var(--u)*6.4);margin-top:calc(var(--u)*1.4);font:400 calc(var(--u)*2.9)/1.28 "Playfair Display",serif;display:flex;align-items:center}
+.fb b{font:700 calc(var(--u)*3)/1 Oswald,sans-serif;letter-spacing:.06em;margin-right:calc(var(--u)*1);white-space:nowrap}
+.fb.ok b{color:var(--red)} .fb.no{color:var(--gray)}
+@media (prefers-reduced-motion: reduce){.it.erro,.novo.pulsa{animation:none}}
+
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="Passatempo: Ligue os conceitos">
+  <div class="moldura">
+    <span class="tesoura" aria-hidden="true">✂</span>
+    <div class="faixa"><span>Ligue os conceitos</span><small>Passatempo · Pág. 5<b id="placar">0 / 8</b></small></div>
+    <div class="barra"><span class="instr">Toque num item de cada coluna para ligar o par.</span><button class="novo" id="novo">Jogar novamente</button></div>
+    <div class="mesa" id="mesa">
+      <svg id="fios" aria-hidden="true"></svg>
+      <div class="col a" id="ca"><span class="t">Módulo</span></div>
+      <div></div>
+      <div class="col b" id="cb"><span class="t">O que ele faz</span></div>
+    </div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},0);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+(function(){
+  var P=[["Vendas e distribuição", "Pedidos de clientes e entregas"], ["Finanças", "Contas a pagar, a receber e fluxo de caixa"], ["Contabilidade", "Razão, balancete e demonstrações"], ["Fiscal", "Notas fiscais, tributos e SPED"], ["Manufatura", "Planejamento e controle da produção"], ["Estoque e suprimentos", "Compras, entradas, saídas e inventário"], ["Recursos humanos", "Folha de pagamento e encargos"], ["Serviços ao cliente", "Atendimento e pós-venda"]];
+  var ca=document.getElementById('ca'), cb=document.getElementById('cb'), mesa=document.getElementById('mesa'), fios=document.getElementById('fios'),
+      fb=document.getElementById('fb'), placar=document.getElementById('placar'), novo=document.getElementById('novo');
+  var selA=null, selB=null, feitos, erros, ligacoes;
+  function msg(cls,t,txt){fb.className='fb '+cls; fb.innerHTML=(t?'<b>'+t+'</b>':'')+'<span>'+txt+'</span>';}
+  function embaralha(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var x=a[i];a[i]=a[j];a[j]=x;} return a;}
+  function botao(txt,i,lado){var b=document.createElement('button'); b.className='it'; b.textContent=txt; b.dataset.i=i; b.dataset.l=lado; return b;}
+  function desenha(){
+    var r=mesa.getBoundingClientRect(); fios.setAttribute('viewBox','0 0 '+r.width+' '+r.height); fios.innerHTML='';
+    ligacoes.forEach(function(par){
+      var a=par[0].getBoundingClientRect(), b=par[1].getBoundingClientRect();
+      var x1=a.right-r.left, y1=a.top+a.height/2-r.top, x2=b.left-r.left, y2=b.top+b.height/2-r.top, m=(x1+x2)/2;
+      fios.innerHTML+='<path d="M'+x1+' '+y1+' C'+m+' '+y1+' '+m+' '+y2+' '+x2+' '+y2+'" fill="none" stroke="#991B1B" stroke-width="'+Math.max(2,r.width*.006)+'"/>'
+        +'<circle cx="'+x1+'" cy="'+y1+'" r="'+Math.max(3,r.width*.01)+'" fill="#991B1B"/><circle cx="'+x2+'" cy="'+y2+'" r="'+Math.max(3,r.width*.01)+'" fill="#991B1B"/>';
+    });
+  }
+  function tenta(){
+    if(!selA||!selB) return;
+    var a=selA, b=selB; selA=selB=null; a.classList.remove('sel'); b.classList.remove('sel');
+    if(a.dataset.i===b.dataset.i){
+      a.classList.add('ok'); b.classList.add('ok'); a.disabled=b.disabled=true; feitos++; ligacoes.push([a,b]); desenha();
+      placar.textContent=feitos+' / '+P.length;
+      if(feitos===P.length){msg('ok','Tudo ligado!','Você fez os '+P.length+' pares'+(erros?' com '+erros+(erros>1?' tentativas erradas.':' tentativa errada.'):' sem errar.')); novo.classList.add('pulsa');}
+      else msg('ok','✓ Certo:',P[+a.dataset.i][0]+' → '+P[+a.dataset.i][1].toLowerCase()+'.');
+    } else {
+      erros++; [a,b].forEach(function(e){e.classList.remove('erro'); void e.offsetWidth; e.classList.add('erro');});
+      msg('no','✗','Esse par não combina. Tente outra ligação.');
+    }
+  }
+  mesa.addEventListener('click',function(e){
+    var b=e.target.closest('.it'); if(!b||b.disabled) return;
+    if(b.dataset.l==='a'){ if(selA) selA.classList.remove('sel'); selA=(selA===b)?null:b; if(selA) selA.classList.add('sel'); }
+    else { if(selB) selB.classList.remove('sel'); selB=(selB===b)?null:b; if(selB) selB.classList.add('sel'); }
+    tenta();
+  });
+  window.addEventListener('resize',desenha);
+  function jogo(){
+    [].slice.call(mesa.querySelectorAll('.it')).forEach(function(x){x.remove()});
+    selA=selB=null; feitos=0; erros=0; ligacoes=[]; placar.textContent='0 / '+P.length; novo.classList.remove('pulsa');
+    P.forEach(function(p,i){ca.appendChild(botao(p[0],i,'a'));});
+    embaralha(P.map(function(p,i){return [p[1],i]})).forEach(function(x){cb.appendChild(botao(x[0],x[1],'b'));});
+    desenha(); msg('','','Ligue cada item da esquerda ao seu par da direita.');
+  }
+  novo.addEventListener('click',jogo);
+  jogo();
+})();
+
+</script>
+</body>
+</html>

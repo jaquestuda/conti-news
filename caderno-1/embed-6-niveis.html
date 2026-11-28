@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Pág. 3 · Níveis de apoio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Pág. 3 · Níveis de apoio.
+   Proporção recomendada no Google Sites: retrato 3:4 (ex.: 360 × 480). Interativo: toque nos níveis; a seta mostra a informação subindo.
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 0.75vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*133.33);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+
+.def{margin:calc(var(--u)*2.4) 0 0;font:italic 400 calc(var(--u)*3.3)/1.38 "Playfair Display",serif;text-wrap:pretty}
+.def cite{display:block;margin-top:calc(var(--u)*.7);font:700 calc(var(--u)*2.3)/1 "Courier Prime",monospace;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.dica{margin:calc(var(--u)*2) 0 0;font:700 calc(var(--u)*2.4)/1.2 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--red);text-align:center}
+.fluxo{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:calc(var(--u)*11) 1fr;gap:calc(var(--u)*1.6);margin:calc(var(--u)*1.6) 0 calc(var(--u)*1.4)}
+.seta{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.seta small{font:700 calc(var(--u)*2.1)/1.1 "Courier Prime",monospace;letter-spacing:.04em;text-transform:uppercase;text-align:center;color:var(--gray)}
+.seta small.topo{color:var(--red)}
+.seta .tubo{position:relative;flex:1 1 auto;width:calc(var(--u)*5);margin:calc(var(--u)*1) 0;min-height:0}
+.seta .tubo::before{content:"";position:absolute;left:50%;top:calc(var(--u)*3);bottom:0;width:calc(var(--u)*.9);transform:translateX(-50%);
+  background:repeating-linear-gradient(0deg,var(--ink) 0 calc(var(--u)*1.6),transparent 0 calc(var(--u)*3.2));animation:sobe .8s linear infinite}
+@keyframes sobe{to{background-position:0 calc(var(--u)*-3.2)}}
+.seta .ponta{position:absolute;left:50%;top:0;transform:translateX(-50%);width:0;height:0;border-left:calc(var(--u)*2.4) solid transparent;
+  border-right:calc(var(--u)*2.4) solid transparent;border-bottom:calc(var(--u)*3.6) solid var(--red);animation:pulsa 1.2s ease-in-out infinite}
+@keyframes pulsa{50%{transform:translate(-50%,calc(var(--u)*-.8))}}
+.seta .bolha{position:absolute;left:50%;width:calc(var(--u)*2);height:calc(var(--u)*2);margin-left:calc(var(--u)*-1);border-radius:50%;background:var(--red);
+  bottom:0;animation:viaja 2.4s cubic-bezier(.5,0,.5,1) infinite;opacity:0}
+.seta .bolha.b2{animation-delay:.8s} .seta .bolha.b3{animation-delay:1.6s}
+@keyframes viaja{0%{bottom:0;opacity:0}12%{opacity:1}85%{opacity:1}100%{bottom:88%;opacity:0}}
+.escada{display:flex;flex-direction:column;gap:calc(var(--u)*1.1);justify-content:space-between;padding:calc(var(--u)*2.6) 0 calc(var(--u)*2.2)}
+.deg{border:max(1px,calc(var(--u)*.3)) solid var(--ink);background:var(--paper)}
+.deg button{appearance:none;border:0;background:none;cursor:pointer;width:100%;display:grid;grid-template-columns:calc(var(--u)*8) 1fr auto;align-items:stretch;
+  padding:0;font:inherit;color:inherit;text-align:left;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.deg button:focus-visible{outline:calc(var(--u)*.5) solid var(--red);outline-offset:calc(var(--u)*.3)}
+.deg .l{display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);font:700 calc(var(--u)*4.6)/1 "Playfair Display",serif}
+.deg.c .l{background:var(--red)}
+.deg b{padding:calc(var(--u)*2.6) calc(var(--u)*1.8);font:700 calc(var(--u)*4.1)/1.1 "Playfair Display",serif}
+.deg .mais{display:flex;align-items:center;padding-right:calc(var(--u)*1.8);font:700 calc(var(--u)*3.6)/1 "Courier Prime",monospace;color:var(--red);transition:transform .25s}
+.deg button[aria-expanded="true"]{background:var(--ink);color:var(--paper)}
+.deg button[aria-expanded="true"] .mais{transform:rotate(45deg);color:var(--red-l)}
+.deg .abre{display:none;padding:calc(var(--u)*1.4) calc(var(--u)*1.8) calc(var(--u)*1.6);border-top:max(1px,calc(var(--u)*.2)) dashed var(--ink)}
+.deg.on .abre{display:block;animation:surge .35s ease}
+.abre p{margin:0;font:400 calc(var(--u)*3.15)/1.36 "Playfair Display",serif}
+.abre ul{margin:calc(var(--u)*1) 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:calc(var(--u)*.8)}
+.abre li{font:700 calc(var(--u)*2.35)/1 "Courier Prime",monospace;letter-spacing:.02em;border:max(1px,calc(var(--u)*.18)) solid var(--ink);padding:calc(var(--u)*.7) calc(var(--u)*1)}
+.deg.c .abre li{border-color:var(--red);color:var(--red)}
+@keyframes surge{from{opacity:0;transform:translateY(calc(var(--u)*-.8))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.seta .tubo::before,.seta .ponta,.seta .bolha,.deg.on .abre{animation:none}.seta .bolha{display:none}}
+
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="Sistemas de Informação: estrutura e integração">
+  <div class="moldura">
+    <div class="faixa"><span>Sistemas de Informação</span><small>Padoveze,<br>2010</small></div>
+    <p class="def">“Conjunto de recursos humanos, materiais, tecnológicos e financeiros agregados segundo uma sequência lógica para o processamento dos dados e tradução em informações.”<cite>Padoveze, 2010</cite></p>
+    <div class="dica">Toque em cada nível para ver os exemplos</div>
+    <div class="fluxo">
+      <div class="seta" aria-label="A informação sobe da operação para a estratégia"><small class="topo">Estratégia</small>
+        <div class="tubo" aria-hidden="true"><span class="ponta"></span><span class="bolha"></span><span class="bolha b2"></span><span class="bolha b3"></span></div>
+        <small>Operação</small></div>
+      <div class="escada"><div class="deg c"><button aria-expanded="false" aria-controls="nc"><span class="l">C</span><b>Apoio à decisão</b><span class="mais" aria-hidden="true">+</span></button><div class="abre" id="nc"><p>Refina o apoio à gestão: usa as bases operacionais e de gestão para flexibilizar informações não estruturadas e apoiar decisões gerenciais.</p><ul><li>Simulação de cenários</li><li>Painéis de indicadores</li><li>Rentabilidade por cliente</li></ul></div></div><div class="deg b"><button aria-expanded="false" aria-controls="nb"><span class="l">B</span><b>Apoio à gestão</b><span class="mais" aria-hidden="true">+</span></button><div class="abre" id="nb"><p>Informações para a gestão econômico-financeira. Aqui está o SIC, ao lado da controladoria e das finanças.</p><ul><li>Contabilidade (SIC)</li><li>Custos</li><li>Orçamento</li><li>Fluxo de caixa</li></ul></div></div><div class="deg a"><button aria-expanded="false" aria-controls="na"><span class="l">A</span><b>Apoio às operações</b><span class="mais" aria-hidden="true">+</span></button><div class="abre" id="na"><p>Ajuda cada departamento a executar suas funções do dia a dia.</p><ul><li>Compras</li><li>Estocagem</li><li>Produção</li><li>Vendas</li><li>Faturamento</li><li>Recebimentos</li><li>Pagamentos</li><li>Qualidade</li><li>Manutenção</li><li>PCP</li></ul></div></div></div>
+    </div>
+    <div class="pe"><span class="g">ConTi News</span><span>A informação sobe</span></div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},100);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+(function(){
+  var d=[].slice.call(document.querySelectorAll('.deg'));
+  d.forEach(function(g){ var b=g.querySelector('button');
+    b.addEventListener('click',function(){
+      var abrir=b.getAttribute('aria-expanded')!=='true';
+      d.forEach(function(x){ x.classList.remove('on'); x.querySelector('button').setAttribute('aria-expanded','false'); });
+      if(abrir){ g.classList.add('on'); b.setAttribute('aria-expanded','true'); }
+      document.body.setAttribute('data-test', abrir ? g.className.replace('deg ','').replace(' on','') : 'nenhum');
+    }); });
+})();
+
+</script>
+</body>
+</html>

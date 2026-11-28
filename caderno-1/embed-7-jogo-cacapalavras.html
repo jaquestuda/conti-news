@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Caça-palavras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Caça-palavras.
+   Proporção recomendada no Google Sites: retrato 3:4 (ex.: 360 × 480). Jogo: funciona com toque e mouse; botão "Jogar novamente" sorteia nova grade.
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 0.75vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*133.33);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+
+.cartao{padding:calc(var(--u)*1.4)}
+.moldura{border:max(1px,calc(var(--u)*.45)) dashed var(--ink);box-shadow:none;padding:calc(var(--u)*3.2) calc(var(--u)*3.2) calc(var(--u)*2.4);position:relative}
+.tesoura{position:absolute;top:calc(var(--u)*-2.2);left:calc(var(--u)*5);background:var(--paper);padding:0 calc(var(--u)*1);font:400 calc(var(--u)*4)/1 serif;color:var(--ink)}
+.faixa{padding:calc(var(--u)*1.5) calc(var(--u)*2.4);font-size:calc(var(--u)*4.6)}
+.faixa small b{color:#fff;font-size:calc(var(--u)*3.6);letter-spacing:.04em;display:block}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);margin:calc(var(--u)*1.4) 0 calc(var(--u)*1.2)}
+.instr{font:italic 400 calc(var(--u)*2.9)/1.25 "Playfair Display",serif;color:var(--gray)}
+.novo{appearance:none;cursor:pointer;flex:0 0 auto;border:max(1px,calc(var(--u)*.3)) solid var(--red);background:transparent;color:var(--red);
+  font:700 calc(var(--u)*2.4)/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:calc(var(--u)*1.2) calc(var(--u)*1.6);touch-action:manipulation}
+.novo:hover,.novo:focus-visible{background:var(--red);color:#fff;outline:none}
+.novo.pulsa{animation:pulsa 1.2s ease-in-out infinite}
+@keyframes pulsa{50%{background:var(--red);color:#fff}}
+.grade{display:grid;gap:calc(var(--u)*.3);width:calc(var(--u)*84);margin:0 auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.cel{appearance:none;border:0;margin:0;padding:0;aspect-ratio:1;cursor:pointer;background:var(--paper);color:var(--ink);
+  font:500 calc(var(--u)*3.4)/1 Oswald,"Arial Narrow",sans-serif;display:flex;align-items:center;justify-content:center;
+  -webkit-tap-highlight-color:transparent;transition:background .12s,color .12s}
+.cel:focus-visible{outline:calc(var(--u)*.45) solid var(--red);outline-offset:calc(var(--u)*-.2);z-index:1}
+.cel.prev{background:#E6D9C3}
+.cel.sel{background:var(--ink);color:var(--paper)}
+.cel.f0{background:var(--red);color:#fff}
+.cel.f1{background:#3D3A35;color:#fff}
+.cel.erro{animation:erro .45s}
+@keyframes erro{25%{transform:translateX(-12%)}75%{transform:translateX(12%)}}
+.fb{min-height:calc(var(--u)*7.2);margin-top:calc(var(--u)*.8);font:400 calc(var(--u)*2.8)/1.28 "Playfair Display",serif;display:flex;align-items:center}
+.fb b{font:700 calc(var(--u)*3)/1 Oswald,sans-serif;letter-spacing:.06em;margin-right:calc(var(--u)*1);white-space:nowrap}
+.fb.ok b{color:var(--red)} .fb.no{color:var(--gray)}
+.lista{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*.8);margin-top:calc(var(--u)*.4)}
+.lista span{font:500 calc(var(--u)*2.3)/1 Oswald,sans-serif;letter-spacing:.06em;padding:calc(var(--u)*.7) calc(var(--u)*1);border:max(1px,calc(var(--u)*.2)) solid var(--ink)}
+.lista span.ok{background:var(--ink);color:var(--paper);text-decoration:line-through;text-decoration-color:var(--red-l);text-decoration-thickness:calc(var(--u)*.35)}
+@media (prefers-reduced-motion: reduce){.cel.erro,.novo.pulsa{animation:none}}
+
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="Passatempo: Caça-palavras">
+  <div class="moldura">
+    <span class="tesoura" aria-hidden="true">✂</span>
+    <div class="faixa"><span>Caça-palavras</span><small>Passatempo · Pág. 3<b id="placar">0 / 12</b></small></div>
+    <div class="barra"><span class="instr">Toque na 1ª e depois na última letra.</span><button class="novo" id="novo">Jogar novamente</button></div>
+    <div class="grade" id="grade" role="grid" aria-label="Grade de letras"></div>
+    <div class="fb" id="fb" aria-live="polite">Encontre as 12 palavras da Página 3.</div>
+    <div class="lista" id="lista"></div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},0);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+(function(){
+  var N=12, PAL=[["SISTEMA", "Conjunto de elementos interconectados que formam um todo organizado."], ["ENTRADA", "O que o sistema recebe do ambiente para funcionar."], ["PROCESSO", "A transformação das entradas em saídas."], ["SAÍDA", "O resultado que o sistema devolve ao ambiente."], ["RETROAÇÃO", "Compara o resultado com um padrão e corrige o rumo."], ["AMBIENTE", "Tudo o que envolve o sistema e interage com ele."], ["ABERTO", "Sistema que troca com o ambiente, como a empresa."], ["FECHADO", "Sistema sem intercâmbio com o ambiente, como o relógio."], ["PROPÓSITO", "O objetivo que orienta a existência do sistema."], ["GLOBALISMO", "Uma mudança em uma parte afeta todas as outras."], ["EFICÁCIA", "Executar as coisas certas para alcançar os objetivos."], ["EFICIÊNCIA", "Fazer as coisas de forma otimizada, com menos gastos."]];
+  var DIRS=[[0,1],[1,0],[1,0],[1,1],[1,1],[-1,1]];
+  var FILL='AAAAEEEEIIIOOOSSSRRRNNTTDDMMCCLLPUUBFGV';
+  var grade=document.getElementById('grade'), fb=document.getElementById('fb'), lista=document.getElementById('lista'),
+      placar=document.getElementById('placar'), novo=document.getElementById('novo');
+  grade.style.gridTemplateColumns='repeat('+N+',1fr)';
+  var M, cells, ini, achadas, erros, cor;
+
+  function sem(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z]/gi,'').toUpperCase();}
+  function monta(){
+    for(var t=0;t<200;t++){
+      M=[];for(var r=0;r<N;r++){M.push(new Array(N).fill(''));}
+      var ok=true, ordem=PAL.slice().sort(function(a,b){return sem(b[0]).length-sem(a[0]).length});
+      for(var i=0;i<ordem.length&&ok;i++){
+        var w=sem(ordem[i][0]), pos=false;
+        for(var k=0;k<400&&!pos;k++){
+          var d=DIRS[Math.floor(Math.random()*DIRS.length)], r0=Math.floor(Math.random()*N), c0=Math.floor(Math.random()*N);
+          var rf=r0+d[0]*(w.length-1), cf=c0+d[1]*(w.length-1);
+          if(rf<0||rf>=N||cf<0||cf>=N) continue;
+          var cabe=true;
+          for(var j=0;j<w.length;j++){var x=M[r0+d[0]*j][c0+d[1]*j]; if(x&&x!==w[j]){cabe=false;break;}}
+          if(!cabe) continue;
+          for(j=0;j<w.length;j++) M[r0+d[0]*j][c0+d[1]*j]=w[j];
+          pos=true;
+        }
+        if(!pos) ok=false;
+      }
+      if(ok) break;
+    }
+    for(r=0;r<N;r++)for(var c=0;c<N;c++) if(!M[r][c]) M[r][c]=FILL[Math.floor(Math.random()*FILL.length)];
+  }
+  function desenha(){
+    grade.innerHTML=''; cells=[];
+    for(var r=0;r<N;r++){cells.push([]);for(var c=0;c<N;c++){
+      var b=document.createElement('button'); b.className='cel'; b.textContent=M[r][c];
+      b.setAttribute('aria-label','Linha '+(r+1)+', coluna '+(c+1)+': '+M[r][c]);
+      b.dataset.r=r; b.dataset.c=c; grade.appendChild(b); cells[r].push(b);
+    }}
+    lista.innerHTML='';
+    PAL.forEach(function(p){var s=document.createElement('span'); s.textContent=p[0]; s.dataset.w=sem(p[0]); lista.appendChild(s);});
+  }
+  function linha(a,b){
+    var dr=Math.sign(b.r-a.r), dc=Math.sign(b.c-a.c), lr=Math.abs(b.r-a.r), lc=Math.abs(b.c-a.c);
+    if(!(lr===0||lc===0||lr===lc)) return null;
+    var n=Math.max(lr,lc)+1, out=[];
+    for(var i=0;i<n;i++) out.push({r:a.r+dr*i,c:a.c+dc*i});
+    return out;
+  }
+  function limpaPrev(){grade.querySelectorAll('.prev').forEach(function(x){x.classList.remove('prev')});}
+  function msg(cls,t,txt){fb.className='fb '+cls; fb.innerHTML=(t?'<b>'+t+'</b>':'')+'<span>'+txt+'</span>';}
+  function escolhe(r,c){
+    var el=cells[r][c];
+    if(!ini){ini={r:r,c:c}; el.classList.add('sel'); return;}
+    if(ini.r===r&&ini.c===c){el.classList.remove('sel'); ini=null; limpaPrev(); return;}
+    var L=linha(ini,{r:r,c:c}); cells[ini.r][ini.c].classList.remove('sel'); limpaPrev();
+    var s=L?L.map(function(p){return M[p.r][p.c]}).join(''):'', inv=s.split('').reverse().join(''), hit=null;
+    PAL.forEach(function(p){var w=sem(p[0]); if(!hit&&!achadas[w]&&(w===s||w===inv)) hit=p;});
+    if(hit){
+      var w=sem(hit[0]); achadas[w]=1; var k='f'+(cor++%2);
+      L.forEach(function(p){var e=cells[p.r][p.c]; e.classList.remove('f0','f1'); e.classList.add(k);});
+      lista.querySelector('[data-w="'+w+'"]').classList.add('ok');
+      var n=Object.keys(achadas).length; placar.textContent=n+' / '+PAL.length;
+      if(n===PAL.length){msg('ok','Edição completa!','Você encontrou as '+PAL.length+' palavras'+(erros?' com '+erros+(erros>1?' tentativas erradas.':' tentativa errada.'):' sem errar nenhuma vez.')); novo.classList.add('pulsa');}
+      else msg('ok','✓ '+hit[0],hit[1]);
+    } else {
+      erros++;
+      (L||[ini,{r:r,c:c}]).forEach(function(p){var e=cells[p.r][p.c]; e.classList.remove('erro'); void e.offsetWidth; e.classList.add('erro');});
+      msg('no','✗',L?'Essa sequência não é uma palavra da lista. Tente outra vez.':'Escolha letras na mesma linha, coluna ou diagonal.');
+    }
+    ini=null;
+  }
+  grade.addEventListener('click',function(e){var b=e.target.closest('.cel'); if(b) escolhe(+b.dataset.r,+b.dataset.c);});
+  grade.addEventListener('pointerover',function(e){
+    if(e.pointerType!=='mouse'||!ini) return; var b=e.target.closest('.cel'); if(!b) return;
+    limpaPrev(); var L=linha(ini,{r:+b.dataset.r,c:+b.dataset.c}); if(L) L.forEach(function(p){var x=cells[p.r][p.c]; if(!x.classList.contains('sel')) x.classList.add('prev');});
+  });
+  grade.addEventListener('pointerleave',limpaPrev);
+  function jogo(){ini=null;achadas={};erros=0;cor=0;monta();desenha();placar.textContent='0 / '+PAL.length;novo.classList.remove('pulsa');
+    msg('','','Ache as '+PAL.length+' palavras na horizontal, na vertical ou na diagonal.');}
+  novo.addEventListener('click',jogo);
+  jogo();
+})();
+
+</script>
+</body>
+</html>

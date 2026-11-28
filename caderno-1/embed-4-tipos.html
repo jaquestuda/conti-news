@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Pág. 3 · Tipos de sistemas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Pág. 3 · Tipos de sistemas.
+   Proporção recomendada no Google Sites: retrato 3:4 (ex.: 360 × 480). Interativo: toque nos cards para ver o exemplo.
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 0.75vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*133.33);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+
+.bloco{margin-top:calc(var(--u)*2.8)}
+.bloco .rot{display:flex;align-items:center;gap:calc(var(--u)*1.4);margin-bottom:calc(var(--u)*1.3)}
+.bloco .rot::after{content:"";flex:1;border-top:max(1px,calc(var(--u)*.2)) solid var(--ink)}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2)}
+.anuncio{appearance:none;cursor:pointer;text-align:left;font:inherit;color:inherit;border:max(1px,calc(var(--u)*.3)) solid var(--ink);
+  padding:calc(var(--u)*1.7) calc(var(--u)*1.9);background:var(--paper);display:flex;flex-direction:column;min-height:calc(var(--u)*30);
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .2s,transform .15s}
+.anuncio:hover{transform:translateY(calc(var(--u)*-.3))}
+.anuncio:focus-visible{outline:calc(var(--u)*.5) solid var(--red);outline-offset:calc(var(--u)*.4)}
+.anuncio h3{margin:0;font:700 calc(var(--u)*4.3)/1.05 "Playfair Display",Georgia,serif}
+.anuncio p{margin:calc(var(--u)*1.1) 0 0;font:400 calc(var(--u)*3.35)/1.34 "Playfair Display",serif}
+.ex{margin-top:auto;padding-top:calc(var(--u)*1.4)}
+.ex .ver{display:block;font:700 calc(var(--u)*2.4)/1.2 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.ex .txt{display:none;border-top:max(1px,calc(var(--u)*.2)) dashed currentColor;padding-top:calc(var(--u)*1.1);
+  font:700 calc(var(--u)*2.85)/1.3 "Courier Prime",monospace;letter-spacing:.02em}
+.ex .txt small{display:block;font:400 calc(var(--u)*2.2)/1 "Courier Prime",monospace;letter-spacing:.08em;text-transform:uppercase;margin-bottom:calc(var(--u)*.6);opacity:.8}
+.anuncio[aria-expanded="true"]{background:var(--ink);color:var(--paper)}
+.anuncio[aria-expanded="true"] .ver{display:none}
+.anuncio[aria-expanded="true"] .txt{display:block;animation:surge .35s ease}
+.anuncio[aria-expanded="true"] .txt small{color:var(--red-l);opacity:1}
+@keyframes surge{from{opacity:0;transform:translateY(calc(var(--u)*1))}to{opacity:1;transform:none}}
+.nota{margin-top:calc(var(--u)*2.6);font:italic 400 calc(var(--u)*3.35)/1.38 "Playfair Display",serif;color:var(--gray)}
+@media (prefers-reduced-motion: reduce){.anuncio[aria-expanded="true"] .txt{animation:none}}
+
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="Tipos de sistemas">
+  <div class="moldura">
+    <div class="faixa"><span>Tipos de sistemas</span><small>Toque para<br>ver o exemplo</small></div>
+    <div class="bloco"><div class="rot">Quanto à constituição</div><div class="par"><button class="anuncio" aria-expanded="false"><h3>Físicos ou concretos</h3><p>Equipamentos, máquinas e objetos reais.</p><div class="ex"><span class="ver">Ver exemplo ▸</span><span class="txt"><small>Exemplo</small>O hardware: o computador do escritório, a impressora, o servidor.</span></div></button><button class="anuncio" aria-expanded="false"><h3>Abstratos</h3><p>Conceitos, planos, hipóteses e ideias.</p><div class="ex"><span class="ver">Ver exemplo ▸</span><span class="txt"><small>Exemplo</small>O software: o plano de contas, o sistema contábil, um orçamento.</span></div></button></div></div><div class="bloco"><div class="rot">Quanto à natureza</div><div class="par"><button class="anuncio" aria-expanded="false"><h3>Fechados</h3><p>Sem intercâmbio com o ambiente; herméticos a influências.</p><div class="ex"><span class="ver">Ver exemplo ▸</span><span class="txt"><small>Exemplo</small>Máquinas, relógio, termostato.</span></div></button><button class="anuncio" aria-expanded="false"><h3>Abertos</h3><p>Trocam com o ambiente por meio de entradas e saídas.</p><div class="ex"><span class="ver">Ver exemplo ▸</span><span class="txt"><small>Exemplo</small>Células, plantas, organizações, sociedade.</span></div></button></div></div>
+    <div class="pe"><span class="g">ConTi News</span><span>A empresa é um sistema aberto</span></div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},100);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+(function(){
+  var a=[].slice.call(document.querySelectorAll('.anuncio'));
+  a.forEach(function(b){ b.addEventListener('click',function(){ b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded')!=='true'));
+    document.body.setAttribute('data-test', String(a.filter(function(x){return x.getAttribute('aria-expanded')==='true'}).length)); }); });
+})();
+
+</script>
+</body>
+</html>

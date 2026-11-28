@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Editorial de fechamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Editorial de fechamento.
+   Proporção recomendada no Google Sites: quadrado (1:1). Bloco de fechamento da edição; centralize com cerca de 2/3 da largura.
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 1vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*100);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+
+.cartao{padding:calc(var(--u)*1.6) calc(var(--u)*1)}
+.moldura{border:0;box-shadow:none;background:var(--paper-2);padding:calc(var(--u)*3.6) calc(var(--u)*5.4) calc(var(--u)*3.4);position:relative}
+.moldura::before,.moldura::after{content:"";position:absolute;left:0;right:0;height:calc(var(--u)*1.5);
+  border-top:calc(var(--u)*.9) solid var(--ink);border-bottom:max(1px,calc(var(--u)*.22)) solid var(--ink)}
+.moldura::before{top:0} .moldura::after{bottom:0;transform:scaleY(-1)}
+.cart{margin-top:calc(var(--u)*1.6);text-align:center;font:700 calc(var(--u)*2.15)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.moldura h1{margin:calc(var(--u)*1.4) 0 0;text-align:center;font:700 calc(var(--u)*5.9)/1.08 "Playfair Display",Georgia,serif;color:var(--ink);text-wrap:balance}
+.fio{width:calc(var(--u)*14);margin:calc(var(--u)*1.8) auto 0;border-top:max(1px,calc(var(--u)*.3)) solid var(--red)}
+.corpo{margin:calc(var(--u)*2.4) 0 0;font:400 calc(var(--u)*3.3)/1.66 Lora,Georgia,serif;color:var(--ink);text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.corpo::first-letter{float:left;font:700 calc(var(--u)*13.2)/.8 "Playfair Display",serif;color:var(--red);margin:calc(var(--u)*.5) calc(var(--u)*1.4) 0 0}
+.corpo b{font-weight:700;border-bottom:max(1.5px,calc(var(--u)*.22)) solid rgba(153,27,27,.35);padding-bottom:calc(var(--u)*.05)}
+.ass{margin-top:auto;padding-top:calc(var(--u)*1.4);text-align:right;font:italic 400 calc(var(--u)*2.7)/1.2 "Playfair Display",serif;color:var(--gray)}
+
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="Editorial de fechamento: do dado bruto à decisão responsável">
+  <div class="moldura">
+    <div class="cart">Editorial de fechamento &nbsp;•&nbsp; A síntese da edição</div>
+    <h1>Do Dado Bruto à Decisão Responsável</h1>
+    <div class="fio" aria-hidden="true"></div>
+    <p class="corpo">Ao longo desta edição, vimos que um dado isolado pouco diz até percorrer o caminho certo: ele se organiza em um <b>Sistema de Informação</b>, ganha sentido contábil no <b>SIC</b>, circula integrado por toda a organização no <b>ERP</b> e se transforma em inteligência estratégica com o <b>Big Data Analytics</b>. Porém, tecnologia nenhuma se sustenta sozinha — é a <b>LGPD</b> que protege quem está por trás dos dados, enquanto a <b>Ética</b> e os <b>Controles Internos</b> garantem que cada decisão seja transparente, íntegra e confiável.</p>
+    <div class="ass">— Redação ConTi News | Edição 2026</div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},0);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+</script>
+</body>
+</html>

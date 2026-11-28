@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Pág. 4 · Usuários</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Pág. 4 · Usuários.
+   Proporção recomendada no Google Sites: retrato 3:4 (ex.: 360 × 480). Interativo: toque nos três grupos.
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 0.75vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*133.33);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+
+.dica{margin:calc(var(--u)*2.4) 0 calc(var(--u)*1.6);font:700 calc(var(--u)*2.4)/1.2 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--red);text-align:center}
+.grupos{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.8)}
+.g3{appearance:none;cursor:pointer;font:inherit;color:inherit;border:max(1px,calc(var(--u)*.3)) solid var(--ink);background:var(--paper);
+  padding:calc(var(--u)*1.8) calc(var(--u)*1) calc(var(--u)*1.6);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1);
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .25s,color .25s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+.g3 svg{width:calc(var(--u)*14);height:calc(var(--u)*14);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.g3 b{font:700 calc(var(--u)*3)/1.1 "Playfair Display",serif;text-align:center}
+.g3 small{font:700 calc(var(--u)*2)/1.15 "Courier Prime",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--red);text-align:center}
+.g3:hover{transform:translateY(calc(var(--u)*-.4))}
+.g3:focus-visible{outline:calc(var(--u)*.5) solid var(--red);outline-offset:calc(var(--u)*.4)}
+.g3[aria-pressed="true"]{background:var(--ink);color:var(--paper);transform:translateY(calc(var(--u)*-.8))}
+.g3[aria-pressed="true"] svg{transform:scale(1.12) rotate(-4deg);background:var(--paper);border-radius:4%}
+.g3[aria-pressed="true"] small{color:var(--red-l)}
+.ficha{flex:1 1 auto;margin-top:calc(var(--u)*2.6);border-top:calc(var(--u)*.3) solid var(--ink);padding-top:calc(var(--u)*2)}
+.ficha .k{font:700 calc(var(--u)*2.4)/1 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.ficha h3{margin:calc(var(--u)*.8) 0 0;font:700 calc(var(--u)*5.2)/1.05 "Playfair Display",serif}
+.ficha p{margin:calc(var(--u)*1.2) 0 0;font:400 calc(var(--u)*3.5)/1.4 "Playfair Display",serif}
+.ficha .le{margin-top:calc(var(--u)*1.6);display:flex;flex-wrap:wrap;gap:calc(var(--u)*.9)}
+.ficha .le span{font:700 calc(var(--u)*2.35)/1 "Courier Prime",monospace;border:max(1px,calc(var(--u)*.2)) solid var(--ink);padding:calc(var(--u)*.8) calc(var(--u)*1.1)}
+.ficha .qq{margin-top:calc(var(--u)*2);background:var(--paper);border-left:calc(var(--u)*.9) solid var(--red);padding:calc(var(--u)*1.6) calc(var(--u)*2);
+  font:700 calc(var(--u)*3.3)/1.35 "Courier Prime",monospace;min-height:calc(var(--u)*12)}
+.ficha .qq small{display:block;font:400 calc(var(--u)*2.2)/1 "Courier Prime",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:calc(var(--u)*.8)}
+.ficha .qq .cur{display:inline-block;width:.55em;border-bottom:calc(var(--u)*.4) solid var(--red);animation:pisca .8s steps(2) infinite}
+@keyframes pisca{50%{opacity:0}}
+.troca{animation:troca .4s ease}
+@keyframes troca{from{opacity:0;transform:translateX(calc(var(--u)*2))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.troca,.ficha .qq .cur{animation:none}.g3,.g3 svg{transition:none}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><pattern id="pt2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3" cy="3" r="1.9" fill="#1A1A1A"/></pattern></defs></svg><article class="cartao" id="cartao" aria-label="Usuários da informação contábil">
+  <div class="moldura">
+    <div class="faixa"><span>Quem lê a contabilidade?</span><small>Usuários<br>do SIC</small></div>
+    <div class="dica">Toque em um grupo de usuários</div>
+    <div class="grupos"><button class="g3" data-k="int" aria-pressed="false"><svg viewBox="0 0 60 60"><rect x="8" y="30" width="44" height="24" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="4"/><path d="M8 30 L30 12 L52 30" fill="url(#pt2)" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/><rect x="24" y="38" width="12" height="16" fill="#991B1B"/></svg><b>Internos</b><small>Decidem</small></button><button class="g3" data-k="dir" aria-pressed="false"><svg viewBox="0 0 60 60"><rect x="8" y="40" width="10" height="14" fill="#1A1A1A"/><rect x="24" y="30" width="10" height="24" fill="#1A1A1A"/><rect x="40" y="16" width="10" height="38" fill="#991B1B"/><path d="M6 34 L22 22 L34 26 L54 8" fill="none" stroke="#1A1A1A" stroke-width="4"/></svg><b>Investidores e credores</b><small>Interesse direto</small></button><button class="g3" data-k="ind" aria-pressed="false"><svg viewBox="0 0 60 60"><path d="M8 54 H52 M12 24 H48 M30 8 L50 20 H10 Z" stroke="#1A1A1A" stroke-width="4" fill="url(#pt2)" stroke-linejoin="round"/><path d="M16 26 V50 M26 26 V50 M34 26 V50 M44 26 V50" stroke="#1A1A1A" stroke-width="5"/></svg><b>Fisco e sociedade</b><small>Interesse indireto</small></button></div>
+    <div class="ficha" id="ficha" aria-live="polite"></div>
+    <div class="pe"><span class="g">ConTi News</span><span>Perguntas diferentes</span></div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},100);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+(function(){
+  var D={"int": {"k": "Usuários internos", "t": "Quem decide", "p": "Proprietários, sócios, diretores, gerentes, supervisores e empregados: decidem o que, como e quando fazer.", "le": ["Relatórios gerenciais", "Custos", "Orçamento", "Indicadores"], "q": "Qual produto dá mais lucro?"}, "dir": {"k": "Externos · interesse direto", "t": "Quem investe ou empresta", "p": "Investidores e credores, atuais ou potenciais: querem saber se o dinheiro aplicado volta, e com que retorno.", "le": ["Balanço patrimonial", "DRE", "Fluxo de caixa", "Notas explicativas"], "q": "A empresa consegue pagar o que deve?"}, "ind": {"k": "Externos · interesse indireto", "t": "Quem fiscaliza", "p": "Fisco, agências reguladoras, governo, clientes e comunidade: acompanham se a empresa cumpre a lei e o que ela gera para a sociedade.", "le": ["Escrituração fiscal", "Obrigações acessórias", "Demonstrações publicadas"], "q": "Os tributos foram recolhidos corretamente?"}}, bts=[].slice.call(document.querySelectorAll('.g3')), f=document.getElementById('ficha'), relogio=null;
+  var calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function escreve(el,txt){ clearInterval(relogio); var i=0; el.textContent='';
+    if(calmo){ el.textContent=txt; return; }
+    relogio=setInterval(function(){ i++; el.textContent=txt.slice(0,i); if(i>=txt.length) clearInterval(relogio); },38); }
+  function mostra(k){
+    var d=D[k];
+    bts.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-k')===k))});
+    f.innerHTML='<div class="k">'+d.k+'</div><h3>'+d.t+'</h3><p>'+d.p+'</p><div class="le">'+d.le.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'+
+      '<div class="qq"><small>Pergunta que faz à contabilidade</small>“<span class="txt"></span>”<span class="cur"></span></div>';
+    f.classList.remove('troca'); void f.offsetWidth; f.classList.add('troca');
+    escreve(f.querySelector('.txt'), d.q);
+    document.body.setAttribute('data-test',k);
+  }
+  bts.forEach(function(b){b.addEventListener('click',function(){mostra(b.getAttribute('data-k'))})});
+  mostra('int');
+})();
+
+</script>
+</body>
+</html>

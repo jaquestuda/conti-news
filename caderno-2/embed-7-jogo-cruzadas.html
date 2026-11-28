@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Palavras cruzadas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Palavras cruzadas.
+   Proporção recomendada no Google Sites: retrato 2:3 (ex.: 360 × 540). Jogo: toque numa casa e use o teclado da tela (ou o teclado do computador).
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 0.6667vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*150);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+
+.cartao{padding:calc(var(--u)*1.4)}
+.moldura{border:max(1px,calc(var(--u)*.45)) dashed var(--ink);box-shadow:none;padding:calc(var(--u)*3.2) calc(var(--u)*3.2) calc(var(--u)*2.4);position:relative}
+.tesoura{position:absolute;top:calc(var(--u)*-2.2);left:calc(var(--u)*5);background:var(--paper);padding:0 calc(var(--u)*1);font:400 calc(var(--u)*4)/1 serif}
+.faixa{padding:calc(var(--u)*1.5) calc(var(--u)*2.4);font-size:calc(var(--u)*4.4)}
+.faixa small b{color:#fff;font-size:calc(var(--u)*3.6);letter-spacing:.04em;display:block}
+.pista{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:calc(var(--u)*1.2);margin:calc(var(--u)*1.6) 0 calc(var(--u)*1.4);
+  background:var(--paper);border:max(1px,calc(var(--u)*.28)) solid var(--ink);padding:calc(var(--u)*1) calc(var(--u)*1.2);min-height:calc(var(--u)*11)}
+.pista .txt{font:400 calc(var(--u)*3.05)/1.26 "Playfair Display",serif}
+.pista .txt b{font:700 calc(var(--u)*2.6)/1 Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:calc(var(--u)*.5)}
+.nav{appearance:none;cursor:pointer;border:0;background:var(--ink);color:var(--paper);width:calc(var(--u)*6.4);height:calc(var(--u)*6.4);
+  font:700 calc(var(--u)*4)/1 Oswald,sans-serif;touch-action:manipulation}
+.nav:focus-visible,.k:focus-visible,.novo:focus-visible{outline:calc(var(--u)*.45) solid var(--red);outline-offset:calc(var(--u)*.3)}
+.grade{display:grid;gap:calc(var(--u)*.35);width:100%;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.c{position:relative;aspect-ratio:1}
+.c.l{background:var(--paper);box-shadow:0 0 0 max(1px,calc(var(--u)*.22)) var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font:500 calc(var(--u)*3.9)/1 Oswald,sans-serif;-webkit-tap-highlight-color:transparent}
+.c.l i{position:absolute;top:calc(var(--u)*.25);left:calc(var(--u)*.45);font:500 calc(var(--u)*1.7)/1 Oswald,sans-serif;font-style:normal;color:var(--gray)}
+.c.w{background:#E6D9C3}
+.c.a{background:var(--ink);color:var(--paper)} .c.a i{color:var(--red-l)}
+.c.ok{color:var(--red);font-weight:700}
+.c.ok.a{color:#fff;background:var(--red)}
+.c.err{animation:erro .45s;color:var(--red)}
+@keyframes erro{25%{transform:translateX(-12%)}75%{transform:translateX(12%)}}
+.rodape{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*1.6);margin-top:calc(var(--u)*1.4);min-height:calc(var(--u)*6)}
+.fb{font:400 calc(var(--u)*2.8)/1.25 "Playfair Display",serif}
+.fb b{font:700 calc(var(--u)*2.9)/1 Oswald,sans-serif;letter-spacing:.06em;margin-right:calc(var(--u)*.8)}
+.fb.ok b{color:var(--red)} .fb.no{color:var(--gray)}
+.novo{appearance:none;cursor:pointer;flex:0 0 auto;border:max(1px,calc(var(--u)*.3)) solid var(--red);background:transparent;color:var(--red);
+  font:700 calc(var(--u)*2.3)/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:calc(var(--u)*1.2) calc(var(--u)*1.4);touch-action:manipulation}
+.novo:hover{background:var(--red);color:#fff}
+.novo.pulsa{animation:pulsa 1.2s ease-in-out infinite}
+@keyframes pulsa{50%{background:var(--red);color:#fff}}
+.teclado{margin-top:calc(var(--u)*1.4);display:flex;flex-direction:column;gap:calc(var(--u)*.8)}
+.linha{display:flex;justify-content:center;gap:calc(var(--u)*.7)}
+.k{appearance:none;cursor:pointer;border:0;background:var(--ink);color:var(--paper);width:calc(var(--u)*8.2);height:calc(var(--u)*6.4);
+  font:500 calc(var(--u)*3.2)/1 Oswald,sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.k:active{background:var(--red)}
+.k.apaga{width:calc(var(--u)*13);background:var(--red)}
+@media (prefers-reduced-motion: reduce){.c.err,.novo.pulsa{animation:none}}
+
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="Passatempo: palavras cruzadas">
+  <div class="moldura">
+    <span class="tesoura" aria-hidden="true">✂</span>
+    <div class="faixa"><span>Palavras cruzadas</span><small>Passatempo · Pág. 4<b id="placar">0 / 8</b></small></div>
+    <div class="pista"><button class="nav" id="ant" aria-label="Pista anterior">‹</button><div class="txt" id="pista" aria-live="polite"></div><button class="nav" id="prox" aria-label="Próxima pista">›</button></div>
+    <div class="grade" id="grade" style="grid-template-columns:repeat(12,1fr)"></div>
+    <div class="rodape"><div class="fb" id="fb" aria-live="polite"></div><button class="novo" id="novo">Jogar novamente</button></div>
+    <div class="teclado" id="teclado" aria-label="Teclado"></div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},0);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+(function(){
+  var R=11, C=12, W=[{"n": 1, "d": "V", "r": 0, "c": 11, "w": "INTEGRACAO", "p": "Fundamento do SIC: todas as áreas abrangidas por um único sistema."}, {"n": 2, "d": "H", "r": 1, "c": 0, "w": "FISCO", "p": "Usuário externo de interesse indireto que confere se os tributos foram recolhidos."}, {"n": 3, "d": "V", "r": 1, "c": 3, "w": "CREDORES", "p": "Usuários externos de interesse direto: querem saber se a empresa paga o que deve."}, {"n": 4, "d": "H", "r": 3, "c": 0, "w": "RELEVANCIA", "p": "Característica fundamental: a informação faz diferença na decisão."}, {"n": 5, "d": "V", "r": 5, "c": 8, "w": "TATICO", "p": "Nível de responsabilidade das gerências, entre o estratégico e o operacional."}, {"n": 6, "d": "H", "r": 6, "c": 2, "w": "TRIBUTARIA", "p": "Contabilidade de apuração, gestão e planejamento de impostos."}, {"n": 7, "d": "H", "r": 8, "c": 1, "w": "CUSTOS", "p": "Componente do SIC que liga a contabilidade à produção."}, {"n": 8, "d": "H", "r": 10, "c": 0, "w": "ORCAMENTO", "p": "Subsistema que alcança todos os níveis de responsabilidade, incluindo o fluxo de caixa."}];
+  var grade=document.getElementById('grade'), pista=document.getElementById('pista'), fb=document.getElementById('fb'),
+      placar=document.getElementById('placar'), novo=document.getElementById('novo'), teclado=document.getElementById('teclado');
+  var cel={}, val, ok, at, ac, acertos;
+  W.forEach(function(w,i){w.i=i; w.cells=[]; for(var j=0;j<w.w.length;j++){var r=w.r+(w.d==='V'?j:0), c=w.c+(w.d==='H'?j:0); w.cells.push(r+','+c);}});
+  function palavrasDe(k){return W.filter(function(w){return w.cells.indexOf(k)>=0});}
+  for(var r=0;r<R;r++)for(var c=0;c<C;c++){
+    var k=r+','+c, d=document.createElement('div'), ws=palavrasDe(k);
+    d.className='c'+(ws.length?' l':'');
+    if(ws.length){d.dataset.k=k; d.setAttribute('role','button'); d.setAttribute('aria-label','Casa linha '+(r+1)+' coluna '+(c+1));
+      var n=W.filter(function(w){return w.cells[0]===k})[0]; if(n){var i=document.createElement('i'); i.textContent=n.n; d.appendChild(i);}
+      var s=document.createElement('span'); d.appendChild(s); cel[k]=d;}
+    grade.appendChild(d);
+  }
+  ['QWERTYUIOP','ASDFGHJKL','ZXCVBNM⌫'].forEach(function(l){
+    var li=document.createElement('div'); li.className='linha';
+    l.split('').forEach(function(ch){var b=document.createElement('button'); b.className='k'+(ch==='⌫'?' apaga':''); b.textContent=ch;
+      b.setAttribute('aria-label',ch==='⌫'?'Apagar':ch); b.dataset.t=ch; li.appendChild(b);});
+    teclado.appendChild(li);
+  });
+  function travada(k){return palavrasDe(k).some(function(w){return ok[w.i]});}
+  function pinta(){
+    Object.keys(cel).forEach(function(k){var e=cel[k]; e.classList.remove('w','a');
+      e.querySelector('span').textContent=val[k]||''; e.classList.toggle('ok',travada(k));});
+    W[at].cells.forEach(function(k){cel[k].classList.add('w')}); cel[W[at].cells[ac]].classList.add('a');
+    var w=W[at]; pista.innerHTML='<b>'+w.n+' · '+(w.d==='H'?'Horizontal':'Vertical')+' · '+w.w.length+' letras</b>'+w.p;
+  }
+  function msg(cls,t,txt){fb.className='fb '+cls; fb.innerHTML=(t?'<b>'+t+'</b>':'')+txt;}
+  function vai(i,j){at=(i+W.length)%W.length; ac=j||0;
+    var w=W[at]; for(var x=0;x<w.cells.length;x++){if(!val[w.cells[x]]&&!travada(w.cells[x])){ac=x;break;}} pinta();}
+  function confere(w){
+    if(ok[w.i]) return;
+    var s=w.cells.map(function(k){return val[k]||''}).join('');
+    if(s.length<w.w.length) return;
+    if(s===w.w){ok[w.i]=1; acertos++; placar.textContent=acertos+' / '+W.length;
+      if(acertos===W.length){msg('ok','Edição completa!','Você resolveu as '+W.length+' palavras.'); novo.classList.add('pulsa');}
+      else msg('ok','✓ '+w.w,'Resposta certa.');}
+    else {msg('no','✗','Alguma letra não confere em '+w.n+' '+(w.d==='H'?'horizontal':'vertical')+'.');
+      w.cells.forEach(function(k){var e=cel[k]; e.classList.remove('err'); void e.offsetWidth; e.classList.add('err');});}
+  }
+  function digita(ch){
+    var w=W[at], k=w.cells[ac];
+    if(ch==='⌫'){
+      if(val[k]&&!travada(k)){val[k]='';}
+      else{ for(var x=ac-1;x>=0;x--){if(!travada(w.cells[x])){ac=x; val[w.cells[x]]=''; break;}} }
+      pinta(); return;
+    }
+    if(travada(k)){ for(var y=ac+1;y<w.cells.length;y++){if(!travada(w.cells[y])){ac=y;break;}} k=w.cells[ac]; if(travada(k)) return; }
+    val[k]=ch;
+    palavrasDe(k).forEach(confere);
+    for(var z=ac+1;z<w.cells.length;z++){if(!travada(w.cells[z])){ac=z;break;}}
+    pinta();
+  }
+  grade.addEventListener('click',function(e){
+    var d=e.target.closest('.c.l'); if(!d) return; var k=d.dataset.k, ws=palavrasDe(k), atual=W[at];
+    if(atual.cells[ac]===k&&ws.length>1){var o=ws.filter(function(w){return w!==atual})[0]; at=o.i; ac=o.cells.indexOf(k); pinta(); return;}
+    var w=ws.indexOf(atual)>=0?atual:(ws.filter(function(x){return x.d==='H'})[0]||ws[0]); at=w.i; ac=w.cells.indexOf(k); pinta();
+  });
+  teclado.addEventListener('click',function(e){var b=e.target.closest('.k'); if(b) digita(b.dataset.t);});
+  document.getElementById('ant').addEventListener('click',function(){vai(at-1)});
+  document.getElementById('prox').addEventListener('click',function(){vai(at+1)});
+  document.addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey) return;
+    var t=e.key.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+    if(/^[A-Z]$/.test(t)){digita(t); e.preventDefault();}
+    else if(e.key==='Backspace'||e.key==='Delete'){digita('⌫'); e.preventDefault();}
+    else if(e.key==='ArrowRight'||e.key==='ArrowDown'){if(ac<W[at].cells.length-1){ac++; pinta();} e.preventDefault();}
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){if(ac>0){ac--; pinta();} e.preventDefault();}
+    else if(e.key==='Tab'||e.key==='Enter'){vai(at+(e.shiftKey?-1:1)); e.preventDefault();}
+  });
+  function jogo(){val={}; ok={}; acertos=0; placar.textContent='0 / '+W.length; novo.classList.remove('pulsa');
+    msg('','','Toque numa casa e use o teclado abaixo. Escreva sem acento e sem cedilha.'); vai(0);}
+  novo.addEventListener('click',jogo);
+  jogo();
+})();
+
+</script>
+</body>
+</html>

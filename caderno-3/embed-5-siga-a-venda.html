@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Pág. 5 · Siga a venda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Pág. 5 · Siga a venda.
+   Proporção recomendada no Google Sites: retrato 4:5 (ex.: 400 × 500). Interativo: o fluxograma acende a cada passo.
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 0.8vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*125);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+
+.bt{appearance:none;cursor:pointer;border:max(1px,calc(var(--u)*.32)) solid var(--ink);background:var(--paper);color:var(--ink);
+  font:700 calc(var(--u)*3)/1.1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase;
+  transition:background .2s,color .2s,transform .15s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bt:hover{transform:translateY(calc(var(--u)*-.3))}
+.bt:focus-visible{outline:calc(var(--u)*.5) solid var(--red);outline-offset:calc(var(--u)*.4)}
+.bt[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.dica{margin:calc(var(--u)*2) 0 calc(var(--u)*1.6);font:500 calc(var(--u)*2.5)/1.2 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red);text-align:center}
+.painel{flex:1 1 auto;border-top:calc(var(--u)*.3) solid var(--ink);margin-top:calc(var(--u)*2.2);padding-top:calc(var(--u)*1.8)}
+.painel h3{margin:0;font:700 calc(var(--u)*4.6)/1.05 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.painel h3 span{display:block;margin-top:calc(var(--u)*.6);font:italic 400 calc(var(--u)*3)/1.2 "Playfair Display",serif;text-transform:none;letter-spacing:0;color:var(--red)}
+.painel p{margin:calc(var(--u)*1.2) 0 0;font:400 calc(var(--u)*3.45)/1.42 "Playfair Display",serif}
+.painel dl{margin:calc(var(--u)*1.2) 0 0;display:grid;grid-template-columns:auto 1fr;gap:calc(var(--u)*.9) calc(var(--u)*1.6)}
+.painel dt{font:700 calc(var(--u)*2.4)/1.5 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.painel dd{margin:0;font:400 calc(var(--u)*3.3)/1.35 "Playfair Display",serif}
+.painel .ex{margin-top:calc(var(--u)*1.4);background:var(--paper);border-left:calc(var(--u)*.8) solid var(--red);padding:calc(var(--u)*1.3) calc(var(--u)*1.8);
+  font:italic 400 calc(var(--u)*3.4)/1.35 "Playfair Display",serif}
+.troca{animation:troca .35s ease}
+@keyframes troca{from{opacity:.2;transform:translateY(calc(var(--u)*1))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.troca{animation:none}.bt{transition:none}}
+
+.fluxo{margin-top:calc(var(--u)*2.6);height:calc(var(--u)*52)}
+.fluxo svg{width:100%;height:100%}
+.con-on{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset .6s ease}
+.con-on.on{stroke-dashoffset:0}
+.nd rect{transition:fill .3s,stroke .3s}
+.nd.feito rect{fill:#F5F0E6;stroke:#991B1B} .nd.feito .nome,.nd.feito .num{fill:#991B1B}
+.nd.atual rect{fill:#1A1A1A;stroke:#1A1A1A} .nd.atual .nome{fill:#F5F0E6} .nd.atual .num{fill:#E2645A}
+.nd.atual{animation:acende .5s ease}
+@keyframes acende{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:none}}
+.nd{transform-box:fill-box;transform-origin:center}
+.painel{margin-top:calc(var(--u)*1.2);padding-top:calc(var(--u)*1.6)}
+.painel .num{font:700 calc(var(--u)*2.4)/1 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--gray);margin-bottom:calc(var(--u)*.8)}
+.painel h3{font-family:"Playfair Display",serif;text-transform:none;letter-spacing:0;font-size:calc(var(--u)*4.8)}
+.painel p{font-size:calc(var(--u)*3.6)}
+.razao{margin-top:calc(var(--u)*1.4);background:var(--ink);color:var(--paper);padding:calc(var(--u)*1.4) calc(var(--u)*2);font:700 calc(var(--u)*3)/1.5 "Courier Prime",monospace}
+.nav2{display:flex;justify-content:space-between;gap:calc(var(--u)*1.4);margin-top:calc(var(--u)*1.6)}
+.nav2 button{flex:1;padding:calc(var(--u)*1.9) 0;font-size:calc(var(--u)*3.1)}
+.nav2 .prox{background:var(--red);border-color:var(--red);color:#fff}
+.nav2 button:disabled{opacity:.35;cursor:default;transform:none}
+@media (prefers-reduced-motion: reduce){.con-on{transition:none}.nd.atual{animation:none}}
+
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="Siga uma venda dentro do ERP">
+  <div class="moldura">
+    <div class="faixa"><span>Siga a venda</span><small>Uma operação,<br>seis módulos</small></div>
+    <div class="fluxo" aria-hidden="true"><svg viewBox="0 0 400 196" id="fluxo"><path class="con" id="c0" d="M118 44 L148 44" fill="none" stroke="#C9BFAE" stroke-width="5"/><path class="con-on" id="co0" d="M118 44 L148 44" fill="none" stroke="#991B1B" stroke-width="5"/><path class="con" id="c1" d="M252 44 L282 44" fill="none" stroke="#C9BFAE" stroke-width="5"/><path class="con-on" id="co1" d="M252 44 L282 44" fill="none" stroke="#991B1B" stroke-width="5"/><path class="con" id="c2" d="M334 70 L334 124" fill="none" stroke="#C9BFAE" stroke-width="5"/><path class="con-on" id="co2" d="M334 70 L334 124" fill="none" stroke="#991B1B" stroke-width="5"/><path class="con" id="c3" d="M282 150 L252 150" fill="none" stroke="#C9BFAE" stroke-width="5"/><path class="con-on" id="co3" d="M282 150 L252 150" fill="none" stroke="#991B1B" stroke-width="5"/><path class="con" id="c4" d="M148 150 L118 150" fill="none" stroke="#C9BFAE" stroke-width="5"/><path class="con-on" id="co4" d="M148 150 L118 150" fill="none" stroke="#991B1B" stroke-width="5"/><g class="nd" id="n0"><rect x="14" y="18" width="104" height="52" rx="4" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3.5"/><text class="num" x="66" y="38" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="13" fill="#4A4A4A">1</text><text class="nome" x="66" y="59" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="16" fill="#1A1A1A" letter-spacing="1">VENDAS</text></g><g class="nd" id="n1"><rect x="148" y="18" width="104" height="52" rx="4" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3.5"/><text class="num" x="200" y="38" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="13" fill="#4A4A4A">2</text><text class="nome" x="200" y="59" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="16" fill="#1A1A1A" letter-spacing="1">ESTOQUE</text></g><g class="nd" id="n2"><rect x="282" y="18" width="104" height="52" rx="4" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3.5"/><text class="num" x="334" y="38" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="13" fill="#4A4A4A">3</text><text class="nome" x="334" y="59" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="16" fill="#1A1A1A" letter-spacing="1">FISCAL</text></g><g class="nd" id="n3"><rect x="282" y="124" width="104" height="52" rx="4" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3.5"/><text class="num" x="334" y="144" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="13" fill="#4A4A4A">4</text><text class="nome" x="334" y="165" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="16" fill="#1A1A1A" letter-spacing="1">FINANCEIRO</text></g><g class="nd" id="n4"><rect x="148" y="124" width="104" height="52" rx="4" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3.5"/><text class="num" x="200" y="144" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="13" fill="#4A4A4A">5</text><text class="nome" x="200" y="165" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="16" fill="#1A1A1A" letter-spacing="1">CONTÁBIL</text></g><g class="nd" id="n5"><rect x="14" y="124" width="104" height="52" rx="4" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3.5"/><text class="num" x="66" y="144" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="13" fill="#4A4A4A">6</text><text class="nome" x="66" y="165" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="16" fill="#1A1A1A" letter-spacing="1">RH</text></g><circle id="bola" r="7" fill="#991B1B" stroke="#fff" stroke-width="2.5" opacity="0"/></svg></div>
+    <div class="painel" id="painel" aria-live="polite"></div>
+    <div class="nav2"><button class="bt" id="ant">‹ Anterior</button><button class="bt prox" id="prox">Próximo passo ›</button></div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},0);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+(function(){
+  var P=[["Vendas", "Pedido registrado", "O vendedor lança o pedido do cliente no módulo de vendas: produto, quantidade, preço e prazo de pagamento.", ""], ["Estoque", "Mercadoria baixada", "O sistema confere o saldo disponível e dá baixa na mercadoria vendida, sem ninguém redigitar o pedido.", ""], ["Fiscal", "Nota fiscal emitida", "A nota fiscal eletrônica é emitida e os tributos da venda são calculados com as regras cadastradas.", ""], ["Financeiro", "Conta a receber criada", "Nasce o título a receber do cliente, com o vencimento combinado no pedido.", ""], ["Contábil", "Lançamento automático", "A contabilidade recebe os lançamentos prontos, gerados a partir das operações:", "D Clientes · C Receita de vendas<br>D CMV · C Estoque de mercadorias"], ["RH", "Comissão calculada", "A comissão do vendedor entra no cálculo da folha. E o log guarda quem fez cada etapa, com data e hora.", ""]], i=0, p=document.getElementById('painel'), ant=document.getElementById('ant'), prox=document.getElementById('prox'), bola=document.getElementById('bola');
+  var calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, anim=null;
+  for(var j=0;j<P.length-1;j++){ var c=document.getElementById('co'+j); c.style.setProperty('--len', c.getTotalLength()); }
+  function corre(j){
+    if(calmo||j<0) return; var c=document.getElementById('co'+j), L=c.getTotalLength(), t0=null; cancelAnimationFrame(anim);
+    function q(t){ if(t0===null) t0=t; var k=Math.min(1,(t-t0)/600), pt=c.getPointAtLength(L*k);
+      bola.setAttribute('cx',pt.x); bola.setAttribute('cy',pt.y); bola.setAttribute('opacity', k<1?1:0); if(k<1) anim=requestAnimationFrame(q); }
+    anim=requestAnimationFrame(q);
+  }
+  function mostra(veio){
+    for(var j=0;j<P.length;j++){ var n=document.getElementById('n'+j); n.classList.toggle('feito',j<i); n.classList.remove('atual'); }
+    var at=document.getElementById('n'+i); void at.getBoundingClientRect(); at.classList.add('atual');
+    for(var j=0;j<P.length-1;j++) document.getElementById('co'+j).classList.toggle('on', j<i);
+    if(veio) corre(i-1);
+    var d=P[i];
+    p.innerHTML='<div class="num">Passo '+(i+1)+' de '+P.length+' · '+d[0]+'</div><h3>'+d[1]+'</h3><p>'+d[2]+'</p>'+(d[3]?'<div class="razao">'+d[3]+'</div>':'');
+    p.classList.remove('troca'); void p.offsetWidth; p.classList.add('troca');
+    ant.disabled=i===0; prox.textContent=i===P.length-1?'Recomeçar ↺':'Próximo passo ›';
+    document.body.setAttribute('data-test',String(i+1));
+  }
+  prox.addEventListener('click',function(){ if(i===P.length-1){i=0; mostra(false);} else {i++; mostra(true);} });
+  ant.addEventListener('click',function(){if(i>0){i--; mostra(false);}});
+  mostra(false);
+})();
+
+</script>
+</body>
+</html>

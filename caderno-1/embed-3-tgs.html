@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Pág. 3 · TGS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Pág. 3 · TGS.
+   Proporção recomendada no Google Sites: retrato 3:4 (ex.: 360 × 480). Interativo: toque nos ícones para revelar.
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 0.75vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*133.33);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+
+.tese{margin:calc(var(--u)*2.6) 0 calc(var(--u)*1.2);font:italic 400 calc(var(--u)*3.7)/1.36 "Playfair Display",serif;text-wrap:pretty}
+.dica{margin:0 0 calc(var(--u)*1.6);font:700 calc(var(--u)*2.4)/1.2 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--red);text-align:center}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2)}
+.ficha{appearance:none;border:0;padding:0;background:none;cursor:pointer;perspective:calc(var(--u)*120);height:calc(var(--u)*31);
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;font:inherit;color:inherit}
+.ficha:focus-visible{outline:calc(var(--u)*.5) solid var(--red);outline-offset:calc(var(--u)*.4)}
+.giro{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.ficha[aria-pressed="true"] .giro{transform:rotateY(180deg)}
+.lado{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:max(1px,calc(var(--u)*.3)) solid var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--u)*1.4)}
+.frente{background:var(--paper)}
+.frente svg{width:calc(var(--u)*24);height:calc(var(--u)*19)}
+.frente i{position:absolute;right:calc(var(--u)*1.2);top:calc(var(--u)*.8);font:700 calc(var(--u)*4.4)/1 "Playfair Display",serif;font-style:normal;color:var(--red)}
+.ficha:hover .frente{background:#fff}
+.verso{background:var(--ink);color:var(--paper);transform:rotateY(180deg);text-align:center;gap:calc(var(--u)*.8)}
+.verso .k{font:700 calc(var(--u)*2.3)/1 "Courier Prime",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red-l)}
+.verso b{font:700 calc(var(--u)*3.9)/1.08 "Playfair Display",serif;color:#fff}
+.verso span{font:400 calc(var(--u)*2.65)/1.3 "Playfair Display",serif}
+.chave{margin-top:calc(var(--u)*2.4);background:var(--paper);border-left:calc(var(--u)*.9) solid var(--red);padding:calc(var(--u)*1.6) calc(var(--u)*2.2);
+  font:400 calc(var(--u)*3.25)/1.4 "Playfair Display",serif;transition:background .3s}
+.chave b{font:700 calc(var(--u)*2.4)/1 "Courier Prime",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:calc(var(--u)*.7)}
+.chave.on{background:#fff}
+@media (prefers-reduced-motion: reduce){.giro{transition:none}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><pattern id="pt2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3" cy="3" r="1.9" fill="#1A1A1A"/></pattern></defs></svg><article class="cartao" id="cartao" aria-label="Teoria Geral dos Sistemas em quatro áreas">
+  <div class="moldura">
+    <div class="faixa"><span>Teoria Geral<br>dos Sistemas</span><small>Uma lei,<br>muitas áreas</small></div>
+    <p class="tese">As propriedades de um sistema não podem ser descritas por seus elementos separados: só o estudo do todo explica o conjunto.</p>
+    <div class="dica" id="dica" aria-live="polite">Que sistema é este? Toque em cada ícone</div>
+    <div class="grade"><button class="ficha" aria-pressed="false" aria-label="Ícone 1: toque para revelar o sistema"><div class="giro"><div class="lado frente" aria-hidden="true"><svg viewBox="0 0 100 80"><ellipse cx="50" cy="58" rx="30" ry="9" fill="#1A1A1A"/><rect x="20" y="30" width="60" height="28" fill="url(#pt2)"/><ellipse cx="50" cy="30" rx="30" ry="9" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="4"/><path d="M20 30 V58 M80 30 V58" stroke="#1A1A1A" stroke-width="4"/><text x="50" y="35" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="14" fill="#991B1B">R$</text></svg><i>?</i></div><div class="lado verso"><span class="k">Economia</span><b>Sistema monetário</b><span>Moeda, bancos e crédito: mexer nos juros muda consumo, emprego e preços.</span></div></div></button><button class="ficha" aria-pressed="false" aria-label="Ícone 2: toque para revelar o sistema"><div class="giro"><div class="lado frente" aria-hidden="true"><svg viewBox="0 0 100 80"><path d="M50 8 V36 M50 36 Q44 40 38 44 M50 36 Q56 40 62 44" stroke="#1A1A1A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M40 26 Q18 24 16 54 Q16 72 32 72 Q44 72 44 58 V34 Z" fill="url(#pt2)" stroke="#1A1A1A" stroke-width="4"/><path d="M60 26 Q82 24 84 54 Q84 72 68 72 Q56 72 56 58 V34 Z" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="4"/><circle cx="70" cy="52" r="5" fill="#991B1B"/></svg><i>?</i></div><div class="lado verso"><span class="k">Fisiologia</span><b>Sistema respiratório</b><span>Pulmões, vias aéreas e sangue trabalham juntos para levar oxigênio ao corpo.</span></div></div></button><button class="ficha" aria-pressed="false" aria-label="Ícone 3: toque para revelar o sistema"><div class="giro"><div class="lado frente" aria-hidden="true"><svg viewBox="0 0 100 80"><ellipse cx="50" cy="40" rx="44" ry="18" fill="none" stroke="#1A1A1A" stroke-width="2.5"/><ellipse cx="50" cy="40" rx="28" ry="11" fill="none" stroke="#1A1A1A" stroke-width="2.5"/><circle cx="50" cy="40" r="12" fill="#991B1B" stroke="#1A1A1A" stroke-width="3"/><circle cx="94" cy="40" r="6" fill="#1A1A1A"/><circle cx="30" cy="31" r="5" fill="url(#pt2)" stroke="#1A1A1A" stroke-width="2"/></svg><i>?</i></div><div class="lado verso"><span class="k">Astronomia</span><b>Sistema solar</b><span>Sol e planetas presos pela gravidade: cada corpo influencia a órbita dos outros.</span></div></div></button><button class="ficha" aria-pressed="false" aria-label="Ícone 4: toque para revelar o sistema"><div class="giro"><div class="lado frente" aria-hidden="true"><svg viewBox="0 0 100 80"><circle cx="50" cy="24" r="10" fill="#991B1B" stroke="#1A1A1A" stroke-width="3"/><path d="M34 62 Q34 38 50 38 Q66 38 66 62 Z" fill="#991B1B" stroke="#1A1A1A" stroke-width="3"/><circle cx="24" cy="32" r="8" fill="url(#pt2)" stroke="#1A1A1A" stroke-width="3"/><path d="M12 66 Q12 46 24 46 Q36 46 36 66 Z" fill="url(#pt2)" stroke="#1A1A1A" stroke-width="3"/><circle cx="76" cy="32" r="8" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3"/><path d="M64 66 Q64 46 76 46 Q88 46 88 66 Z" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="3"/></svg><i>?</i></div><div class="lado verso"><span class="k">Sociologia</span><b>Sistema social</b><span>Pessoas, grupos e instituições: a mudança num grupo afeta a sociedade inteira.</span></div></div></button></div>
+    <div class="chave" id="chave"><b>Ideia-chave</b>Todas as áreas do conhecimento possuem sistemas, que compartilham características e leis comuns.</div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},100);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+(function(){
+  var f=[].slice.call(document.querySelectorAll('.ficha')), dica=document.getElementById('dica'), chave=document.getElementById('chave');
+  function conta(){
+    var n=f.filter(function(b){return b.getAttribute('aria-pressed')==='true'}).length;
+    dica.textContent = n===0 ? 'Que sistema é este? Toque em cada ícone' : n<4 ? n+' de 4 revelados · toque de novo para esconder' : 'Os 4 revelados: a mesma lógica em áreas diferentes';
+    chave.classList.toggle('on', n===4);
+    document.body.setAttribute('data-test', String(n));
+  }
+  f.forEach(function(b){ b.addEventListener('click',function(){ b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed')!=='true')); conta(); }); });
+  conta();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Visão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Expediente: Visão.
+   Proporção recomendada no Google Sites: retrato 3:4 (ex.: 360 × 480), numa das 3 colunas da seção.
+   O cartão escala como uma imagem: numa coluna estreita do computador e no celular ele fica do mesmo tamanho. */
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B;
+  --u: min(1vw, 0.75vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*133.33);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.5) calc(var(--u)*3.6);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;
+  padding:calc(var(--u)*2) calc(var(--u)*3.4);font:700 calc(var(--u)*6.4)/1 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.16em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.5)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:#E2645A}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.8);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.6)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.texto{-webkit-hyphens:auto;hyphens:auto}
+.pe .g{font:400 calc(var(--u)*4.4)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+
+.icone{flex:0 0 auto;height:calc(var(--u)*34);margin:calc(var(--u)*3.5) 0 calc(var(--u)*2.5)}
+.icone svg{width:100%;height:100%}
+.texto{margin:0;font:400 calc(var(--u)*5.6)/1.38 "Playfair Display",Georgia,serif;text-wrap:pretty}
+.texto::first-letter{float:left;font:700 calc(var(--u)*17.5)/.82 "Playfair Display",serif;color:var(--red);
+  margin:calc(var(--u)*1) calc(var(--u)*2) 0 0}
+.texto em{font-style:italic}
+
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="Visão">
+  <div class="moldura">
+    <div class="faixa"><span>Visão</span><small>Aonde queremos chegar</small></div>
+    <div class="icone"><svg viewBox="0 0 400 240" aria-hidden="true"><defs>
+<pattern id="pt" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4.5" cy="4.5" r="2.2" fill="#1A1A1A"/></pattern>
+<radialGradient id="esm"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#888"/><stop offset="1" stop-color="#000"/></radialGradient>
+<mask id="mk"><rect width="400" height="240" fill="url(#esm)"/></mask>
+</defs>
+<rect x="40" y="0" width="320" height="240" fill="url(#pt)" mask="url(#mk)" opacity=".45"/>
+<g transform="rotate(-18 200 120)">
+<rect x="70" y="96" width="120" height="48" fill="url(#pt)" stroke="#1A1A1A" stroke-width="6"/>
+<rect x="186" y="86" width="110" height="68" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="6"/>
+<rect x="292" y="74" width="40" height="92" fill="#1A1A1A"/>
+<rect x="44" y="104" width="30" height="32" fill="#991B1B" stroke="#1A1A1A" stroke-width="5"/>
+<path d="M200 98 H282 M200 142 H282" stroke="#4A4A4A" stroke-width="3"/>
+</g>
+<path d="M210 150 L160 232 M210 150 L262 232 M210 150 L212 232" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round"/>
+<circle cx="210" cy="150" r="9" fill="#1A1A1A"/>
+<g fill="#1A1A1A"><polygon points="352.0,28.0 354.8,37.2 364.0,40.0 354.8,42.8 352.0,52.0 349.2,42.8 340.0,40.0 349.2,37.2"/><polygon points="318.0,11.0 319.8,16.2 325.0,18.0 319.8,19.8 318.0,25.0 316.2,19.8 311.0,18.0 316.2,16.2"/><polygon points="376.0,76.0 377.4,80.6 382.0,82.0 377.4,83.4 376.0,88.0 374.6,83.4 370.0,82.0 374.6,80.6"/></g>
+</svg></div>
+    <p class="texto">Ser referência acadêmica de jornalismo didático, mostrando que informação contábil de qualidade nasce da <em>integração entre pessoas, sistemas e ética</em>.</p>
+    <div class="pe"><span class="g">ConTi News</span><span>Linha editorial</span></div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},150);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+</script>
+</body>
+</html>

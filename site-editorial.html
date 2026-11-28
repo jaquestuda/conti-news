@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ConTI News · Pág. 9 · Editorial de Fechamento</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;1,400&family=Lora:ital@0;1&family=Courier+Prime:wght@400;700&display=block" rel="stylesheet">
+<style>
+:root{--paper:#EFE9DC;--paper-2:#F5F0E6;--ink:#1A1A1A;--gray:#4A4A4A;--red:#991B1B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 Lora,Georgia,serif}
+nav{background:var(--ink);color:var(--paper);display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px 22px;padding:16px 32px;font:500 13.5px Oswald;letter-spacing:.1em;text-transform:uppercase}
+nav [data-ir]{cursor:pointer} nav [data-ir]:hover{color:#fff}
+nav .on{color:#fff;border-bottom:2px solid #E2645A} nav .ham{display:none}
+section{padding:30px 0} .s2{background:var(--paper-2)}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+iframe{border:0;width:100%;display:block;max-width:100%}
+.g{display:grid;gap:40px;align-items:center}
+.k{font:700 14px "Courier Prime",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 4px}
+h2{font:700 34px/1.15 "Playfair Display";margin:0 0 14px;text-wrap:balance}
+h3{font:700 22px/1.25 "Playfair Display";margin:20px 0 8px}
+p{margin:0 0 14px} ul{margin:0 0 14px;padding-left:22px} li{margin-bottom:6px}
+.g p:not(.k):not(.small):not(.ref),.g li,.texto p:not(.k):not(.ref){text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.q{font-style:italic;border-left:3px solid var(--red);padding-left:16px;color:var(--ink)}
+.q cite{display:block;font:700 12px "Courier Prime",monospace;letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:var(--gray);margin-top:6px}
+.small{font-size:14.5px;color:var(--gray)}
+.ref{font-size:14px;line-height:1.55;margin-bottom:8px;text-align:left}
+.centro{text-align:center} .centro ul{display:inline-block;text-align:left}
+.nav2{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.nav2 .dir{display:flex;align-items:flex-end;gap:24px}
+.btn{background:var(--red);color:#fff;font:500 15px Oswald;letter-spacing:.08em;padding:12px 22px;border-radius:4px;cursor:pointer}
+.btn.sec{background:transparent;color:var(--red);border:2px solid var(--red)}
+.nav2 img{width:140px;cursor:pointer}
+@media (max-width:760px){
+  nav{justify-content:space-between} nav span:not(.ham){display:none} nav .ham{display:block}
+  .g{grid-template-columns:1fr !important} .w{padding:0 16px}
+  .g p:not(.k):not(.small):not(.ref),.g li,.texto p:not(.k):not(.ref){text-align:left}
+  .nav2,.nav2 .dir{flex-direction:column;align-items:stretch} .nav2 img{align-self:flex-end}
+}
+</style><style>html,body{width:100%;margin:0;overflow-x:hidden}</style>
+</head>
+<body>
+<nav><span class="ham">☰ ConTI News</span><span data-ir="site-capa.html">Capa</span><span data-ir="site-expediente.html">Expediente</span><span data-ir="site-caderno-1.html">Sistemas de Informação</span><span data-ir="site-caderno-2.html">Informação Contábil (SIC)</span><span data-ir="site-caderno-3.html">ERP</span><span data-ir="site-caderno-4.html">Proteção de Dados (LGPD)</span><span data-ir="site-caderno-5.html">Ética, Fraude &amp; Controle Interno</span><span data-ir="site-caderno-6.html">Big Data Analytics</span><span data-ir="site-editorial.html" class="on">Editorial de Fechamento</span></nav>
+<section class="s1"><div class="w"><iframe style="aspect-ratio:3/1" src="editorial/embed-1-cabecalho.html" title="embed-1-cabecalho.html"></iframe></div></section>
+<section class="s1"><div class="w" style="max-width:780px"><iframe style="aspect-ratio:1/1" src="editorial/embed-2-editorial.html" title="embed-2-editorial.html"></iframe></div></section>
+<section class="s1"><div class="w nav2"><span class="btn sec" data-ir="site-caderno-6.html">← Pág. 8: Big Data Analytics</span><div class="dir"><span class="btn" data-ir="site-capa.html">Fim da edição: voltar à Capa →</span><img src="imagens/vire.gif" alt="Vire a página" data-ir="site-capa.html" data-vire></div></div></section>
+<script src="virar.js"></script>
+</body></html>

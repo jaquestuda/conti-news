@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Arquivo de dados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Arquivo de dados.
+   Proporção recomendada no Google Sites: retrato 3:4 (ex.: 360 × 480). Jogo: estruturado ou não estruturado; cada partida sorteia 10 itens de um banco de 14.
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 0.75vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*133.33);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+
+.cartao{padding:calc(var(--u)*1.4)}
+.moldura{border:max(1px,calc(var(--u)*.45)) dashed var(--ink);box-shadow:none;padding:calc(var(--u)*3.2) calc(var(--u)*3.4) calc(var(--u)*2.6);position:relative}
+.tesoura{position:absolute;top:calc(var(--u)*-2.2);left:calc(var(--u)*5);background:var(--paper);padding:0 calc(var(--u)*1);font:400 calc(var(--u)*4)/1 serif}
+.faixa{padding:calc(var(--u)*1.5) calc(var(--u)*2.4);font-size:calc(var(--u)*4.6)}
+.faixa small b{color:#fff;font-size:calc(var(--u)*3.6);letter-spacing:.04em;display:block}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);margin:calc(var(--u)*1.6) 0 0}
+.vivo{font:700 calc(var(--u)*2.6)/1 Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:calc(var(--u)*1)}
+.vivo i{width:calc(var(--u)*1.8);height:calc(var(--u)*1.8);border-radius:50%;background:var(--red);animation:pisca 1.1s steps(2) infinite}
+.vivo span{color:var(--gray);font-weight:500}
+@keyframes pisca{50%{opacity:.15}}
+.novo{appearance:none;cursor:pointer;flex:0 0 auto;border:max(1px,calc(var(--u)*.3)) solid var(--red);background:transparent;color:var(--red);
+  font:700 calc(var(--u)*2.4)/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:calc(var(--u)*1.2) calc(var(--u)*1.6);touch-action:manipulation}
+.novo:hover,.novo:focus-visible{background:var(--red);color:#fff;outline:none}
+.novo.pulsa{animation:pulsa 1.2s ease-in-out infinite}
+@keyframes pulsa{50%{background:var(--red);color:#fff}}
+.tira{height:calc(var(--u)*.9);background:#E6D9C3;margin-top:calc(var(--u)*1.4);display:flex;gap:calc(var(--u)*.5)}
+.tira span{flex:1;background:#D8CBB3}
+.tira span.c{background:var(--ink)} .tira span.e{background:var(--red)} .tira span.a{background:var(--gray);opacity:.5}
+.noticia{position:relative;margin-top:calc(var(--u)*2);border-top:calc(var(--u)*.7) solid var(--ink);border-bottom:max(1px,calc(var(--u)*.25)) solid var(--ink);
+  padding:calc(var(--u)*1.6) 0 calc(var(--u)*2);min-height:calc(var(--u)*42);display:flex;flex-direction:column;justify-content:center}
+.chapeu{font:700 calc(var(--u)*2.5)/1 Oswald,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.chapeu span{color:var(--gray);font-weight:500}
+.manchete{margin:calc(var(--u)*1.2) 0 0;font:700 calc(var(--u)*5.5)/1.18 "Playfair Display",Georgia,serif;text-wrap:balance}
+.carimbo{position:absolute;right:calc(var(--u)*.6);top:calc(var(--u)*-.6);transform:rotate(-12deg) scale(1.6);opacity:0;pointer-events:none;
+  border:calc(var(--u)*.7) double currentColor;padding:calc(var(--u)*.6) calc(var(--u)*1.4);font:700 calc(var(--u)*3.6)/1 Oswald,sans-serif;letter-spacing:.08em;
+  background:rgba(245,240,230,.88);transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.carimbo.v{color:var(--ink)} .carimbo.f{color:var(--red)}
+.carimbo.on{opacity:1;transform:rotate(-12deg) scale(1)}
+.resp{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.6);margin-top:calc(var(--u)*2.2)}
+.resp button{appearance:none;cursor:pointer;border:max(1px,calc(var(--u)*.4)) solid var(--ink);background:var(--paper);color:var(--ink);
+  font:700 calc(var(--u)*3.5)/1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:calc(var(--u)*3) 0;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,transform .15s}
+.resp button:hover:not(:disabled){transform:translateY(calc(var(--u)*-.3))}
+.resp button:focus-visible{outline:calc(var(--u)*.5) solid var(--red);outline-offset:calc(var(--u)*.4)}
+.resp button[data-r="f"]{border-color:var(--red);color:var(--red)}
+.resp button.esc{background:var(--ink);color:var(--paper)}
+.resp button[data-r="f"].esc{background:var(--red);color:#fff}
+.resp button:disabled{cursor:default}
+.resp button:disabled:not(.esc){opacity:.35}
+.fb{margin-top:calc(var(--u)*2);flex:1 1 auto;min-height:0;font:400 calc(var(--u)*3.6)/1.4 "Playfair Display",serif}
+.fb b{font:700 calc(var(--u)*3.6)/1 Oswald,sans-serif;letter-spacing:.06em;margin-right:calc(var(--u)*.8)}
+.fb .ok{color:var(--red)} .fb .no{color:var(--gray)}
+.fb cite{display:block;margin-top:calc(var(--u)*.8);font:500 calc(var(--u)*2.6)/1 Oswald,sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.prox{appearance:none;cursor:pointer;width:100%;border:0;background:var(--ink);color:var(--paper);font:700 calc(var(--u)*3.2)/1 Oswald,sans-serif;
+  letter-spacing:.12em;text-transform:uppercase;padding:calc(var(--u)*2.6) 0;touch-action:manipulation;visibility:hidden}
+.prox.on{visibility:visible}
+.prox:focus-visible{outline:calc(var(--u)*.5) solid var(--red);outline-offset:calc(var(--u)*.4)}
+.final{display:none;flex:1 1 auto;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.final big{font:700 calc(var(--u)*17)/1 Oswald,sans-serif;color:var(--red)}
+.final big small{font-size:.4em;color:var(--ink)}
+.final h3{margin:calc(var(--u)*1.4) 0 0;font:700 calc(var(--u)*4.6)/1.1 "Playfair Display",serif}
+.final p{margin:calc(var(--u)*1.2) 0 0;font:italic 400 calc(var(--u)*3.2)/1.4 "Playfair Display",serif;color:var(--gray);max-width:calc(var(--u)*70)}
+.moldura.fim .jogo{display:none} .moldura.fim .final{display:flex}
+.jogo{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+@media (prefers-reduced-motion: reduce){.vivo i,.novo.pulsa{animation:none}.carimbo{transition:none}}
+
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="Passatempo: Arquivo de dados, estruturado ou não estruturado">
+  <div class="moldura" id="mold">
+    <span class="tesoura" aria-hidden="true">✂</span>
+    <div class="faixa"><span>Arquivo de dados</span><small>Passatempo · Pág. 8<b id="placar">0 / 10</b></small></div>
+    <div class="barra"><span class="vivo"><i aria-hidden="true"></i>Arquivo <span id="cont">· item 1 de 10</span></span><button class="novo" id="novo">Jogar novamente</button></div>
+    <div class="tira" id="tira" aria-hidden="true"></div>
+    <div class="jogo">
+      <div class="noticia">
+        <div class="chapeu">Para arquivar <span>· em qual gaveta?</span></div>
+        <p class="manchete" id="manchete" aria-live="polite"></p>
+        <div class="carimbo" id="carimbo" aria-hidden="true"></div>
+      </div>
+      <div class="resp"><button data-r="v">Estruturado</button><button data-r="f">Não estruturado</button></div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+      <button class="prox" id="prox">Próximo item ›</button>
+    </div>
+    <div class="final" id="final" aria-live="polite"></div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},0);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+(function(){
+  var B=[{"t": "Planilha com as vendas do mês por produto e por loja.", "v": true, "e": "Linhas e colunas com formato definido: é o exemplo clássico de dado estruturado.", "a": "Planilhas"}, {"t": "Tabela de clientes no banco de dados, com nome, CPF e cidade.", "v": true, "e": "Cada campo tem lugar e tipo definidos no banco de dados.", "a": "Bancos de dados"}, {"t": "Lançamentos contábeis registrados no ERP: data, conta, débito, crédito e valor.", "v": true, "e": "O sistema guarda cada lançamento no mesmo formato, pronto para consulta.", "a": "Tabelas"}, {"t": "Extrato bancário exportado em colunas de data, histórico e valor.", "v": true, "e": "Formato fixo e organizado em colunas: estruturado.", "a": "Tabelas"}, {"t": "Cadastro de produtos com código, descrição, preço e estoque.", "v": true, "e": "Campos definidos e iguais para todos os produtos.", "a": "Bancos de dados"}, {"t": "Folha de pagamento em tabela, com salário, descontos e líquido de cada empregado.", "v": true, "e": "Organização definida por colunas: estruturado.", "a": "Planilhas e tabelas"}, {"t": "Registro das transações do cartão: data, hora, loja e valor.", "v": true, "e": "Cada transação segue o mesmo formato, o que permite ao banco analisar tudo em tempo real.", "a": "Bancos de dados"}, {"t": "Vídeo da câmera de segurança do depósito.", "v": false, "e": "Vídeo não segue formato de tabela: é dado não estruturado.", "a": "Vídeos"}, {"t": "Gravação de áudio de uma ligação para o SAC.", "v": false, "e": "Áudio é dado não estruturado; para analisar, é preciso transcrever ou usar IA.", "a": "Áudios"}, {"t": "E-mail de um cliente reclamando do atraso na entrega.", "v": false, "e": "Texto livre, sem campos fixos: não estruturado.", "a": "E-mails"}, {"t": "Foto de uma nota fiscal enviada pelo celular.", "v": false, "e": "É uma imagem: os dados só viram tabela depois de lidos por um sistema.", "a": "Imagens"}, {"t": "Comentários de clientes sobre a marca numa rede social.", "v": false, "e": "Publicações em redes sociais não seguem formato fixo.", "a": "Redes sociais"}, {"t": "Contrato de aluguel digitalizado em PDF.", "v": false, "e": "Documento com texto livre: não estruturado.", "a": "Documentos"}, {"t": "Fotos dos produtos postadas pelos clientes nas avaliações da loja virtual.", "v": false, "e": "Imagens são dados não estruturados, mesmo dentro de um site organizado.", "a": "Imagens"}], N=10;
+  var mold=document.getElementById('mold'), man=document.getElementById('manchete'), car=document.getElementById('carimbo'), fb=document.getElementById('fb'),
+      prox=document.getElementById('prox'), placar=document.getElementById('placar'), cont=document.getElementById('cont'), tira=document.getElementById('tira'),
+      fin=document.getElementById('final'), novo=document.getElementById('novo'), bts=[].slice.call(document.querySelectorAll('.resp button'));
+  var lista, i, pontos, respondida;
+  function embaralha(a){a=a.slice(); for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)); var x=a[k];a[k]=a[j];a[j]=x;} return a;}
+  function mostra(){
+    var d=lista[i]; respondida=false;
+    man.textContent=d.t; car.className='carimbo'; car.textContent=''; fb.innerHTML=''; prox.classList.remove('on');
+    bts.forEach(function(b){b.disabled=false; b.classList.remove('esc');});
+    cont.textContent='· item '+(i+1)+' de '+N;
+    [].forEach.call(tira.children,function(s,k){ if(k===i) s.className='a'; });
+  }
+  function responde(r){
+    if(respondida) return; respondida=true;
+    var d=lista[i], certo=(r==='v')===d.v;
+    if(certo) pontos++;
+    placar.textContent=pontos+' / '+N;
+    bts.forEach(function(b){b.disabled=true; if(b.dataset.r===r) b.classList.add('esc');});
+    car.textContent=d.v?'Estruturado':'Não estruturado'; car.className='carimbo '+(d.v?'v':'f');
+    void car.offsetWidth; car.classList.add('on');
+    tira.children[i].className=certo?'c':'e';
+    fb.innerHTML=(certo?'<b class="ok">✓ Acertou.</b>':'<b class="no">✗ Errou.</b>')+d.e+'<cite>'+d.a+'</cite>';
+    prox.textContent=i===N-1?'Ver resultado ›':'Próximo item ›'; prox.classList.add('on');
+    document.body.setAttribute('data-test',pontos+'/'+(i+1));
+  }
+  function fim(){
+    var t=pontos===N?['Arquivo impecável!','Cada dado na gaveta certa. Pronto para o Big Data.']:
+          pontos>=N*.7?['Bom arquivista','Quase tudo no lugar. Reveja as explicações dos itens que errou.']:
+          pontos>=N*.4?['Gavetas misturadas','Releia o quadro Estruturados vs. não estruturados e tente de novo.']:
+                       ['Arquivo bagunçado','Releia a página e jogue outra vez.'];
+    fin.innerHTML='<big>'+pontos+'<small> / '+N+'</small></big><h3>'+t[0]+'</h3><p>'+t[1]+'</p>';
+    mold.classList.add('fim'); novo.classList.add('pulsa'); cont.textContent='· arquivo fechado';
+    document.body.setAttribute('data-test','fim '+pontos+'/'+N);
+  }
+  bts.forEach(function(b){b.addEventListener('click',function(){responde(b.dataset.r)})});
+  prox.addEventListener('click',function(){ if(!respondida) return; if(i===N-1) fim(); else {i++; mostra();} });
+  function jogo(){
+    lista=embaralha(B).slice(0,N); i=0; pontos=0; placar.textContent='0 / '+N;
+    tira.innerHTML=new Array(N+1).join('<span></span>'); mold.classList.remove('fim'); novo.classList.remove('pulsa');
+    document.body.setAttribute('data-test','0/0'); mostra();
+  }
+  novo.addEventListener('click',jogo);
+  window.__boletim={lista:function(){return lista}};
+  jogo();
+})();
+
+</script>
+</body>
+</html>

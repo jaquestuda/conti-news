@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Pág. 7 · Fraudes com TI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Pág. 7 · Fraudes com TI.
+   Proporção recomendada no Google Sites: retrato 3:4 (ex.: 360 × 480). Interativo: seis ocorrências.
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 0.75vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*133.33);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+
+.bt{appearance:none;cursor:pointer;border:max(1px,calc(var(--u)*.32)) solid var(--ink);background:var(--paper);color:var(--ink);
+  font:700 calc(var(--u)*3)/1.1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase;
+  transition:background .2s,color .2s,transform .15s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bt:hover{transform:translateY(calc(var(--u)*-.3))}
+.bt:focus-visible{outline:calc(var(--u)*.5) solid var(--red);outline-offset:calc(var(--u)*.4)}
+.bt[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.dica{margin:calc(var(--u)*2) 0 calc(var(--u)*1.6);font:500 calc(var(--u)*2.5)/1.2 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red);text-align:center}
+.painel{flex:1 1 auto;border-top:calc(var(--u)*.3) solid var(--ink);margin-top:calc(var(--u)*2.2);padding-top:calc(var(--u)*1.8)}
+.painel h3{margin:0;font:700 calc(var(--u)*4.6)/1.05 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.painel h3 span{display:block;margin-top:calc(var(--u)*.6);font:italic 400 calc(var(--u)*3)/1.2 "Playfair Display",serif;text-transform:none;letter-spacing:0;color:var(--red)}
+.painel p{margin:calc(var(--u)*1.2) 0 0;font:400 calc(var(--u)*3.45)/1.42 "Playfair Display",serif}
+.painel dl{margin:calc(var(--u)*1.2) 0 0;display:grid;grid-template-columns:auto 1fr;gap:calc(var(--u)*.9) calc(var(--u)*1.6)}
+.painel dt{font:700 calc(var(--u)*2.4)/1.5 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.painel dd{margin:0;font:400 calc(var(--u)*3.3)/1.35 "Playfair Display",serif}
+.painel .ex{margin-top:calc(var(--u)*1.4);background:var(--paper);border-left:calc(var(--u)*.8) solid var(--red);padding:calc(var(--u)*1.3) calc(var(--u)*1.8);
+  font:italic 400 calc(var(--u)*3.4)/1.35 "Playfair Display",serif}
+.troca{animation:troca .35s ease}
+@keyframes troca{from{opacity:.2;transform:translateY(calc(var(--u)*1))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.troca{animation:none}.bt{transition:none}}
+.painel .art{font:500 calc(var(--u)*2.4)/1 Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gray);margin-bottom:calc(var(--u)*1)}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1);margin-top:calc(var(--u)*2.4)}
+.grade .bt{display:grid;grid-template-columns:calc(var(--u)*5.4) 1fr;align-items:center;text-align:left;
+  padding:calc(var(--u)*1) calc(var(--u)*1.2);font-size:calc(var(--u)*2.75);letter-spacing:.03em;min-height:calc(var(--u)*6.6)}
+.grade .bt i{font:700 calc(var(--u)*2.4)/1 Oswald,sans-serif;font-style:normal;color:var(--red)}
+.grade .bt[aria-pressed="true"]{background:var(--ink)} .grade .bt[aria-pressed="true"] i{color:var(--red-l)}
+.painel dl{grid-template-columns:1fr;gap:calc(var(--u)*.3)}
+.painel dt{margin-top:calc(var(--u)*.9)}
+.painel dt.al{color:var(--red)}
+.painel p{font-size:calc(var(--u)*3.7)} .painel dd{font-size:calc(var(--u)*3.5)}
+
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="Fraudes com uso de tecnologia: ficha de ocorrências">
+  <div class="moldura">
+    <div class="faixa"><span>Ficha de ocorrências</span><small>Fraudes<br>com TI</small></div>
+    <div class="grade"><button class="bt" data-k="0" aria-pressed="false"><i>01</i>Fornecedor fantasma</button><button class="bt" data-k="1" aria-pressed="false"><i>02</i>Funcionário fantasma</button><button class="bt" data-k="2" aria-pressed="false"><i>03</i>Usuário fantasma</button><button class="bt" data-k="3" aria-pressed="false"><i>04</i>Alterar registros</button><button class="bt" data-k="4" aria-pressed="false"><i>05</i>Invasão do sistema</button><button class="bt" data-k="5" aria-pressed="false"><i>06</i>Phishing e malware</button><button class="bt" data-k="6" aria-pressed="false"><i>07</i>Nota em dobro</button><button class="bt" data-k="7" aria-pressed="false"><i>08</i>Rolagem (lapping)</button></div>
+    <div class="painel" id="painel" aria-live="polite"></div>
+    <div class="pe"><span class="g">ConTi News</span><span>Inclui os tipos da aula</span></div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},100);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+(function(){
+  var D={"0": {"n": 1, "t": "Fornecedor fantasma", "p": "Cadastra-se uma empresa que não existe, às vezes com a conta bancária do próprio fraudador, e pagam-se notas de serviços nunca prestados.", "a": "Fornecedor com a mesma conta ou endereço de um empregado; só presta “serviços”; não tem contrato.", "c": "Cadastro revisado por outra pessoa e cruzamento entre fornecedores e empregados."}, "1": {"n": 2, "t": "Funcionário fantasma", "p": "Uma pessoa que não trabalha na empresa, ou que já saiu, continua recebendo pela folha de pagamento.", "a": "Dois empregados com a mesma conta; empregado sem férias, faltas ou descontos.", "c": "Conferência entre RH e folha; quem admite e demite não é quem paga."}, "2": {"n": 3, "t": "Usuário fantasma no sistema", "p": "Cria-se um login falso, ou mantém-se ativo o de alguém que saiu, para lançar e aprovar operações sem deixar o próprio nome.", "a": "Usuário sem dono, que acessa fora do horário ou nunca tira férias.", "c": "Revisão periódica dos acessos e bloqueio imediato no desligamento."}, "3": {"n": 4, "t": "Alterar ou excluir registros", "p": "Lançamentos são alterados ou apagados direto no sistema para inflar o resultado ou esconder um desvio.", "a": "Alterações depois do fechamento, fora do horário ou por usuário incomum.", "c": "Trilha de auditoria, bloqueio de períodos fechados e aprovação dos ajustes."}, "4": {"n": 5, "t": "Invasão para manipular saldos", "p": "Alguém de fora, ou de dentro sem permissão, entra no sistema para alterar saldos ou dados bancários.", "a": "Acessos de locais estranhos, muitas tentativas de senha, saldo que muda sem lançamento.", "c": "Senhas fortes, dois fatores, criptografia, firewall e sistemas atualizados."}, "5": {"n": 6, "t": "Roubo de dados: phishing e malware", "p": "E-mails e links falsos roubam senhas ou instalam programas que espionam e sequestram dados, como o falso pedido urgente do “diretor”.", "a": "Urgência, pedido de sigilo, endereço quase igual ao verdadeiro, anexo inesperado.", "c": "Treinamento, antivírus, confirmar pedidos por outro canal e dupla aprovação."}, "6": {"n": 7, "t": "Pagamento em duplicidade", "p": "A mesma nota é paga duas vezes, com pequena mudança no número ou na data, e o valor excedente é desviado.", "a": "Mesmo fornecedor e mesmo valor em datas próximas.", "c": "Bloqueio de nota duplicada no sistema e conciliação do contas a pagar."}, "7": {"n": 8, "t": "Rolagem de recebimentos (lapping)", "p": "Desvia-se o pagamento de um cliente e cobre-se o buraco com o pagamento do cliente seguinte, e assim por diante.", "a": "Baixas de títulos cada vez mais atrasadas e reclamações de clientes que já pagaram.", "c": "Separar quem recebe de quem registra, conciliar e exigir férias."}}, bts=[].slice.call(document.querySelectorAll('[data-k]')), p=document.getElementById('painel');
+  function mostra(k){
+    var d=D[k];
+    bts.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-k')===k))});
+    p.innerHTML=(function(d){return '<div class="art">Ocorrência nº '+('0'+d.n).slice(-2)+'</div><h3>'+d.t+'</h3><p>'+d.p+'</p><dl><dt class="al">⚑ Sinal de alerta</dt><dd>'+d.a+'</dd><dt>✓ Controle</dt><dd>'+d.c+'</dd></dl>'})(d);
+    p.classList.remove('troca'); void p.offsetWidth; p.classList.add('troca');
+  }
+  bts.forEach(function(b){b.addEventListener('click',function(){mostra(b.getAttribute('data-k'))})});
+  mostra("0");
+})();
+
+</script>
+</body>
+</html>

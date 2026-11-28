@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Pág. 6 · Sanções</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Pág. 6 · Sanções.
+   Proporção recomendada no Google Sites: retrato 3:4 (ex.: 360 × 480). Interativo: régua deslizante; ao aparecer, o marcador percorre os 8 degraus.
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 0.75vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*133.33);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+
+.intro{margin:calc(var(--u)*2.2) 0 0;font:italic 400 calc(var(--u)*3.2)/1.35 "Playfair Display",serif}
+.regua{position:relative;display:grid;grid-template-columns:calc(var(--u)*17) 1fr;margin-top:calc(var(--u)*2);height:calc(var(--u)*58);
+  touch-action:none;user-select:none;-webkit-user-select:none}
+.fita{position:relative;border:max(1px,calc(var(--u)*.35)) solid var(--ink);cursor:ns-resize;
+  background:linear-gradient(180deg,#F5F0E6 0%,#EBC9B8 45%,#C9584C 80%,#991B1B 100%)}
+.fita .mm{position:absolute;left:0;height:max(1px,calc(var(--u)*.2));background:var(--ink)}
+.fita .cm{position:absolute;left:0;width:calc(var(--u)*7);height:max(1px,calc(var(--u)*.35));background:var(--ink)}
+.fita .n{position:absolute;left:calc(var(--u)*8);transform:translateY(-50%);font:700 calc(var(--u)*3)/1 "Courier Prime",monospace;color:var(--ink)}
+.fita .n.esc{color:#fff}
+.cursor{position:absolute;left:calc(var(--u)*-1.6);right:calc(var(--u)*-3.4);height:0;transition:top .55s cubic-bezier(.3,1.3,.5,1);pointer-events:none;z-index:2}
+.cursor::before{content:"";position:absolute;left:0;right:0;top:calc(var(--u)*-.35);height:calc(var(--u)*.7);background:var(--ink)}
+.cursor::after{content:"";position:absolute;right:calc(var(--u)*-.2);top:calc(var(--u)*-2);border-left:calc(var(--u)*3.4) solid var(--ink);
+  border-top:calc(var(--u)*2) solid transparent;border-bottom:calc(var(--u)*2) solid transparent}
+.marcas{position:relative;margin-left:calc(var(--u)*4.4)}
+.marca{position:absolute;left:0;right:0;transform:translateY(-50%);appearance:none;border:0;background:none;cursor:pointer;text-align:left;font:inherit;color:var(--gray);
+  padding:calc(var(--u)*.5) calc(var(--u)*1);touch-action:manipulation;transition:color .25s,background .25s}
+.marca b{font:700 calc(var(--u)*3.4)/1.1 "Playfair Display",serif}
+.marca small{margin-left:calc(var(--u)*1);font:700 calc(var(--u)*2.1)/1 "Courier Prime",monospace;letter-spacing:.04em;text-transform:uppercase}
+.marca.passou{color:var(--ink)}
+.marca.on{color:#fff;background:var(--red)}
+.marca:focus-visible{outline:calc(var(--u)*.5) solid var(--red)}
+.detalhe{margin-top:calc(var(--u)*2.2);border-top:calc(var(--u)*.3) solid var(--ink);padding-top:calc(var(--u)*1.5);flex:1 1 auto}
+.detalhe .k{font:700 calc(var(--u)*2.3)/1 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.detalhe h3{margin:calc(var(--u)*.6) 0 0;font:700 calc(var(--u)*4.4)/1.05 "Playfair Display",serif}
+.detalhe p{margin:calc(var(--u)*.8) 0 0;font:400 calc(var(--u)*3.35)/1.38 "Playfair Display",serif}
+.detalhe.multa{background:var(--red);color:#fff;margin-left:calc(var(--u)*-1.2);margin-right:calc(var(--u)*-1.2);padding:calc(var(--u)*1.5) calc(var(--u)*1.2) calc(var(--u)*1.2);border-top-color:var(--red)}
+.detalhe.multa .k{color:#fff}
+.troca{animation:troca .35s ease}
+@keyframes troca{from{opacity:.2;transform:translateY(calc(var(--u)*1))}to{opacity:1;transform:none}}
+.botoes{display:flex;justify-content:space-between;align-items:center;margin-top:calc(var(--u)*1.2)}
+.botoes button{appearance:none;cursor:pointer;border:max(1px,calc(var(--u)*.3)) solid var(--ink);background:var(--paper);color:var(--ink);
+  font:700 calc(var(--u)*2.4)/1 "Courier Prime",monospace;letter-spacing:.04em;text-transform:uppercase;padding:calc(var(--u)*1.1) calc(var(--u)*1.6);touch-action:manipulation}
+.botoes button:hover{background:var(--ink);color:var(--paper)}
+.botoes span{font:700 calc(var(--u)*2.2)/1 "Courier Prime",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--gray)}
+@media (prefers-reduced-motion: reduce){.cursor,.marca{transition:none}.troca{animation:none}}
+
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="A régua das sanções da LGPD aplicadas pela ANPD">
+  <div class="moldura">
+    <div class="faixa"><span>A régua da ANPD</span><small>Sanções<br>art. 52</small></div>
+    <p class="intro">Arraste o marcador ou toque numa marca: quanto mais grave a infração, mais fundo na régua.</p>
+    <div class="regua">
+      <div class="fita" id="fita" aria-hidden="true"><span class="mm" style="top:2%;width:calc(var(--u)*3.6)"></span><span class="mm" style="top:6%;width:calc(var(--u)*3.6)"></span><span class="mm" style="top:10%;width:calc(var(--u)*5)"></span><span class="mm" style="top:14%;width:calc(var(--u)*3.6)"></span><span class="mm" style="top:18%;width:calc(var(--u)*3.6)"></span><span class="mm" style="top:22%;width:calc(var(--u)*3.6)"></span><span class="mm" style="top:26%;width:calc(var(--u)*3.6)"></span><span class="mm" style="top:30%;width:calc(var(--u)*5)"></span><span class="mm" style="top:34%;width:calc(var(--u)*3.6)"></span><span class="mm" style="top:38%;width:calc(var(--u)*3.6)"></span><span class="mm" style="top:42%;width:calc(var(--u)*3.6)"></span><span class="mm" style="top:46%;width:calc(var(--u)*3.6)"></span><span class="mm" style="top:50%;width:calc(var(--u)*5)"></span><span class="mm" style="top:54%;width:calc(var(--u)*3.6)"></span><span class="mm" style="top:58%;width:calc(var(--u)*3.6)"></span><span class="mm" style="top:62%;width:calc(var(--u)*3.6)"></span><span class="mm" style="top:66%;width:calc(var(--u)*3.6)"></span><span class="mm" style="top:70%;width:calc(var(--u)*5)"></span><span class="mm" style="top:74%;width:calc(var(--u)*3.6)"></span><span class="mm" style="top:78%;width:calc(var(--u)*3.6)"></span><span class="mm" style="top:82%;width:calc(var(--u)*3.6)"></span><span class="mm" style="top:86%;width:calc(var(--u)*3.6)"></span><span class="mm" style="top:90%;width:calc(var(--u)*5)"></span><span class="mm" style="top:94%;width:calc(var(--u)*3.6)"></span><span class="mm" style="top:98%;width:calc(var(--u)*3.6)"></span><span class="cm" style="top:6.00%"></span><span class="n" style="top:6.00%">1</span><span class="cm" style="top:18.57%"></span><span class="n" style="top:18.57%">2</span><span class="cm" style="top:31.14%"></span><span class="n" style="top:31.14%">3</span><span class="cm" style="top:43.71%"></span><span class="n" style="top:43.71%">4</span><span class="cm" style="top:56.29%"></span><span class="n" style="top:56.29%">5</span><span class="cm" style="top:68.86%"></span><span class="n esc" style="top:68.86%">6</span><span class="cm" style="top:81.43%"></span><span class="n esc" style="top:81.43%">7</span><span class="cm" style="top:94.00%"></span><span class="n esc" style="top:94.00%">8</span><div class="cursor" id="cursor"></div></div>
+      <div class="marcas"><button class="marca" data-i="0" style="top:6.00%"><b>Advertência</b><small>art. 52, I</small></button><button class="marca" data-i="1" style="top:18.57%"><b>Multa simples</b><small>art. 52, II</small></button><button class="marca" data-i="2" style="top:31.14%"><b>Multa diária</b><small>art. 52, III</small></button><button class="marca" data-i="3" style="top:43.71%"><b>Publicização</b><small>art. 52, IV</small></button><button class="marca" data-i="4" style="top:56.29%"><b>Bloqueio dos dados</b><small>art. 52, V</small></button><button class="marca" data-i="5" style="top:68.86%"><b>Eliminação dos dados</b><small>art. 52, VI</small></button><button class="marca" data-i="6" style="top:81.43%"><b>Suspensão</b><small>art. 52, X e XI</small></button><button class="marca" data-i="7" style="top:94.00%"><b>Proibição</b><small>art. 52, XII</small></button></div>
+    </div>
+    <div class="detalhe" id="detalhe" aria-live="polite"></div>
+    <div class="botoes"><button id="desliza">▶ Deslizar a régua</button><span>Em vigor desde 08/2021</span></div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},100);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+(function(){
+  var S=[["Advertência", "art. 52, I", "Com prazo para a empresa adotar as medidas corretivas."], ["Multa simples", "art. 52, II", "Até 2% do faturamento da empresa no Brasil no último exercício, excluídos os tributos, limitada a R$ 50 milhões por infração."], ["Multa diária", "art. 52, III", "Cobrada dia a dia até a correção, respeitado o mesmo limite total de R$ 50 milhões por infração."], ["Publicização", "art. 52, IV", "Depois de apurada e confirmada, a infração é divulgada ao público."], ["Bloqueio dos dados", "art. 52, V", "Os dados pessoais envolvidos na infração ficam bloqueados até a regularização."], ["Eliminação dos dados", "art. 52, VI", "Os dados pessoais a que se refere a infração são apagados."], ["Suspensão", "art. 52, X e XI", "Do banco de dados ou da atividade de tratamento, por até 6 meses, prorrogáveis por igual período."], ["Proibição", "art. 52, XII", "Parcial ou total, do exercício de atividades relacionadas a tratamento de dados."]], POS=[6.0, 18.57, 31.14, 43.71, 56.29, 68.86, 81.43, 94.0], i=0, fita=document.getElementById('fita'), cur=document.getElementById('cursor'), det=document.getElementById('detalhe'),
+      ms=[].slice.call(document.querySelectorAll('.marca')), auto=null;
+  function vai(k){
+    i=Math.max(0,Math.min(S.length-1,k)); cur.style.top=POS[i]+'%';
+    ms.forEach(function(m,j){ m.classList.toggle('on',j===i); m.classList.toggle('passou',j<i); m.setAttribute('aria-pressed',String(j===i)); });
+    var s=S[i]; det.className='detalhe'+(i===1||i===2?' multa':'');
+    det.innerHTML='<div class="k">Degrau '+(i+1)+' de '+S.length+' · '+s[1]+'</div><h3>'+s[0]+'</h3><p>'+s[2]+'</p>';
+    det.classList.remove('troca'); void det.offsetWidth; det.classList.add('troca');
+    document.body.setAttribute('data-test',String(i+1));
+  }
+  function para(){ clearInterval(auto); auto=null; }
+  ms.forEach(function(m){ m.addEventListener('click',function(){ para(); vai(+m.getAttribute('data-i')); }); });
+  // arrastar o marcador na fita
+  function pelaAltura(ev){ var r=fita.getBoundingClientRect(), y=(ev.clientY-r.top)/r.height*100, best=0;
+    POS.forEach(function(p,j){ if(Math.abs(p-y)<Math.abs(POS[best]-y)) best=j; }); if(best!==i) vai(best); }
+  var arrastando=false;
+  fita.addEventListener('pointerdown',function(e){ para(); arrastando=true; fita.setPointerCapture(e.pointerId); pelaAltura(e); });
+  fita.addEventListener('pointermove',function(e){ if(arrastando) pelaAltura(e); });
+  fita.addEventListener('pointerup',function(){ arrastando=false; });
+  function desliza(){ para(); vai(0); var k=0; auto=setInterval(function(){ k++; if(k>=S.length){ para(); return; } vai(k); },1100); }
+  document.getElementById('desliza').addEventListener('click',desliza);
+  vai(0);
+  var calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!calmo && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); setTimeout(desliza,700); } },{threshold:.5});
+    io.observe(fita);
+  }
+})();
+
+</script>
+</body>
+</html>

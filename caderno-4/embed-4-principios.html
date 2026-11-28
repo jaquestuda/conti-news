@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Pág. 6 · Princípios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Pág. 6 · Princípios.
+   Proporção recomendada no Google Sites: retrato 3:4 (ex.: 360 × 480). Interativo: dez selos.
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 0.75vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*133.33);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+
+.bt{appearance:none;cursor:pointer;border:max(1px,calc(var(--u)*.32)) solid var(--ink);background:var(--paper);color:var(--ink);
+  font:700 calc(var(--u)*3)/1.1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase;
+  transition:background .2s,color .2s,transform .15s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bt:hover{transform:translateY(calc(var(--u)*-.3))}
+.bt:focus-visible{outline:calc(var(--u)*.5) solid var(--red);outline-offset:calc(var(--u)*.4)}
+.bt[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.dica{margin:calc(var(--u)*2) 0 calc(var(--u)*1.6);font:500 calc(var(--u)*2.5)/1.2 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red);text-align:center}
+.painel{flex:1 1 auto;border-top:calc(var(--u)*.3) solid var(--ink);margin-top:calc(var(--u)*2.2);padding-top:calc(var(--u)*1.8)}
+.painel h3{margin:0;font:700 calc(var(--u)*4.6)/1.05 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.painel h3 span{display:block;margin-top:calc(var(--u)*.6);font:italic 400 calc(var(--u)*3)/1.2 "Playfair Display",serif;text-transform:none;letter-spacing:0;color:var(--red)}
+.painel p{margin:calc(var(--u)*1.2) 0 0;font:400 calc(var(--u)*3.45)/1.42 "Playfair Display",serif}
+.painel dl{margin:calc(var(--u)*1.2) 0 0;display:grid;grid-template-columns:auto 1fr;gap:calc(var(--u)*.9) calc(var(--u)*1.6)}
+.painel dt{font:700 calc(var(--u)*2.4)/1.5 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.painel dd{margin:0;font:400 calc(var(--u)*3.3)/1.35 "Playfair Display",serif}
+.painel .ex{margin-top:calc(var(--u)*1.4);background:var(--paper);border-left:calc(var(--u)*.8) solid var(--red);padding:calc(var(--u)*1.3) calc(var(--u)*1.8);
+  font:italic 400 calc(var(--u)*3.4)/1.35 "Playfair Display",serif}
+.troca{animation:troca .35s ease}
+@keyframes troca{from{opacity:.2;transform:translateY(calc(var(--u)*1))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.troca{animation:none}.bt{transition:none}}
+
+.selos{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1) calc(var(--u)*1.2);margin-top:calc(var(--u)*2.4)}
+.selos .bt{display:grid;grid-template-columns:calc(var(--u)*6.4) 1fr;align-items:center;text-align:left;padding:calc(var(--u)*1.3) calc(var(--u)*1.3);
+  font-size:calc(var(--u)*3.1);letter-spacing:.03em;min-height:calc(var(--u)*8.4)}
+.selos .bt i{font:700 calc(var(--u)*3)/1 "Playfair Display",serif;font-style:normal;color:var(--red)}
+.selos .bt[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.selos .bt[aria-pressed="true"] i{color:#fff}
+.painel{margin-top:calc(var(--u)*2.2)}
+.painel .art{font:700 calc(var(--u)*2.4)/1 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--gray);margin-bottom:calc(var(--u)*1)}
+.painel h3{font:700 calc(var(--u)*5.4)/1.05 "Playfair Display",serif;text-transform:none;letter-spacing:0}
+.painel p{font-size:calc(var(--u)*3.8);line-height:1.4}
+.painel .pq{margin-top:calc(var(--u)*1.4);font:700 calc(var(--u)*3.3)/1.35 "Courier Prime",monospace;color:var(--red)}
+.painel .pq small{display:block;font-weight:400;font-size:calc(var(--u)*2.2);letter-spacing:.08em;text-transform:uppercase;color:var(--gray);margin-bottom:calc(var(--u)*.4)}
+.painel .ex{font-size:calc(var(--u)*3.6)}
+.painel .ex b{display:block;font:700 calc(var(--u)*2.2)/1 "Courier Prime",monospace;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:calc(var(--u)*.6)}
+
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="Os dez princípios da LGPD">
+  <div class="moldura">
+    <div class="faixa"><span>Os 10 princípios</span><small>Art. 6º<br>da LGPD</small></div>
+    <div class="selos"><button class="bt" data-k="0" aria-pressed="false"><i>I</i>Finalidade</button><button class="bt" data-k="1" aria-pressed="false"><i>II</i>Adequação</button><button class="bt" data-k="2" aria-pressed="false"><i>III</i>Necessidade</button><button class="bt" data-k="3" aria-pressed="false"><i>IV</i>Livre acesso</button><button class="bt" data-k="4" aria-pressed="false"><i>V</i>Qualidade</button><button class="bt" data-k="5" aria-pressed="false"><i>VI</i>Transparência</button><button class="bt" data-k="6" aria-pressed="false"><i>VII</i>Segurança</button><button class="bt" data-k="7" aria-pressed="false"><i>VIII</i>Prevenção</button><button class="bt" data-k="8" aria-pressed="false"><i>IX</i>Não discriminação</button><button class="bt" data-k="9" aria-pressed="false"><i>X</i>Responsabilização</button></div>
+    <div class="painel" id="painel" aria-live="polite"></div>
+    <div class="pe"><span class="g">ConTi News</span><span>Além da boa-fé</span></div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},100);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+(function(){
+  var D={"0": {"n": 1, "t": "Finalidade", "p": "Tratar para propósitos legítimos, específicos, explícitos e informados ao titular.", "q": "Para que vou usar este dado?", "e": "Os dados bancários do empregado servem para pagar o salário."}, "1": {"n": 2, "t": "Adequação", "p": "O tratamento deve ser compatível com a finalidade informada.", "q": "O uso combina com o que eu disse ao titular?", "e": "Dado coletado para a folha não vira lista de marketing."}, "2": {"n": 3, "t": "Necessidade", "p": "Usar o mínimo necessário para alcançar a finalidade.", "q": "Preciso mesmo deste dado?", "e": "Para emitir a nota, não é preciso pedir a religião do cliente."}, "3": {"n": 4, "t": "Livre acesso", "p": "O titular pode consultar, de forma fácil e gratuita, como e por quanto tempo seus dados são tratados.", "q": "O titular consegue ver o que tenho dele?", "e": "O empregado pede e recebe a lista dos seus dados no RH."}, "4": {"n": 5, "t": "Qualidade", "p": "Dados exatos, claros, relevantes e atualizados.", "q": "O dado está certo e atualizado?", "e": "Endereço e dependentes conferidos antes de calcular o IRRF."}, "5": {"n": 6, "t": "Transparência", "p": "Informações claras e acessíveis sobre o tratamento e sobre quem trata.", "q": "Expliquei com clareza quem trata e como?", "e": "Aviso de privacidade simples no site do escritório."}, "6": {"n": 7, "t": "Segurança", "p": "Medidas técnicas e administrativas contra acessos não autorizados, perda ou vazamento.", "q": "O dado está protegido?", "e": "Senha forte, perfis de acesso e backup criptografado."}, "7": {"n": 8, "t": "Prevenção", "p": "Agir antes, para evitar danos.", "q": "O que faço antes de dar problema?", "e": "Bloquear o pendrive e treinar a equipe contra golpes."}, "8": {"n": 9, "t": "Não discriminação", "p": "Proibido usar dados para fins discriminatórios ilícitos ou abusivos.", "q": "Este uso pode prejudicar alguém injustamente?", "e": "Atestados não pesam na escolha de quem será promovido."}, "9": {"n": 10, "t": "Responsabilização", "p": "Demonstrar, com provas, que as regras são cumpridas e funcionam.", "q": "Consigo provar que cumpro a lei?", "e": "Registros, políticas e treinamentos documentados."}}, bts=[].slice.call(document.querySelectorAll('[data-k]')), p=document.getElementById('painel');
+  function mostra(k){
+    var d=D[k];
+    bts.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-k')===k))});
+    p.innerHTML=(function(d){return '<div class="art">Princípio '+d.n+' de 10</div><h3>'+d.t+'</h3><p>'+d.p+'</p><div class="pq"><small>Pergunta-chave</small>'+d.q+'</div><div class="ex"><b>Na contabilidade</b>'+d.e+'</div>'})(d);
+    p.classList.remove('troca'); void p.offsetWidth; p.classList.add('troca');
+  }
+  bts.forEach(function(b){b.addEventListener('click',function(){mostra(b.getAttribute('data-k'))})});
+  mostra("0");
+})();
+
+</script>
+</body>
+</html>

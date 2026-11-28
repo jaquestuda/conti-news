@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Pág. 8 · Os 7 V's</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Pág. 8 · Os 7 V's.
+   Proporção recomendada no Google Sites: retrato 3:4 (ex.: 360 × 480). Interativo: toque em cada V.
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 0.75vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*133.33);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+.dica{margin:calc(var(--u)*2) 0 0;font:700 calc(var(--u)*2.4)/1.2 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--red);text-align:center}
+.ficha{flex:1 1 auto;margin-top:calc(var(--u)*2);border-top:calc(var(--u)*.3) solid var(--ink);padding-top:calc(var(--u)*1.5)}
+.ficha .k{font:700 calc(var(--u)*2.3)/1 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.ficha h3{margin:calc(var(--u)*.6) 0 0;font:700 calc(var(--u)*4.6)/1.05 "Playfair Display",serif}
+.ficha p{margin:calc(var(--u)*.9) 0 0;font:400 calc(var(--u)*3.65)/1.4 "Playfair Display",serif}
+.ficha .ex{margin-top:calc(var(--u)*1.3);background:var(--paper);border-left:calc(var(--u)*.8) solid var(--red);padding:calc(var(--u)*1.2) calc(var(--u)*1.6);
+  font:italic 400 calc(var(--u)*3.3)/1.38 "Playfair Display",serif}
+.ficha .ex b{display:block;font:700 calc(var(--u)*2.2)/1 "Courier Prime",monospace;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-bottom:calc(var(--u)*.6)}
+.ficha ul{margin:calc(var(--u)*1) 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:calc(var(--u)*.7)}
+.ficha li{font:700 calc(var(--u)*2.3)/1.2 "Courier Prime",monospace;border:max(1px,calc(var(--u)*.18)) solid var(--ink);padding:calc(var(--u)*.6) calc(var(--u)*.9)}
+.troca{animation:troca .35s ease}
+@keyframes troca{from{opacity:.2;transform:translateY(calc(var(--u)*1))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.troca{animation:none}}
+
+.rot{display:flex;align-items:center;gap:calc(var(--u)*1.2);margin:calc(var(--u)*1.8) 0 calc(var(--u)*1)}
+.rot::after{content:"";flex:1;border-top:max(1px,calc(var(--u)*.2)) solid currentColor}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*1.1)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.1)}
+.v{appearance:none;cursor:pointer;font:inherit;color:var(--ink);background:var(--paper);border:max(1px,calc(var(--u)*.32)) solid var(--ink);
+  display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.7);padding:calc(var(--u)*1.3) calc(var(--u)*.4);touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  transition:background .2s,color .2s,transform .2s}
+.v svg{width:calc(var(--u)*7.5);height:calc(var(--u)*7.5)}
+.v b{font:700 calc(var(--u)*2.7)/1 "Playfair Display",serif}
+.g4 .v{border-color:var(--red);border-width:max(1px,calc(var(--u)*.5))}
+.g4 .v svg{color:var(--red)}
+.g3 .v{flex-direction:row;justify-content:center;padding:calc(var(--u)*1.1) calc(var(--u)*.6)}
+.g3 .v svg{width:calc(var(--u)*5.6);height:calc(var(--u)*5.6)}
+.v:hover{transform:translateY(calc(var(--u)*-.3))}
+.v:focus-visible{outline:calc(var(--u)*.5) solid var(--red);outline-offset:calc(var(--u)*.3)}
+.v.on{background:var(--ink);color:var(--paper);border-color:var(--ink)} .v.on svg{color:var(--red-l)}
+.g4 .v.on{background:var(--red);border-color:var(--red);color:#fff} .g4 .v.on svg{color:#fff}
+.ficha .tag{display:inline-block;margin-left:calc(var(--u)*1);padding:calc(var(--u)*.3) calc(var(--u)*.8);background:var(--red);color:#fff;font:700 calc(var(--u)*2)/1 "Courier Prime",monospace;letter-spacing:.04em;vertical-align:middle}
+
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="Os sete V's do Big Data">
+  <div class="moldura">
+    <div class="faixa"><span>Os 7 V's do Big Data</span><small>Toque em<br>cada V</small></div>
+    <div class="rot" style="color:var(--red)">Os 4 fatores centrais</div>
+    <div class="g4"><button class="v" data-k="volume" aria-pressed="false"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="9" rx="13" ry="5" fill="currentColor"/><path d="M7 9 V31 A13 5 0 0 0 33 31 V9" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M7 20 A13 5 0 0 0 33 20" fill="none" stroke="currentColor" stroke-width="3"/></svg><b>Volume</b></button><button class="v" data-k="velocidade" aria-pressed="false"><svg viewBox="0 0 40 40"><path d="M5 30 A16 16 0 1 1 35 30" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M20 26 L30 13" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="26" r="3.5" fill="currentColor"/></svg><b>Velocidade</b></button><button class="v" data-k="variedade" aria-pressed="false"><svg viewBox="0 0 40 40"><rect x="4" y="5" width="13" height="13" fill="currentColor"/><circle cx="29" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="3.5"/><polygon points="10,23 17,36 3,36" fill="currentColor"/><path d="M23 24 H36 M23 30 H36 M23 36 H31" stroke="currentColor" stroke-width="3"/></svg><b>Variedade</b></button><button class="v" data-k="valor" aria-pressed="false"><svg viewBox="0 0 40 40"><polygon points="20,4 34,15 20,36 6,15" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M6 15 H34 M14 15 L20 36 L26 15 L20 4" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><b>Valor</b></button></div>
+    <div class="rot">E mais três</div>
+    <div class="g3"><button class="v" data-k="veracidade" aria-pressed="false"><svg viewBox="0 0 40 40"><path d="M20 4 L34 9 V20 Q34 31 20 37 Q6 31 6 20 V9 Z" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M13 20 L18 25 L28 14" fill="none" stroke="currentColor" stroke-width="4"/></svg><b>Veracidade</b></button><button class="v" data-k="volatilidade" aria-pressed="false"><svg viewBox="0 0 40 40"><path d="M10 4 H30 M10 36 H30 M12 4 Q12 16 20 20 Q28 16 28 4 M12 36 Q12 24 20 20 Q28 24 28 36" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M16 32 H24" stroke="currentColor" stroke-width="4"/></svg><b>Volatilidade</b></button><button class="v" data-k="visualizacao" aria-pressed="false"><svg viewBox="0 0 40 40"><rect x="4" y="6" width="32" height="22" fill="none" stroke="currentColor" stroke-width="3.5"/><rect x="10" y="17" width="4" height="7" fill="currentColor"/><rect x="18" y="13" width="4" height="11" fill="currentColor"/><rect x="26" y="10" width="4" height="14" fill="currentColor"/><path d="M14 36 H26 M20 28 V36" stroke="currentColor" stroke-width="3"/></svg><b>Visualização</b></button></div>
+    <div class="ficha" id="ficha" aria-live="polite"></div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},100);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+(function(){
+  var D={"volume": {"t": "Volume", "c": true, "d": "A enorme quantidade de dados produzidos todos os dias.", "e": "Uma empresa com milhões de clientes não consegue analisar à mão todas as compras; o Big Data processa tudo junto e encontra padrões de consumo."}, "velocidade": {"t": "Velocidade", "c": true, "d": "A rapidez com que os dados são gerados, recebidos e analisados.", "e": "Bancos analisam transações na hora para barrar fraudes; Google Maps e Waze leem o trânsito e indicam rotas alternativas."}, "variedade": {"t": "Variedade", "c": true, "d": "Os diferentes formatos de dados: textos, imagens, vídeos, áudios e números.", "e": "Fotografias, vídeos, comentários, localização e interações nas redes sociais revelam o comportamento dos consumidores."}, "valor": {"t": "Valor", "c": true, "d": "A capacidade de transformar dados em informações úteis para a empresa.", "e": "Armazenar não basta: a Netflix analisa o histórico do que foi assistido para recomendar filmes e séries."}, "veracidade": {"t": "Veracidade", "c": false, "d": "A qualidade e a confiabilidade das informações.", "e": "Um cadastro com CPF duplicado ou digitado errado distorce a análise; por isso os erros são corrigidos já na coleta."}, "volatilidade": {"t": "Volatilidade", "c": false, "d": "As mudanças na quantidade, na disponibilidade e na relevância dos dados ao longo do tempo.", "e": "O trânsito de agora ou uma tendência nas redes perdem importância em poucas horas."}, "visualizacao": {"t": "Visualização", "c": false, "d": "Apresentar as informações de forma clara e acessível, com gráficos, tabelas e relatórios.", "e": "Um painel no Power BI mostra o resultado da análise para quem precisa decidir."}}, bts=[].slice.call(document.querySelectorAll('.v')), f=document.getElementById('ficha');
+  function mostra(k){
+    bts.forEach(function(b){ var on=b.getAttribute('data-k')===k; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on)); });
+    f.innerHTML=(function(d){return '<div class="k">Característica do Big Data'+(d.c?'<span class="tag">fator central</span>':'')+'</div><h3>'+d.t+'</h3><p>'+d.d+'</p><div class="ex"><b>Na prática</b>'+d.e+'</div>'})(D[k]); f.classList.remove('troca'); void f.offsetWidth; f.classList.add('troca'); document.body.setAttribute('data-test',k);
+  }
+  bts.forEach(function(b){ b.addEventListener('click',function(){mostra(b.getAttribute('data-k'))}); });
+  window.__mostra=mostra; mostra("volume");
+})();
+
+</script>
+</body>
+</html>

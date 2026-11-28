@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Pág. 8 · As 3 etapas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Pág. 8 · As 3 etapas.
+   Proporção recomendada no Google Sites: retrato 4:5 (ex.: 400 × 500). Interativo e animado: a esteira leva os dados pelas três etapas.
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 0.8vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*125);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+.dica{margin:calc(var(--u)*2) 0 0;font:700 calc(var(--u)*2.4)/1.2 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--red);text-align:center}
+.ficha{flex:1 1 auto;margin-top:calc(var(--u)*2);border-top:calc(var(--u)*.3) solid var(--ink);padding-top:calc(var(--u)*1.5)}
+.ficha .k{font:700 calc(var(--u)*2.3)/1 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.ficha h3{margin:calc(var(--u)*.6) 0 0;font:700 calc(var(--u)*4.6)/1.05 "Playfair Display",serif}
+.ficha p{margin:calc(var(--u)*.9) 0 0;font:400 calc(var(--u)*3.65)/1.4 "Playfair Display",serif}
+.ficha .ex{margin-top:calc(var(--u)*1.3);background:var(--paper);border-left:calc(var(--u)*.8) solid var(--red);padding:calc(var(--u)*1.2) calc(var(--u)*1.6);
+  font:italic 400 calc(var(--u)*3.3)/1.38 "Playfair Display",serif}
+.ficha .ex b{display:block;font:700 calc(var(--u)*2.2)/1 "Courier Prime",monospace;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-bottom:calc(var(--u)*.6)}
+.ficha ul{margin:calc(var(--u)*1) 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:calc(var(--u)*.7)}
+.ficha li{font:700 calc(var(--u)*2.3)/1.2 "Courier Prime",monospace;border:max(1px,calc(var(--u)*.18)) solid var(--ink);padding:calc(var(--u)*.6) calc(var(--u)*.9)}
+.troca{animation:troca .35s ease}
+@keyframes troca{from{opacity:.2;transform:translateY(calc(var(--u)*1))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.troca{animation:none}}
+
+.linha{position:relative;margin-top:calc(var(--u)*2.6);padding:calc(var(--u)*1) 0 calc(var(--u)*2)}
+.esteira{position:absolute;left:0;right:0;top:calc(var(--u)*11);height:calc(var(--u)*3.2);border-top:calc(var(--u)*.5) solid var(--ink);border-bottom:calc(var(--u)*.5) solid var(--ink);
+  background:repeating-linear-gradient(90deg,transparent 0 calc(var(--u)*2.4),rgba(26,26,26,.25) calc(var(--u)*2.4) calc(var(--u)*2.8));animation:roda 1s linear infinite}
+@keyframes roda{to{background-position:calc(var(--u)*2.8) 0}}
+.pac{position:absolute;top:calc(var(--u)*11.6);width:calc(var(--u)*2);height:calc(var(--u)*2);border-radius:50%;background:#A39A8A;animation:anda 6s linear infinite;z-index:1}
+@keyframes anda{0%{left:-3%;border-radius:50%;background:#A39A8A;transform:rotate(0)}33%{border-radius:50%;background:#A39A8A}
+  40%{border-radius:0;background:var(--ink);transform:rotate(45deg)}66%{border-radius:0;background:var(--ink);transform:rotate(45deg)}
+  73%{border-radius:0;background:var(--red);transform:scaleY(1.6)}100%{left:100%;border-radius:0;background:var(--red);transform:scaleY(1.6)}}
+.est{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:start;gap:calc(var(--u)*.6)}
+.seta{margin-top:calc(var(--u)*9.6);font:700 calc(var(--u)*5)/1 "Playfair Display",serif;color:var(--red)}
+.et{appearance:none;cursor:pointer;font:inherit;color:var(--ink);background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1);
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.et .bx{width:calc(var(--u)*20);height:calc(var(--u)*20);display:flex;align-items:center;justify-content:center;border:max(1px,calc(var(--u)*.4)) solid var(--ink);
+  background:var(--paper);transition:background .25s,color .25s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+.et svg{width:calc(var(--u)*11);height:calc(var(--u)*11)}
+.et i{font:700 calc(var(--u)*2.3)/1 "Courier Prime",monospace;font-style:normal;color:var(--red)}
+.et b{font:700 calc(var(--u)*3.3)/1.1 "Playfair Display",serif;text-align:center}
+.et:hover .bx{transform:translateY(calc(var(--u)*-.5))}
+.et:focus-visible .bx{outline:calc(var(--u)*.5) solid var(--red);outline-offset:calc(var(--u)*.4)}
+.et.on .bx{background:var(--red);color:#fff;border-color:var(--red);transform:scale(1.06)}
+@media (prefers-reduced-motion: reduce){.esteira,.pac{animation:none}.pac{display:none}}
+
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="A linha de montagem dos dados: as três etapas do Big Data">
+  <div class="moldura">
+    <div class="faixa"><span>A linha de montagem dos dados</span><small>3 etapas</small></div>
+    <div class="dica">Toque em cada etapa da esteira</div>
+    <div class="linha"><div class="esteira" aria-hidden="true"></div><span class="pac" style="animation-delay:0.0s"></span><span class="pac" style="animation-delay:-1.2s"></span><span class="pac" style="animation-delay:-2.4s"></span><span class="pac" style="animation-delay:-3.6s"></span><span class="pac" style="animation-delay:-4.8s"></span><div class="est"><button class="et" data-k="col" aria-pressed="false"><span class="bx"><svg viewBox="0 0 40 40"><path d="M4 6 H36 L24 20 V34 L16 30 V20 Z" fill="currentColor"/></svg></span><i>Etapa 1</i><b>Coleta</b></button><span class="seta" aria-hidden="true">›</span><button class="et" data-k="int" aria-pressed="false"><span class="bx"><svg viewBox="0 0 40 40"><circle cx="15" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="4 3"/><circle cx="27" cy="26" r="7" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="3 3"/><circle cx="15" cy="16" r="3" fill="currentColor"/><circle cx="27" cy="26" r="2.5" fill="currentColor"/></svg></span><i>Etapa 2</i><b>Integração</b></button><span class="seta" aria-hidden="true">›</span><button class="et" data-k="ana" aria-pressed="false"><span class="bx"><svg viewBox="0 0 40 40"><rect x="5" y="22" width="6" height="12" fill="currentColor"/><rect x="14" y="15" width="6" height="19" fill="currentColor"/><rect x="23" y="8" width="6" height="26" fill="currentColor"/><path d="M4 18 L14 10 L22 13 L35 4" stroke="currentColor" stroke-width="3" fill="none"/></svg></span><i>Etapa 3</i><b>Análise e modelagem</b></button></div></div>
+    <div class="ficha" id="ficha" aria-live="polite"></div>
+    <div class="pe"><span class="g">ConTi News</span><span>Dado bruto → conhecimento</span></div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},100);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+(function(){
+  var D={"col": {"n": 1, "t": "Coleta", "p": "Reúne informações de diferentes fontes. Já nesta etapa é preciso identificar e corrigir erros e dados incompletos.", "l": ["Redes sociais", "Sites", "Aplicativos", "Sistemas empresariais", "Dispositivos conectados"]}, "int": {"n": 2, "t": "Integração", "p": "Os dados coletados são organizados, classificados e preparados para uso, com critérios definidos.", "l": ["Organizar", "Classificar", "Qualidade", "Segurança", "Validação"]}, "ana": {"n": 3, "t": "Análise e modelagem", "p": "Revela padrões, comportamentos e tendências. Profissionais usam ferramentas de análise para gerar informação que apoia a decisão.", "l": ["Ferramentas de análise", "Inteligência Artificial", "Machine Learning", "Decisão"]}}, bts=[].slice.call(document.querySelectorAll('.et')), f=document.getElementById('ficha');
+  function mostra(k){
+    bts.forEach(function(b){ var on=b.getAttribute('data-k')===k; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on)); });
+    f.innerHTML=(function(d){return '<div class="k">Etapa '+d.n+' de 3</div><h3>'+d.t+'</h3><p>'+d.p+'</p><ul>'+d.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'})(D[k]); f.classList.remove('troca'); void f.offsetWidth; f.classList.add('troca'); document.body.setAttribute('data-test',k);
+  }
+  bts.forEach(function(b){ b.addEventListener('click',function(){mostra(b.getAttribute('data-k'))}); });
+  window.__mostra=mostra; mostra("col");
+})();
+
+</script>
+</body>
+</html>

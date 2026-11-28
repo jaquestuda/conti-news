@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Valores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Expediente: Valores.
+   Proporção recomendada no Google Sites: retrato 3:4 (ex.: 360 × 480), numa das 3 colunas da seção.
+   O cartão escala como uma imagem: numa coluna estreita do computador e no celular ele fica do mesmo tamanho. */
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B;
+  --u: min(1vw, 0.75vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*133.33);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.5) calc(var(--u)*3.6);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;
+  padding:calc(var(--u)*2) calc(var(--u)*3.4);font:700 calc(var(--u)*6.4)/1 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.16em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.5)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:#E2645A}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.8);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.6)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.texto{-webkit-hyphens:auto;hyphens:auto}
+.pe .g{font:400 calc(var(--u)*4.4)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+
+.lista{list-style:none;margin:calc(var(--u)*3) 0 calc(var(--u)*2);padding:0;display:flex;flex-direction:column;gap:calc(var(--u)*1.7)}
+.lista li{display:grid;grid-template-columns:calc(var(--u)*5) 1fr;column-gap:calc(var(--u)*1.2);
+  padding-bottom:calc(var(--u)*1.6);border-bottom:max(1px,calc(var(--u)*.18)) dotted var(--gray)}
+.lista li:last-child{border-bottom:0;padding-bottom:0}
+.lista .m{grid-row:span 2;color:var(--red);font:700 calc(var(--u)*4.2)/1.05 Oswald,sans-serif}
+.lista b{font:700 calc(var(--u)*4.3)/1.1 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.lista span:not(.m){font:italic 400 calc(var(--u)*3.65)/1.28 "Playfair Display",serif;color:var(--gray);margin-top:calc(var(--u)*.6)}
+
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="Valores">
+  <div class="moldura">
+    <div class="faixa"><span>Valores</span><small>No que acreditamos</small></div>
+    <ul class="lista">
+      <li><span class="m" aria-hidden="true">✶</span><b>Fidedignidade</b><span>A informação representa os fatos como eles são.</span></li>
+      <li><span class="m" aria-hidden="true">✶</span><b>Ética e sigilo</b><span>O que é confidencial permanece confidencial.</span></li>
+      <li><span class="m" aria-hidden="true">✶</span><b>Clareza</b><span>Escrevemos para quem lê, não para quem escreve.</span></li>
+      <li><span class="m" aria-hidden="true">✶</span><b>Integração</b><span>Pessoas, processos e sistemas falando a mesma língua.</span></li>
+      <li><span class="m" aria-hidden="true">✶</span><b>Responsabilidade com os dados</b><span>Dado pessoal é tratado como manda a LGPD.</span></li>
+      <li><span class="m" aria-hidden="true">✶</span><b>Curiosidade</b><span>Toda boa matéria começa com uma pergunta.</span></li>
+    </ul>
+    <div class="pe"><span class="g">ConTi News</span><span>Linha editorial</span></div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},300);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+</script>
+</body>
+</html>

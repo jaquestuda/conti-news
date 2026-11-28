@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConTI News · Pág. 6 · Agentes de tratamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Oswald:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ConTI News — Pág. 6 · Agentes de tratamento.
+   Proporção recomendada no Google Sites: retrato 3:4 (ex.: 360 × 480). Interativo e animado: toque em cada papel.
+   O bloco escala como uma imagem e nunca gera rolagem interna. */
+
+:root{
+  --bg: transparent;          /* se aparecer fundo branco no Sites, troque por #EFE9DC */
+  --paper:#EFE9DC; --paper-2:#F5F0E6; --ink:#1A1A1A; --gray:#4A4A4A; --red:#991B1B; --red-l:#E2645A;
+  --u: min(1vw, 0.75vh);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center}
+.cartao{width:calc(var(--u)*100);height:calc(var(--u)*133.33);padding:calc(var(--u)*2.4);transform-origin:left center}
+.moldura{height:100%;background:var(--paper-2);border:calc(var(--u)*.7) solid var(--ink);
+  box-shadow:inset 0 0 0 calc(var(--u)*1.1) var(--paper-2),inset 0 0 0 calc(var(--u)*1.45) var(--ink);
+  padding:calc(var(--u)*4) calc(var(--u)*5.2) calc(var(--u)*3.4);display:flex;flex-direction:column}
+.faixa{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*1.9) calc(var(--u)*3);font:700 calc(var(--u)*5)/1.05 Oswald,"Arial Narrow",sans-serif;
+  letter-spacing:.1em;text-transform:uppercase}
+.faixa small{font:700 calc(var(--u)*2.35)/1.2 "Courier Prime","Courier New",monospace;letter-spacing:.08em;color:var(--red-l);text-align:right}
+.pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:calc(var(--u)*1.6);
+  border-top:max(1px,calc(var(--u)*.25)) solid var(--ink);font:700 calc(var(--u)*2.5)/1 "Courier Prime","Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.pe .g{font:400 calc(var(--u)*4.2)/1 "UnifrakturMaguntia",serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rot{font:700 calc(var(--u)*2.7)/1.1 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* Tipografia editorial: títulos em Playfair Display; cartolas, datas e rótulos técnicos em máquina de escrever. */
+.moldura h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.02}
+.moldura .cartola,.moldura .painel .art,.moldura .chapeu,.moldura .tipo,.moldura .num{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+/* Texto corrido justificado, com hifenização em português (lang="pt-BR"). */
+.lead,.sin,.texto{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.painel p,.fb{-webkit-hyphens:auto;hyphens:auto}
+.anima{animation:folhaEntra 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folhaEntra{0%{transform:perspective(1600px) rotateY(-62deg) translateX(4%);opacity:0;filter:brightness(.82)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion: reduce){ .anima{animation:none} }
+
+
+.dica{margin:calc(var(--u)*2) 0 0;font:700 calc(var(--u)*2.4)/1.2 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--red);text-align:center}
+.arte{margin-top:calc(var(--u)*.6);height:calc(var(--u)*72)}
+.arte svg{width:100%;height:100%;overflow:visible}
+.cam.flux{stroke-dasharray:10 7;animation:corre .8s linear infinite}
+.cam.fisc{stroke-dasharray:5 5;animation:corre 1.6s linear infinite}
+.cam.can{stroke-dasharray:3 6;stroke-linecap:round;animation:vaivem 2.4s ease-in-out infinite alternate}
+@keyframes corre{to{stroke-dashoffset:-17}}
+@keyframes vaivem{to{stroke-dashoffset:-27}}
+.no{cursor:pointer;outline:none;transition:opacity .25s}
+.no:focus-visible{outline:none}
+.no:focus-visible > :first-child{stroke:#991B1B;stroke-width:7}
+#ag.foco .no{opacity:.35} #ag.foco .no.on{opacity:1}
+#ag.foco .cam{opacity:.2} #ag.foco .cam.on{opacity:1;stroke-width:6}
+.papel{flex:1 1 auto;border-top:calc(var(--u)*.3) solid var(--ink);padding-top:calc(var(--u)*1.6)}
+.papel .k{font:700 calc(var(--u)*2.3)/1 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.papel h3{margin:calc(var(--u)*.6) 0 0;font:700 calc(var(--u)*4.6)/1.05 "Playfair Display",serif}
+.papel p{margin:calc(var(--u)*.9) 0 0;font:400 calc(var(--u)*3.4)/1.38 "Playfair Display",serif}
+.troca{animation:troca .35s ease}
+@keyframes troca{from{opacity:.2;transform:translateY(calc(var(--u)*1))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.cam{animation:none}.doc{display:none}.troca{animation:none}}
+
+</style>
+</head>
+<body>
+<article class="cartao" id="cartao" aria-label="Agentes de tratamento na LGPD, com o exemplo de um escritório contábil">
+  <div class="moldura">
+    <div class="faixa"><span>Quem é quem</span><small>Agentes de<br>tratamento</small></div>
+    <div class="dica">Toque em cada papel do esquema</div>
+    <div class="arte"><svg viewBox="0 0 400 330" id="ag"><defs>
+<pattern id="pt" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4.5" cy="4.5" r="2.2" fill="#1A1A1A"/></pattern>
+<pattern id="pt2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3.5" cy="3.5" r="2.4" fill="#1A1A1A"/></pattern>
+<radialGradient id="esm"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#888"/><stop offset="1" stop-color="#000"/></radialGradient>
+<mask id="mk"><rect width="400" height="330" fill="url(#esm)"/></mask>
+</defs>
+<rect x="40" y="0" width="320" height="330" fill="url(#pt)" mask="url(#mk)" opacity=".25"/><path class="cam flux" data-c="dados" d="M84 150 H130" fill="none" stroke="#991B1B" stroke-width="5"/><path class="cam flux" data-c="ordens" d="M262 150 H306" fill="none" stroke="#991B1B" stroke-width="5"/><path class="cam fisc" data-c="fis1" d="M184 64 L184 102" fill="none" stroke="#1A1A1A" stroke-width="3"/><path class="cam fisc" data-c="fis2" d="M216 64 L330 110" fill="none" stroke="#1A1A1A" stroke-width="3"/><path class="cam can" data-c="can1" d="M150 262 Q48 262 44 232" fill="none" stroke="#1A1A1A" stroke-width="3"/><path class="cam can" data-c="can2" d="M250 244 Q272 220 256 190" fill="none" stroke="#1A1A1A" stroke-width="3"/><path class="cam can" data-c="can3" d="M244 262 Q404 262 404 150 Q404 44 240 40" fill="none" stroke="#1A1A1A" stroke-width="3"/><polygon points="136,150 124,143 124,157" fill="#991B1B"/><polygon points="312,150 300,143 300,157" fill="#991B1B"/><g class="doc"><rect x="-7" y="-9" width="14" height="18" fill="#F5F0E6" stroke="#991B1B" stroke-width="2.5"/><path d="M-4 -3 H4 M-4 1 H4 M-4 5 H2" stroke="#991B1B" stroke-width="1.6"/><animateMotion dur="3s" begin="0s" repeatCount="indefinite" path="M66 150 H334"/></g><g class="doc"><rect x="-7" y="-9" width="14" height="18" fill="#F5F0E6" stroke="#991B1B" stroke-width="2.5"/><path d="M-4 -3 H4 M-4 1 H4 M-4 5 H2" stroke="#991B1B" stroke-width="1.6"/><animateMotion dur="3s" begin="1s" repeatCount="indefinite" path="M66 150 H334"/></g><g class="doc"><rect x="-7" y="-9" width="14" height="18" fill="#F5F0E6" stroke="#991B1B" stroke-width="2.5"/><path d="M-4 -3 H4 M-4 1 H4 M-4 5 H2" stroke="#991B1B" stroke-width="1.6"/><animateMotion dur="3s" begin="2s" repeatCount="indefinite" path="M66 150 H334"/></g><text x="107" y="140" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="11" fill="#4A4A4A">DADOS</text><text x="284" y="140" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="11" fill="#4A4A4A">ORDENS</text><text x="176" y="90" text-anchor="end" font-family="Courier Prime, monospace" font-weight="700" font-size="11" fill="#4A4A4A">FISCALIZA</text><text x="120" y="286" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="11" fill="#4A4A4A">CANAL</text><text x="372" y="286" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="11" fill="#4A4A4A">CANAL</text><g class="no" data-k="titular" tabindex="0" role="button" aria-label="Titular"><circle cx="50" cy="150" r="36" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="4"/><g transform="translate(50 156) scale(0.8)"><circle cx="0" cy="-30" r="11" fill="#1A1A1A"/><path d="M-14 18 V-6 Q0 -20 14 -6 V18 Z" fill="#1A1A1A"/><path d="M-7 18 V40 M7 18 V40" stroke="#1A1A1A" stroke-width="7"/></g><text x="50" y="206" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="14" fill="#1A1A1A">TITULAR</text><text x="50" y="221" text-anchor="middle" font-family="Playfair Display" font-weight="400" font-size="11" fill="#4A4A4A">o empregado</text></g><g class="no" data-k="controlador" tabindex="0" role="button" aria-label="Controlador"><rect x="140" y="112" width="120" height="76" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="4"/><rect x="150" y="122" width="27" height="10" fill="#1A1A1A"/><rect x="183" y="122" width="27" height="10" fill="#1A1A1A"/><rect x="217" y="122" width="27" height="10" fill="#1A1A1A"/><rect x="150" y="140" width="27" height="10" fill="#1A1A1A"/><rect x="183" y="140" width="27" height="10" fill="#1A1A1A"/><rect x="217" y="140" width="27" height="10" fill="#1A1A1A"/><rect x="186" y="160" width="28" height="28" fill="#991B1B"/><text x="200" y="206" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="14" fill="#1A1A1A">CONTROLADOR</text><text x="200" y="221" text-anchor="middle" font-family="Playfair Display" font-weight="400" font-size="11" fill="#4A4A4A">a empresa</text></g><g class="no" data-k="operador" tabindex="0" role="button" aria-label="Operador"><rect x="312" y="116" width="76" height="68" fill="#991B1B" stroke="#1A1A1A" stroke-width="4"/><rect x="322" y="126" width="13" height="10" fill="#F5F0E6"/><rect x="341" y="126" width="13" height="10" fill="#F5F0E6"/><rect x="359" y="126" width="13" height="10" fill="#F5F0E6"/><rect x="322" y="144" width="13" height="10" fill="#F5F0E6"/><rect x="341" y="144" width="13" height="10" fill="#F5F0E6"/><rect x="359" y="144" width="13" height="10" fill="#F5F0E6"/><text x="350" y="206" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="14" fill="#991B1B">OPERADOR</text><text x="350" y="221" text-anchor="middle" font-family="Playfair Display" font-weight="400" font-size="11" fill="#4A4A4A">o escritório</text></g><g class="no" data-k="anpd" tabindex="0" role="button" aria-label="ANPD"><polygon points="200.0,10.0 204.9,18.6 213.0,13.0 213.7,22.8 223.5,21.3 219.8,30.5 229.2,33.3 222.0,40.0 229.2,46.7 219.8,49.5 223.5,58.7 213.7,57.2 213.0,67.0 204.9,61.4 200.0,70.0 195.1,61.4 187.0,67.0 186.3,57.2 176.5,58.7 180.2,49.5 170.8,46.7 178.0,40.0 170.8,33.3 180.2,30.5 176.5,21.3 186.3,22.8 187.0,13.0 195.1,18.6" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="4"/><text x="200" y="46" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="14" fill="#991B1B">ANPD</text></g><g class="no" data-k="encarregado" tabindex="0" role="button" aria-label="Encarregado"><rect x="150" y="244" width="100" height="40" fill="#1A1A1A"/><text x="200" y="262" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="13" fill="#F5F0E6">ENCARREGADO</text><text x="200" y="277" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="10" fill="#E2645A">(DPO) · o canal</text></g></svg></div>
+    <div class="papel" id="papel" aria-live="polite"></div>
+  </div>
+</article>
+<script>
+(function(){
+  var c=document.getElementById('cartao');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){c.classList.add('anima')},0);io.disconnect();}});},{threshold:.2});
+    io.observe(c);
+  } else c.classList.add('anima');
+})();
+
+(function(){
+  var D={"todos": {"k": "O caminho do dado", "t": "Quem é quem", "cam": [], "p": "O dado sai do titular, a empresa decide o que fazer com ele e o escritório executa. A ANPD fiscaliza; o encarregado é o canal de conversa."}, "titular": {"k": "Art. 5º, V", "t": "Titular", "cam": ["dados", "can1"], "p": "A pessoa a quem os dados se referem. Aqui, o empregado cuja folha é processada."}, "controlador": {"k": "Art. 5º, VI", "t": "Controlador", "cam": ["dados", "ordens", "fis1", "can2"], "p": "Decide por que e como os dados são tratados. Aqui, a empresa cliente, empregadora."}, "operador": {"k": "Art. 5º, VII", "t": "Operador", "cam": ["ordens", "fis2"], "p": "Trata os dados em nome do controlador, seguindo suas instruções. Aqui, em regra, o escritório contábil."}, "encarregado": {"k": "Art. 5º, VIII", "t": "Encarregado (DPO)", "cam": ["can1", "can2", "can3"], "p": "Canal de comunicação entre o controlador, os titulares e a ANPD."}, "anpd": {"k": "Art. 5º, XIX", "t": "ANPD", "cam": ["fis1", "fis2", "can3"], "p": "Autoridade Nacional de Proteção de Dados: orienta, fiscaliza e aplica as sanções."}}, svg=document.getElementById('ag'), nos=[].slice.call(svg.querySelectorAll('.no')), cams=[].slice.call(svg.querySelectorAll('.cam')), p=document.getElementById('papel'), atual='todos';
+  function mostra(k){
+    if(k===atual && k!=='todos') k='todos';
+    atual=k; var d=D[k];
+    svg.classList.toggle('foco', k!=='todos');
+    nos.forEach(function(n){ var on=n.getAttribute('data-k')===k; n.classList.toggle('on',on); n.setAttribute('aria-pressed',String(on)); });
+    cams.forEach(function(c){ c.classList.toggle('on', d.cam.indexOf(c.getAttribute('data-c'))>=0); });
+    p.innerHTML='<div class="k">'+d.k+'</div><h3>'+d.t+'</h3><p>'+d.p+'</p>';
+    p.classList.remove('troca'); void p.offsetWidth; p.classList.add('troca');
+    document.body.setAttribute('data-test',k);
+  }
+  nos.forEach(function(n){ n.addEventListener('click',function(){mostra(n.getAttribute('data-k'))});
+    n.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault(); mostra(n.getAttribute('data-k'));} }); });
+  mostra('todos');
+})();
+
+</script>
+</body>
+</html>
