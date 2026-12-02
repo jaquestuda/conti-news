@@ -42,7 +42,61 @@ h3.tit{font:700 30px "Playfair Display";text-align:center;margin:0 0 6px}
   .w{padding:0 16px}
   .duas p:not(.chap):not(.ass){text-align:justify}
 }
-</style><style>html,body{width:100%;margin:0;overflow-x:hidden}</style>
+</style>
+<!-- ============ INÍCIO · ABERTURA "JORNAL GIRANDO" (só na Capa, só na 1ª abertura do site) ============
+     Para remover a animação: apague tudo entre INÍCIO e FIM (este bloco inteiro). Nada fora dele depende disto. -->
+<style id="intro-jornal-css">
+/* Durante a abertura: janela escura e a Capa recortada na altura da tela, como uma folha de jornal */
+html.intro-jornal{background:#1a1a1a;overflow:hidden;height:100vh;height:100dvh}
+html.intro-jornal body{height:100vh;height:100dvh;overflow:hidden;transform-origin:50% 50%;will-change:transform;
+  box-shadow:0 2vh 6vh rgba(0,0,0,.55);
+  transform:translateY(100vh) scale(var(--intro-s0,.4));transform:translateY(100dvh) scale(var(--intro-s0,.4))}
+@media (max-width:760px){html.intro-jornal{--intro-s0:.56}}
+</style>
+<script id="intro-jornal-js">
+(function () {
+  var html = document.documentElement, CHAVE = 'conti-intro-jornal';
+  // Não roda com "reduzir movimento", nem quando se volta à Capa navegando dentro do próprio jornal
+  var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var interna = false;
+  try { interna = !!document.referrer && new URL(document.referrer).origin === location.origin && /site-[\w-]+\.html|index\.html|\/$/.test(document.referrer); } catch (e) {}
+  var jaViu = false;
+  try { jaViu = sessionStorage.getItem(CHAVE) === '1'; sessionStorage.setItem(CHAVE, '1'); } catch (e) {}
+  if (reduz || interna || jaViu) return;
+  html.classList.add('intro-jornal');
+
+  var bloqueia = function (e) { e.stopPropagation(); e.preventDefault(); };   // sem cliques/arrastes durante a abertura
+  var fim = function () {
+    if (!html.classList.contains('intro-jornal')) return;
+    html.classList.remove('intro-jornal');                                  // volta tudo ao normal: sem transform, sem overflow travado
+    ['click', 'touchstart', 'touchend'].forEach(function (t) { window.removeEventListener(t, bloqueia, true); });
+  };
+  ['click', 'touchstart', 'touchend'].forEach(function (t) { window.addEventListener(t, bloqueia, { capture: true, passive: false }); });
+  setTimeout(fim, 9000);                                                     // segurança: nunca prende a página
+
+  function roda() {
+    var b = document.body;
+    try { window.scrollTo(0, 0); } catch (e) {}
+    if (!b.animate) { fim(); return; }
+    setTimeout(fim, 3600);                                                   // segurança, contada do início do giro
+    var s0 = getComputedStyle(html).getPropertyValue('--intro-s0').trim() || '.4';
+    var baixo = 'translateY(' + window.innerHeight + 'px) scale(' + s0 + ') rotate(0deg)';
+    var meio = 'translateY(0px) scale(' + s0 + ') rotate(0deg)';
+    // 0,9 s subindo · 0,3 s parada · 1,4 s girando 360° e crescendo até a tela cheia
+    var a = b.animate([
+      { transform: baixo, offset: 0, easing: 'cubic-bezier(.22,.9,.3,1)' },
+      { transform: meio, offset: 0.346 },
+      { transform: meio, offset: 0.462, easing: 'cubic-bezier(.33,.05,.2,1)' },
+      { transform: 'translateY(0px) scale(1) rotate(360deg)', offset: 1 }
+    ], { duration: 2600, fill: 'forwards' });
+    a.onfinish = function () { fim(); a.cancel(); };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { requestAnimationFrame(roda); });
+  else requestAnimationFrame(roda);
+})();
+</script>
+<!-- ============ FIM · ABERTURA "JORNAL GIRANDO" ============ -->
+<style>html,body{width:100%;margin:0;overflow-x:hidden}</style>
 </head>
 <body>
 <nav><span class="ham">☰ ConTI News</span><span data-ir="site-capa.html" class="on">Capa</span><span data-ir="site-expediente.html">Expediente</span><span data-ir="site-caderno-1.html">Sistemas de Informação</span><span data-ir="site-caderno-2.html">Informação Contábil (SIC)</span><span data-ir="site-caderno-3.html">ERP</span><span data-ir="site-caderno-4.html">Proteção de Dados (LGPD)</span><span data-ir="site-caderno-5.html">Ética, Fraude &amp; Controle Interno</span><span data-ir="site-caderno-6.html">Big Data Analytics</span><span data-ir="site-editorial.html">Editorial de Fechamento</span></nav>
